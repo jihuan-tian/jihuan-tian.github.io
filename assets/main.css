@@ -476,6 +476,26 @@ table td {
     font-size: 20.25px;
   }
 }
+.post-content .theorem, .post-content .lemma, .post-content .proposition, .post-content .corollary,
+.post-content .definition, .post-content .remark, .post-content .assumption, .post-content .claim, .post-content .conjecture, .post-content .notation,
+.post-content .note, .post-content .comment, .post-content .mynote, .post-content .mycomment, .post-content .proof {
+  margin: 1.2em 0;
+}
+.post-content .theorem, .post-content .lemma, .post-content .proposition, .post-content .corollary {
+  font-style: italic;
+}
+.post-content .theorem strong, .post-content .lemma strong, .post-content .proposition strong, .post-content .corollary strong,
+.post-content .definition strong, .post-content .remark strong, .post-content .assumption strong, .post-content .claim strong,
+.post-content .conjecture strong, .post-content .notation strong, .post-content .note strong, .post-content .comment strong,
+.post-content .mynote strong, .post-content .mycomment strong, .post-content .proof strong,
+.post-content .theorem code, .post-content .lemma code, .post-content .proposition code, .post-content .corollary code,
+.post-content .theorem pre, .post-content .lemma pre, .post-content .proposition pre, .post-content .corollary pre {
+  font-style: normal;
+}
+.post-content .proof .qed {
+  float: right;
+  font-style: normal;
+}
 
 /**
  * Syntax highlighting styles
