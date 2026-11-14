@@ -260,4 +260,29 @@
       @include relative-font-size(1.125);
     }
   }
+
+  // Org theorem-like blocks exported by ox-jekyll.
+  .theorem, .lemma, .proposition, .corollary,
+  .definition, .remark, .assumption, .claim, .conjecture, .notation,
+  .note, .comment, .mynote, .mycomment, .proof {
+    margin: 1.2em 0;
+  }
+
+  .theorem, .lemma, .proposition, .corollary {
+    font-style: italic;
+  }
+
+  .theorem strong, .lemma strong, .proposition strong, .corollary strong,
+  .definition strong, .remark strong, .assumption strong, .claim strong,
+  .conjecture strong, .notation strong, .note strong, .comment strong,
+  .mynote strong, .mycomment strong, .proof strong,
+  .theorem code, .lemma code, .proposition code, .corollary code,
+  .theorem pre, .lemma pre, .proposition pre, .corollary pre {
+    font-style: normal;
+  }
+
+  .proof .qed {
+    float: right;
+    font-style: normal;
+  }
 }

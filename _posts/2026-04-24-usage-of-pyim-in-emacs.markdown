@@ -51,6 +51,8 @@ mathjax: false
     ```
     
     In this function, when there is no characters entered in pyim, `pyim-process-without-entered-p` will return true and `pyim-process-select-last-char` will be executed and the input method will not be toggled. This means if we want to search the wubi code of a character, we must first type some part or the whole pinyin of the character, then press `TAB` to trigger `pyim-toggle-assistant-scheme`.
+    
+    Similarly, when we want to switch back to wubi, we should also type some part of the wubi code, then press `TAB`.
 -   The page length of pyim (`pyim-page-length`) should not be too short, because uncommon characters appear before common words. Otherwise, those common words are invisible and cannot be selected.
 -   Enable `pyim-dcache-auto-update` to make let pyim automatically adjust the word order according to their usage frequency.
 
