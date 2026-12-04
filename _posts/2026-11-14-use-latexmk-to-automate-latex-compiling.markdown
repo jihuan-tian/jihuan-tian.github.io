@@ -1,13 +1,13 @@
 ---
 layout: post
-title: Use latexmk with AUCTeX to automate LaTeX compiling
+title: Use latexmk to automate LaTeX compiling
 date: 2026-11-14
 categories: [computer]
 tags: [latex,auctex,emacs]
 mathjax: false
 ---
 
-Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key `C-c C-c` as below:
+Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key `C-c C-c` as below:
 
 1.  Press `C-c C-c` two times to run the `LaTeX` command.
 2.  Press `C-c C-c` to run the `BibTeX` command.
@@ -58,4 +58,41 @@ where `%(latexmk-out)` will be expanded as `-pdf` when the TeX engine is default
 1.  Press `C-c C-c` only one time to produce a PDF file from a LaTeX file.
 2.  All auxiliary files are generated in a hidden folder.
 
-{{ "2026-11-14-use-latexmk-with-auctex-to-automate-latex-compiling" | backlink }}
+If the LaTeX file is to be exported from an Org note, we can directly press `C-c C-e` to let Org call `latexmk` for us and generate the PDF file in one step. We need to modify the variable `org-latex-pdf-process` as
+
+```elisp
+(setq org-latex-pdf-process
+      (list (format "latexmk -f --synctex=1 -interaction=nonstopmode %%f")))
+```
+
+In the Org file to be exported, the header should be something like:
+
+```text
+#+TITLE: <title>
+#+AUTHOR: <author>
+#+DATE: <date>
+#+EMAIL: <email>
+#+OPTIONS: ':t toc:5 H:5
+#+PROPERTY: header-args :eval never-export
+#+LATEX_CLASS: article
+#+bibliography: <bib-file>
+#+cite_export: natbib plainnat
+```
+
+where the BibTeX file is specified in the `+bibliography` header property and `+cite_export: natbib plainnat` means we will use the `natbib` LaTeX package and use the bibliography style `plainnat`.
+
+At the end of the Org file, this line should be added:
+
+```text
+#+print_bibliography:
+```
+
+which will generate the following in the exported LaTeX file:
+```latex
+\bibliographystyle{plainnat}
+\bibliography{bib-file}
+```
+
+N.B. Because the working directory of `latexmk` as well as `bibtex` is in the output directory, the path to the bibtex file should be absolute.
+
+{{ "2026-11-14-use-latexmk-to-automate-latex-compiling" | backlink }}
