@@ -3,22 +3,22 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
-<title>Use latexmk with AUCTeX to automate LaTeX compiling | 止于至善</title>
+<title>Use latexmk to automate LaTeX compiling | 止于至善</title>
 <meta name="generator" content="Jekyll v4.4.1" />
-<meta property="og:title" content="Use latexmk with AUCTeX to automate LaTeX compiling" />
+<meta property="og:title" content="Use latexmk to automate LaTeX compiling" />
 <meta name="author" content="Jihuan Tian" />
 <meta property="og:locale" content="en_US" />
-<meta name="description" content="Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key C-c C-c as below:" />
-<meta property="og:description" content="Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key C-c C-c as below:" />
-<link rel="canonical" href="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html" />
-<meta property="og:url" content="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html" />
+<meta name="description" content="Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key C-c C-c as below:" />
+<meta property="og:description" content="Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key C-c C-c as below:" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html" />
 <meta property="og:site_name" content="止于至善" />
 <meta property="og:type" content="article" />
 <meta property="article:published_time" content="2026-11-14T00:00:00+08:00" />
 <meta name="twitter:card" content="summary" />
-<meta property="twitter:title" content="Use latexmk with AUCTeX to automate LaTeX compiling" />
+<meta property="twitter:title" content="Use latexmk to automate LaTeX compiling" />
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2026-11-14T00:00:00+08:00","datePublished":"2026-11-14T00:00:00+08:00","description":"Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key C-c C-c as below:","headline":"Use latexmk with AUCTeX to automate LaTeX compiling","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html"},"url":"https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html"}</script>
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2026-11-14T00:00:00+08:00","datePublished":"2026-11-14T00:00:00+08:00","description":"Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key C-c C-c as below:","headline":"Use latexmk to automate LaTeX compiling","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html"},"url":"https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html"}</script>
 <!-- End Jekyll SEO tag -->
 <link rel="stylesheet" href="/assets/css/font.css">
   <link rel="stylesheet" href="/assets/main.css">
@@ -56,7 +56,7 @@
         <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
-    <h1 class="post-title p-name" itemprop="name headline">Use latexmk with AUCTeX to automate LaTeX compiling</h1>
+    <h1 class="post-title p-name" itemprop="name headline">Use latexmk to automate LaTeX compiling</h1>
     <p class="post-meta">
       <time class="dt-published" datetime="2026-11-14T00:00:00+08:00" itemprop="datePublished">
         Sat, Nov 14, W45, 2026 &nbsp;
@@ -81,7 +81,7 @@
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key <code class="language-plaintext highlighter-rouge">C-c C-c</code> as below:</p>
+    <p>Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key <code class="language-plaintext highlighter-rouge">C-c C-c</code> as below:</p>
 
 <ol>
   <li>Press <code class="language-plaintext highlighter-rouge">C-c C-c</code> two times to run the <code class="language-plaintext highlighter-rouge">LaTeX</code> command.</li>
@@ -133,8 +133,41 @@ TeX-run-TeX nil (LaTeX-mode docTeX-mode) :help "Run LaTeXMk")
   <li>All auxiliary files are generated in a hidden folder.</li>
 </ol>
 
+<p>If the LaTeX file is to be exported from an Org note, we can directly press <code class="language-plaintext highlighter-rouge">C-c C-e</code> to let Org call <code class="language-plaintext highlighter-rouge">latexmk</code> for us and generate the PDF file in one step. We need to modify the variable <code class="language-plaintext highlighter-rouge">org-latex-pdf-process</code> as</p>
 
-  </div><a class="u-url" href="/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html" hidden></a>
+<div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="k">setq</span> <span class="nv">org-latex-pdf-process</span>
+      <span class="p">(</span><span class="nb">list</span> <span class="p">(</span><span class="nb">format</span> <span class="s">"latexmk -f --synctex=1 -interaction=nonstopmode %%f"</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<p>In the Org file to be exported, the header should be something like:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#+TITLE: &lt;title&gt;
+#+AUTHOR: &lt;author&gt;
+#+DATE: &lt;date&gt;
+#+EMAIL: &lt;email&gt;
+#+OPTIONS: ':t toc:5 H:5
+#+PROPERTY: header-args :eval never-export
+#+LATEX_CLASS: article
+#+bibliography: &lt;bib-file&gt;
+#+cite_export: natbib plainnat
+</code></pre></div></div>
+
+<p>where the BibTeX file is specified in the <code class="language-plaintext highlighter-rouge">+bibliography</code> header property and <code class="language-plaintext highlighter-rouge">+cite_export: natbib plainnat</code> means we will use the <code class="language-plaintext highlighter-rouge">natbib</code> LaTeX package and use the bibliography style <code class="language-plaintext highlighter-rouge">plainnat</code>.</p>
+
+<p>At the end of the Org file, this line should be added:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#+print_bibliography:
+</code></pre></div></div>
+
+<p>which will generate the following in the exported LaTeX file:</p>
+<div class="language-latex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\bibliographystyle</span><span class="p">{</span>plainnat<span class="p">}</span>
+<span class="k">\bibliography</span><span class="p">{</span>bib-file<span class="p">}</span>
+</code></pre></div></div>
+
+<p>N.B. Because the working directory of <code class="language-plaintext highlighter-rouge">latexmk</code> as well as <code class="language-plaintext highlighter-rouge">bibtex</code> is in the output directory, the path to the bibtex file should be absolute.</p>
+
+
+  </div><a class="u-url" href="/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html" hidden></a>
 </article>
 
       </div>

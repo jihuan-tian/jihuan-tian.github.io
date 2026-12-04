@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-11-14T22:53:44+08:00</updated><id>https://jihuan-tian.github.io/feed.xml</id><title type="html">止于至善</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">Use latexmk with AUCTeX to automate LaTeX compiling</title><link href="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html" rel="alternate" type="text/html" title="Use latexmk with AUCTeX to automate LaTeX compiling" /><published>2026-11-14T00:00:00+08:00</published><updated>2026-11-14T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling</id><content type="html" xml:base="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-with-auctex-to-automate-latex-compiling.html"><![CDATA[<p>Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key <code class="language-plaintext highlighter-rouge">C-c C-c</code> as below:</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-12-05T07:05:30+08:00</updated><id>https://jihuan-tian.github.io/feed.xml</id><title type="html">止于至善</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">Use latexmk to automate LaTeX compiling</title><link href="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html" rel="alternate" type="text/html" title="Use latexmk to automate LaTeX compiling" /><published>2026-11-14T00:00:00+08:00</published><updated>2026-11-14T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling</id><content type="html" xml:base="https://jihuan-tian.github.io/computer/2026/11/14/use-latexmk-to-automate-latex-compiling.html"><![CDATA[<p>Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key <code class="language-plaintext highlighter-rouge">C-c C-c</code> as below:</p>
 
 <ol>
   <li>Press <code class="language-plaintext highlighter-rouge">C-c C-c</code> two times to run the <code class="language-plaintext highlighter-rouge">LaTeX</code> command.</li>
@@ -48,7 +48,44 @@ TeX-run-TeX nil (LaTeX-mode docTeX-mode) :help "Run LaTeXMk")
 <ol>
   <li>Press <code class="language-plaintext highlighter-rouge">C-c C-c</code> only one time to produce a PDF file from a LaTeX file.</li>
   <li>All auxiliary files are generated in a hidden folder.</li>
-</ol>]]></content><author><name>Jihuan Tian</name></author><category term="computer" /><category term="latex" /><category term="auctex" /><category term="emacs" /><summary type="html"><![CDATA[Previously, compiling a LaTeX document in Emacs needs repeated pressing the fast key C-c C-c as below:]]></summary></entry><entry><title type="html">笔记记录的关键要素</title><link href="https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking.html" rel="alternate" type="text/html" title="笔记记录的关键要素" /><published>2026-10-06T00:00:00+08:00</published><updated>2026-10-06T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking.html"><![CDATA[<p>笔记记录的关键要素是自由与无阻力的流畅记录，快速搜索与定位，快速重构工作记忆与理解认知，频繁调出和运用笔记内容，实现知识与技能的内化。所以，笔记的具体物理形式（纸质、电子）、呈现方式（思维导图、示意图、文章）、美观整齐与否、是否事无巨细地记录都不再重要。关键在于用于组织这些材料的笔记系统能否让我们快速找到想要的条目和与之相关的内容，能否快速将其加载到我们的工作记忆中，能否快速重建理论推导的思路、软件的设计思想、代码实现的技术细节等等。</p>
+</ol>
+
+<p>If the LaTeX file is to be exported from an Org note, we can directly press <code class="language-plaintext highlighter-rouge">C-c C-e</code> to let Org call <code class="language-plaintext highlighter-rouge">latexmk</code> for us and generate the PDF file in one step. We need to modify the variable <code class="language-plaintext highlighter-rouge">org-latex-pdf-process</code> as</p>
+
+<div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="k">setq</span> <span class="nv">org-latex-pdf-process</span>
+      <span class="p">(</span><span class="nb">list</span> <span class="p">(</span><span class="nb">format</span> <span class="s">"latexmk -f --synctex=1 -interaction=nonstopmode %%f"</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<p>In the Org file to be exported, the header should be something like:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#+TITLE: &lt;title&gt;
+#+AUTHOR: &lt;author&gt;
+#+DATE: &lt;date&gt;
+#+EMAIL: &lt;email&gt;
+#+OPTIONS: ':t toc:5 H:5
+#+PROPERTY: header-args :eval never-export
+#+LATEX_CLASS: article
+#+bibliography: &lt;bib-file&gt;
+#+cite_export: natbib plainnat
+</code></pre></div></div>
+
+<p>where the BibTeX file is specified in the <code class="language-plaintext highlighter-rouge">+bibliography</code> header property and <code class="language-plaintext highlighter-rouge">+cite_export: natbib plainnat</code> means we will use the <code class="language-plaintext highlighter-rouge">natbib</code> LaTeX package and use the bibliography style <code class="language-plaintext highlighter-rouge">plainnat</code>.</p>
+
+<p>At the end of the Org file, this line should be added:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#+print_bibliography:
+</code></pre></div></div>
+
+<p>which will generate the following in the exported LaTeX file:</p>
+<div class="language-latex highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">\bibliographystyle</span><span class="p">{</span>plainnat<span class="p">}</span>
+<span class="k">\bibliography</span><span class="p">{</span>bib-file<span class="p">}</span>
+</code></pre></div></div>
+
+<p>N.B. Because the working directory of <code class="language-plaintext highlighter-rouge">latexmk</code> as well as <code class="language-plaintext highlighter-rouge">bibtex</code> is in the output directory, the path to the bibtex file should be absolute.</p>]]></content><author><name>Jihuan Tian</name></author><category term="computer" /><category term="latex" /><category term="auctex" /><category term="emacs" /><summary type="html"><![CDATA[Previously, compiling a LaTeX document in Emacs with AUCTeX needs repeated pressing the fast key C-c C-c as below:]]></summary></entry><entry><title type="html">从蜻蜓点水到为了理解与实用的研究</title><link href="https://jihuan-tian.github.io/thoughts/2026/11/14/from-superficial-exploration-to-research-for-understanding-and-practical-applications.html" rel="alternate" type="text/html" title="从蜻蜓点水到为了理解与实用的研究" /><published>2026-11-14T00:00:00+08:00</published><updated>2026-11-14T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/11/14/from-superficial-exploration-to-research-for-understanding-and-practical-applications</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/11/14/from-superficial-exploration-to-research-for-understanding-and-practical-applications.html"><![CDATA[<p>我在博士期间的科研项目由于缺乏导师具体、有效的指导，所以从理论研究到算法代码实现完全是从零开始、由我自己独立完成的（这个现象其实在清华大学电机系倒也不是个例：因为科研是围绕项目进行的，而不是围绕导师的专长和兴趣进行的。只要能获得经费，来什么项目就做什么项目，导师与学生都没有严格意义上的学术自由。于是，学生缺乏有效指导的情况，要么是因为导师个人的能力与知识不足或不匹配，要么是因为导师忙于跑项目，对学生放任不管）。</p>
+
+<p>同时，因为实验室一直没有给我分配研究项目，我的博士课题是在研究生入学两年后才确定的。因此，真正用于博士研究工作实际上也只有三年时间。由于投入的时间有限，我在很多问题上的独立研究也都是蜻蜓点水，缺乏深入与形象的理解。例如，我当时在研究与实现适用于流体方程的龙格-库塔（Runge-Kutta）数值积分方法时，就只是将时间离散格式中的系数矩阵与公式照抄下来，放入程序中，能用即可，对于数值稳定性的定义与含义则没有系统全面的了解。</p>
+
+<p>如今，在开发边界元算法库 HierBEM 的过程中，需要实现求解电准静态场的有限元与边界元耦合方法模块，再次遇到了时间离散的问题。这一次才是真正地为了求知与获得理解、为了自己的项目、为了 HierBEM 可能被更多的人使用而展开研究，因此以前的浮躁态度应当予以摒弃。</p>]]></content><author><name>Jihuan Tian</name></author><category term="thoughts" /><category term="research" /><category term="hierbem" /><summary type="html"><![CDATA[我在博士期间的科研项目由于缺乏导师具体、有效的指导，所以从理论研究到算法代码实现完全是从零开始、由我自己独立完成的（这个现象其实在清华大学电机系倒也不是个例：因为科研是围绕项目进行的，而不是围绕导师的专长和兴趣进行的。只要能获得经费，来什么项目就做什么项目，导师与学生都没有严格意义上的学术自由。于是，学生缺乏有效指导的情况，要么是因为导师个人的能力与知识不足或不匹配，要么是因为导师忙于跑项目，对学生放任不管）。]]></summary></entry><entry><title type="html">笔记记录的关键要素</title><link href="https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking.html" rel="alternate" type="text/html" title="笔记记录的关键要素" /><published>2026-10-06T00:00:00+08:00</published><updated>2026-10-06T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/10/06/key-factors-in-note-taking.html"><![CDATA[<p>笔记记录的关键要素是自由与无阻力的流畅记录，快速搜索与定位，快速重构工作记忆与理解认知，频繁调出和运用笔记内容，实现知识与技能的内化。所以，笔记的具体物理形式（纸质、电子）、呈现方式（思维导图、示意图、文章）、美观整齐与否、是否事无巨细地记录都不再重要。关键在于用于组织这些材料的笔记系统能否让我们快速找到想要的条目和与之相关的内容，能否快速将其加载到我们的工作记忆中，能否快速重建理论推导的思路、软件的设计思想、代码实现的技术细节等等。</p>
 
 <p>这样看来，在孕酿与形成思想的阶段，纸笔是最自由与无阻力的记录方式，因而最佳。对于需要反复打磨的内容，例如软件架构的设计、算法与业务流程的澄清和细化，因为需要兼顾书写的自由和内容增减删改的方便性，所以在电脑上手写为最佳。当想法与设计方案定型、理论推导初步完成，需要将其严谨、系统地记录下来时，文章描述的方式最佳。</p>
 
