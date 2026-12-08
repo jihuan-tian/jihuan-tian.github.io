@@ -86,3 +86,4 @@ exclude:
   - drafts/
   - drafts-completed/
   - _posts/texfrag
+  - _posts/.texfrag
