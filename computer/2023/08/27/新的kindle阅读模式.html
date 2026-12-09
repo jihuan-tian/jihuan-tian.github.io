@@ -104,7 +104,7 @@
 
     <p>在子文件夹中的 Makefile 如下。其中，调用了脚本 <code class="language-plaintext highlighter-rouge">md2mobi.sh</code> 转换文件格式。</p>
 
-    <div class="language-makefile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">mobi_files</span> <span class="o">:=</span> <span class="nf">$(</span><span class="nb">patsubst</span> %.md,%.mobi,<span class="nf">$(</span><span class="nb">wildcard</span> <span class="k">*</span>.md<span class="nf">))</span>
+    <div class="language-makefile highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">mobi_files</span> <span class="o">:=</span> <span class="p">$(</span>patsubst %.md,%.mobi,<span class="p">$(</span>wildcard <span class="k">*</span>.md<span class="p">))</span>
     
 <span class="nl">all</span><span class="o">:</span> <span class="nf">$(mobi_files)</span>
     

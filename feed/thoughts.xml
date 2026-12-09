@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed/thoughts.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-12-07T10:52:37+08:00</updated><id>https://jihuan-tian.github.io/feed/thoughts.xml</id><title type="html">止于至善 | Thoughts</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">使用 AI 辅助算法开发</title><link href="https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development.html" rel="alternate" type="text/html" title="使用 AI 辅助算法开发" /><published>2026-12-05T00:00:00+08:00</published><updated>2026-12-05T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development.html"><![CDATA[<p>近期我用 AI 尝试构建 time discretization scheme 的理论推导，形成“脑雾”，收效甚微。这可以说是“学而不思则罔，思而不学则殆，不思不学则雾”。不过，在 AI 提示下进行有限元非线性迭代的推导时，还是获得了一定帮助。到了算法开发阶段，我与 AI 即时交互，确认并完善了收敛条件（绝对与相对误差）的判定、异常情况（雅可比矩阵是否退化为零）的处理、时间步长自动控制等关键技术环节的具体实施策略。AI 对此给出的建议明显比我自己最初编写的版本更为严谨、周全。</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed/thoughts.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-12-09T14:05:13+08:00</updated><id>https://jihuan-tian.github.io/feed/thoughts.xml</id><title type="html">止于至善 | Thoughts</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">使用 AI 辅助算法开发</title><link href="https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development.html" rel="alternate" type="text/html" title="使用 AI 辅助算法开发" /><published>2026-12-05T00:00:00+08:00</published><updated>2026-12-05T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/12/05/use-ai-to-assist-algorithm-development.html"><![CDATA[<p>近期我用 AI 尝试构建 time discretization scheme 的理论推导，形成“脑雾”，收效甚微。这可以说是“学而不思则罔，思而不学则殆，不思不学则雾”。不过，在 AI 提示下进行有限元非线性迭代的推导时，还是获得了一定帮助。到了算法开发阶段，我与 AI 即时交互，确认并完善了收敛条件（绝对与相对误差）的判定、异常情况（雅可比矩阵是否退化为零）的处理、时间步长自动控制等关键技术环节的具体实施策略。AI 对此给出的建议明显比我自己最初编写的版本更为严谨、周全。</p>
 
 <p>由以上经历可看出，如果我们对于一个知识领域尚不了解，则不要完全依靠 AI 来学习，尤其是涉及需要深入理解与研究的问题。因为 AI 的回复相较于专著来说略去得太多——几十页、上百页的内容被压缩到了一个短短的会话中，逻辑上跳过的步骤太多，遣词造句又缺乏力度、确凿性、通透性。这样一来，反而加重了我们的认知负担，破坏了自身原本自然的学习和理解过程。</p>
 
@@ -47,7 +47,7 @@
 
 <p>另一方面，在有了基于大语言模型的人工智能后，凡是可以通过编写代码、开发插件来改变其功能、行为、外观的自由、开源软件，在适配性、工作效率、流程自动化、解决问题的能力上均释放出巨大的潜力与无限的可能。而各种工具的协同则进一步地将这些潜力与可能性成倍地放大。不得不说，由人工智能引发出的种种如虎添翼的效果是出乎我的意料的。</p>
 
-<p>无论外在的技术如何变化，一个普适的原则是：要充分地掌握我们所使用的工具，深入地理解其机制，尽量形成从底层与之交互的能力，而不是浮于表面——这样一来，软件工具的自由与开放就变得极为重要。只要把握住了这个原则，无论什么样的技术潮流涌现出来，我们都能够以更高级的方式将其吸收到自己的工具集与工作流中，而不是被动地接受、肤浅地使用。</p>]]></content><author><name>Jihuan Tian</name></author><category term="thoughts" /><category term="free-software" /><summary type="html"><![CDATA[现在想来，我从 2004 年初开始，由使用盗版、商业、闭源的操作系统和应用软件转向并坚持使用自由、开源软件完全是正确的选择。]]></summary></entry><entry><title type="html">General workflow for debugging numerical libraries</title><link href="https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries.html" rel="alternate" type="text/html" title="General workflow for debugging numerical libraries" /><published>2026-07-31T00:00:00+08:00</published><updated>2026-07-31T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries.html"><![CDATA[<p>With some experience acquired from my development of HierBEM, I think the following procedure is suitable for debugging numerical libraries. At least, it works for me.</p>
+<p>无论外在的技术如何变化，我认为一个普适的原则是：要充分地掌握我们所使用的工具，深入地理解其机制，尽量形成从底层与之交互的能力，而不是为了图快只求一个结果，而不在乎过程，最终做什么都稀松平常、浮于表面——这样一来，软件工具的自由与开放就变得极为重要。只要把握住了这个原则，无论什么样的技术潮流涌现出来，我们都能够以更高级的方式将其吸收到自己的工具集与工作流中，而不是被动地接受、肤浅地使用、被资本牵着鼻子走、被技术垄断卡脖子。</p>]]></content><author><name>Jihuan Tian</name></author><category term="thoughts" /><category term="free-software" /><summary type="html"><![CDATA[现在想来，我从 2004 年初开始，由使用盗版、商业、闭源的操作系统和应用软件转向并坚持使用自由、开源软件完全是正确的选择。]]></summary></entry><entry><title type="html">General workflow for debugging numerical libraries</title><link href="https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries.html" rel="alternate" type="text/html" title="General workflow for debugging numerical libraries" /><published>2026-07-31T00:00:00+08:00</published><updated>2026-07-31T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2026/07/31/general-workflow-for-debugging-numerical-libraries.html"><![CDATA[<p>With some experience acquired from my development of HierBEM, I think the following procedure is suitable for debugging numerical libraries. At least, it works for me.</p>
 
 <ol>
   <li>Switch to the debug build type so the program will <strong>stop as early as possible</strong> when an error or exception occurs. In the release build type, some kinds of errors, such as division-by-zero, will not pop up and it can only be indirectly captured in a downstream stage, such as an iterative solver, where the introduced <code class="language-plaintext highlighter-rouge">nan</code> value leads to non-convergence.</li>
@@ -4255,11 +4255,11 @@ P(X_{n+1}=x \vert X_1=x_1, X_2=x_2, \cdots, X_n=x_n)
 
 <p>将以上想法可整理为下图：</p>
 
-<p><img src="/figures/2024-01-20_22-38-20-研究素材的整理、内化与输出.png" alt="img" /></p>]]></content><author><name>Jihuan Tian</name></author><category term="thoughts" /><category term="科研" /><category term="文献" /><summary type="html"><![CDATA[目前阅读文献与记录笔记的方式过于零散，没有整合]]></summary></entry><entry><title type="html">阅读文章OlstadEfficient1995的体会</title><link href="https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A.html" rel="alternate" type="text/html" title="阅读文章OlstadEfficient1995的体会" /><published>2024-01-20T00:00:00+08:00</published><updated>2024-01-20T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A.html"><![CDATA[<p>本周一直在读此文章<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>，但直到今天都未将其中的证明过程彻底地、完全地澄清。主要是自己对于该文提出的算法没有直观上的感觉与理解，从而只是在抽象符号的纯逻辑推演上尝试重现文章的证明过程。这一点就与之前杨振宁先生提到的只会照着文章所述的逻辑推导，但却不理解、更不会变通的状态是一样的。很显然，自己并未真正理解 sequence partition 算法。但对于这种直观的、直觉的理解，一般的纯数学文章似乎为了行文的简洁而有意地将其舍弃。所以，仅限于文章的文字本身照本宣科是不行的，必须查阅更多的文献相互佐证、补充大量背景信息，并从不同的渠道获得不同形式的相关信息资源。这样才算是带着问题，有目的地学习。</p>
+<p><img src="/figures/2024-01-20_22-38-20-研究素材的整理、内化与输出.png" alt="img" /></p>]]></content><author><name>Jihuan Tian</name></author><category term="thoughts" /><category term="科研" /><category term="文献" /><summary type="html"><![CDATA[目前阅读文献与记录笔记的方式过于零散，没有整合]]></summary></entry><entry><title type="html">阅读文章OlstadEfficient1995的体会</title><link href="https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A.html" rel="alternate" type="text/html" title="阅读文章OlstadEfficient1995的体会" /><published>2024-01-20T00:00:00+08:00</published><updated>2024-01-20T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A</id><content type="html" xml:base="https://jihuan-tian.github.io/thoughts/2024/01/20/%E9%98%85%E8%AF%BB%E6%96%87%E7%AB%A0OlstadEfficient1995%E7%9A%84%E4%BD%93%E4%BC%9A.html"><![CDATA[<p>本周一直在读此文章<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>，但直到今天都未将其中的证明过程彻底地、完全地澄清。主要是自己对于该文提出的算法没有直观上的感觉与理解，从而只是在抽象符号的纯逻辑推演上尝试重现文章的证明过程。这一点就与之前杨振宁先生提到的只会照着文章所述的逻辑推导，但却不理解、更不会变通的状态是一样的。很显然，自己并未真正理解 sequence partition 算法。但对于这种直观的、直觉的理解，一般的纯数学文章似乎为了行文的简洁而有意地将其舍弃。所以，仅限于文章的文字本身照本宣科是不行的，必须查阅更多的文献相互佐证、补充大量背景信息，并从不同的渠道获得不同形式的相关信息资源。这样才算是带着问题，有目的地学习。</p>
 
 <div class="footnotes" role="doc-endnotes">
   <ol>
-    <li id="fn:1" role="doc-endnote">
+    <li id="fn:1">
       <p>Olstad, B., &amp; Manne, F. (Nov./1995). Efficient partitioning of sequences, 44(11), 1322–1326. http://dx.doi.org/10.1109/12.475128 <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
@@ -15985,11 +15985,11 @@ or never，现在就做，否则永远别做。</p>
 
 <div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">/* Applies to URLs on the domain [www.douban.com](https://www.douban.com) */</span>
 <span class="nt">body</span> <span class="p">{</span>
-    <span class="nl">background-color</span><span class="p">:</span> <span class="nb">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
+    <span class="nl">background-color</span><span class="p">:</span> <span class="nf">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="nf">#link-report</span> <span class="nt">p</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">black</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">black</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
 
@@ -15998,7 +15998,7 @@ or never，现在就做，否则永远别做。</p>
 <span class="p">}</span>
 
 <span class="nf">#link-report</span> <span class="nt">blockquote</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">blue</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">blue</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
 
@@ -16015,15 +16015,15 @@ or never，现在就做，否则永远别做。</p>
 
 <div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">/* Applies to URLs on the domain book.douban.com */</span>
 <span class="nt">body</span> <span class="p">{</span>
-    <span class="nl">background-color</span><span class="p">:</span> <span class="nb">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
+    <span class="nl">background-color</span><span class="p">:</span> <span class="nf">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="nt">div</span><span class="nc">.article</span> <span class="p">{</span>
-    <span class="nl">background-color</span><span class="p">:</span> <span class="nb">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
+    <span class="nl">background-color</span><span class="p">:</span> <span class="nf">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="nt">div</span><span class="nc">.article</span> <span class="nt">p</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">green</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">green</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="nl">line-height</span><span class="p">:</span> <span class="m">24pt</span><span class="p">;</span>
@@ -16033,7 +16033,7 @@ or never，现在就做，否则永远别做。</p>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="nl">line-height</span><span class="p">:</span> <span class="m">24pt</span><span class="p">;</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">black</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">black</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
@@ -16045,7 +16045,7 @@ or never，现在就做，否则永远别做。</p>
 
 <div class="language-css highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">/* Applies to URLs starting with [https://www.douban.com/note/create](https://www.douban.com/note/create) */</span>
 <span class="nt">body</span> <span class="p">{</span>
-    <span class="nl">background-color</span><span class="p">:</span> <span class="nb">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
+    <span class="nl">background-color</span><span class="p">:</span> <span class="nf">rgb</span><span class="p">(</span><span class="m">246</span><span class="p">,</span> <span class="m">240</span><span class="p">,</span> <span class="m">222</span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="nf">#wrapper</span> <span class="nc">.grid-16-8</span> <span class="nc">.article</span> <span class="p">{</span>
@@ -16058,21 +16058,21 @@ or never，现在就做，否则永远别做。</p>
 <span class="p">}</span>
 
 <span class="nc">.public-DraftEditor-content</span> <span class="nc">.DRE-unstyled</span><span class="o">,</span> <span class="nc">.public-DraftEditor-content</span> <span class="nt">p</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">black</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">black</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="nl">line-height</span><span class="p">:</span> <span class="m">24pt</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="nc">.public-DraftEditor-content</span> <span class="nt">blockquote</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">blue</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">blue</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="nl">line-height</span><span class="p">:</span> <span class="m">24pt</span><span class="p">;</span>
 <span class="p">}</span>
 
 <span class="nf">#link-report</span> <span class="nt">p</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">black</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">black</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="c">/* Line height is 1.4 times font size */</span>
@@ -16080,7 +16080,7 @@ or never，现在就做，否则永远别做。</p>
 <span class="p">}</span>
 
 <span class="nf">#link-report</span> <span class="nt">blockquote</span> <span class="p">{</span>
-    <span class="nl">color</span><span class="p">:</span> <span class="no">blue</span><span class="p">;</span>
+    <span class="nl">color</span><span class="p">:</span> <span class="nx">blue</span><span class="p">;</span>
     <span class="nl">font-family</span><span class="p">:</span> <span class="s1">"楷体"</span><span class="p">,</span> <span class="s1">"Georgia"</span><span class="p">;</span>
     <span class="nl">font-size</span><span class="p">:</span> <span class="m">15pt</span><span class="p">;</span>
     <span class="c">/* Line height is 1.4 times font size */</span>
@@ -29357,9 +29357,9 @@ bagatelles），它表示出一种细腻的感情，但它却是与崇高背道�
 <p>以下为陈寅恪先生为王静安先生撰写的碑文。颇为幸运的是，当我还念高中时，<a href="http://zypbjzx1326.bokee.com/">语文老师</a>便讲授了此篇。之后反复诵读，虽未能完全领会并实践其中的深意，但确是播下了以严谨、求实的态度从事科学研究的种子。这里，藉此文再次勉怀王静安先生的自由学术精神，并作为我们在科学理性的王国中奋勇探索和不断进取的动力。</p>
 
 <blockquote>
-  <p>海宁王先生自沉后二年，清华研究院同人咸怀恩不能自已。其弟子受先生之陶冶煦育者有年，尤思有以永其念，佥<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup>曰：宜铭之贞珉<sup id="fnref:2" role="doc-noteref"><a href="#fn:2" class="footnote" rel="footnote">2</a></sup>，以昭示扵无竟<sup id="fnref:3" role="doc-noteref"><a href="#fn:3" class="footnote" rel="footnote">3</a></sup>。因以刻石之辞命寅恪，数辞不获已，谨举先生之志事，以普告天下后世。其词曰：</p>
+  <p>海宁王先生自沉后二年，清华研究院同人咸怀恩不能自已。其弟子受先生之陶冶煦育者有年，尤思有以永其念，佥<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>曰：宜铭之贞珉<sup id="fnref:2"><a href="#fn:2" class="footnote" rel="footnote" role="doc-noteref">2</a></sup>，以昭示扵无竟<sup id="fnref:3"><a href="#fn:3" class="footnote" rel="footnote" role="doc-noteref">3</a></sup>。因以刻石之辞命寅恪，数辞不获已，谨举先生之志事，以普告天下后世。其词曰：</p>
 
-  <p>士之读书治学，盖将以脱心志扵俗谛<sup id="fnref:4" role="doc-noteref"><a href="#fn:4" class="footnote" rel="footnote">4</a></sup>之桎梏，真理因得以发扬。思想而不自由，毋宁死耳。斯古今仁圣所同殉之精义，夫岂庸鄙之敢望。先生以一死见其独立自由之意志，非所论扵一人之恩怨、一姓之兴亡。呜呼！树兹石扵讲舍，系哀思而不忘，表哲人之奇节，诉真宰<sup id="fnref:5" role="doc-noteref"><a href="#fn:5" class="footnote" rel="footnote">5</a></sup>之茫茫。来世不可知者也。先生之著述，或有时而不章；先生之学说，或有时而可商。惟此独立之精神、自由之思想，历千万祀<sup id="fnref:6" role="doc-noteref"><a href="#fn:6" class="footnote" rel="footnote">6</a></sup>，与天壤而同久，共三光<sup id="fnref:7" role="doc-noteref"><a href="#fn:7" class="footnote" rel="footnote">7</a></sup>而永光。</p>
+  <p>士之读书治学，盖将以脱心志扵俗谛<sup id="fnref:4"><a href="#fn:4" class="footnote" rel="footnote" role="doc-noteref">4</a></sup>之桎梏，真理因得以发扬。思想而不自由，毋宁死耳。斯古今仁圣所同殉之精义，夫岂庸鄙之敢望。先生以一死见其独立自由之意志，非所论扵一人之恩怨、一姓之兴亡。呜呼！树兹石扵讲舍，系哀思而不忘，表哲人之奇节，诉真宰<sup id="fnref:5"><a href="#fn:5" class="footnote" rel="footnote" role="doc-noteref">5</a></sup>之茫茫。来世不可知者也。先生之著述，或有时而不章；先生之学说，或有时而可商。惟此独立之精神、自由之思想，历千万祀<sup id="fnref:6"><a href="#fn:6" class="footnote" rel="footnote" role="doc-noteref">6</a></sup>，与天壤而同久，共三光<sup id="fnref:7"><a href="#fn:7" class="footnote" rel="footnote" role="doc-noteref">7</a></sup>而永光。</p>
 </blockquote>
 
 <p align="center"><a href="/figures/2023-05-06-王国维纪念碑.jpg"><img src="/figures/2023-05-06-王国维纪念碑-preview.jpg" alt="王国维纪念碑" /></a></p>
@@ -29371,25 +29371,25 @@ bagatelles），它表示出一种细腻的感情，但它却是与崇高背道�
 <p>Backlinks: <a href="/thoughts/2018/01/17/%E6%97%A0%E9%97%AE%E8%A5%BF%E4%B8%9C-%E8%AF%AD%E5%BD%95.html">《《无问西东》语录》</a></p>
 <div class="footnotes" role="doc-endnotes">
   <ol>
-    <li id="fn:1" role="doc-endnote">
+    <li id="fn:1">
       <p>佥：皆、全部。 <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:2" role="doc-endnote">
+    <li id="fn:2">
       <p>贞珉（zhēn mín）：石刻碑铭的美称。 <a href="#fnref:2" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:3" role="doc-endnote">
+    <li id="fn:3">
       <p>无竟：没有穷尽，没有边际。 <a href="#fnref:3" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:4" role="doc-endnote">
+    <li id="fn:4">
       <p>俗谛：梵語 sajvrti-satya。隨順世俗而說生滅等有之諦理。即指世間之事實與俗知之理。又作世俗諦、世諦、有諦。<a href="http://buddhaspace.org/dict/fk/data/%25E4%25BF%2597%25E8%25AB%25A6.html">参考</a> <a href="#fnref:4" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:5" role="doc-endnote">
+    <li id="fn:5">
       <p>真宰：天為萬物的主宰，故稱天為「真宰」。《莊子．齊物論》：「若有真宰，而特不得其眹。」唐．杜甫〈劍門〉詩：「吾將罪真宰，意欲鏟疊嶂。」<a href="https://pedia.cloud.edu.tw/Entry/Detail/?title=%E7%9C%9F%E5%AE%B0&amp;search=%E7%9C%9F%E5%AE%B0">参考</a> <a href="#fnref:5" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:6" role="doc-endnote">
+    <li id="fn:6">
       <p>祀：中國殷代指年。世，代。固有文不傳於後祀，聲遂絕於天下者矣。——唐· 柳宗元《與友人論爲文書》 <a href="#fnref:6" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
-    <li id="fn:7" role="doc-endnote">
+    <li id="fn:7">
       <p>三光：日、月、星的總稱。 <a href="#fnref:7" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>

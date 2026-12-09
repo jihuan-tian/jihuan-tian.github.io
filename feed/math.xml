@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed/math.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-12-07T10:52:37+08:00</updated><id>https://jihuan-tian.github.io/feed/math.xml</id><title type="html">止于至善 | Math</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">Understanding about the Jacobian matrix of an overlap map and a level set</title><link href="https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set.html" rel="alternate" type="text/html" title="Understanding about the Jacobian matrix of an overlap map and a level set" /><published>2026-06-16T00:00:00+08:00</published><updated>2026-06-16T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set</id><content type="html" xml:base="https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set.html"><![CDATA[<h1 id="jacobian-matrix-of-a-multivariable-map">Jacobian matrix of a multivariable map</h1>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="https://jihuan-tian.github.io/feed/math.xml" rel="self" type="application/atom+xml" /><link href="https://jihuan-tian.github.io/" rel="alternate" type="text/html" /><updated>2026-12-09T14:05:13+08:00</updated><id>https://jihuan-tian.github.io/feed/math.xml</id><title type="html">止于至善 | Math</title><subtitle>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</subtitle><author><name>Jihuan Tian</name></author><entry><title type="html">Understanding about the Jacobian matrix of an overlap map and a level set</title><link href="https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set.html" rel="alternate" type="text/html" title="Understanding about the Jacobian matrix of an overlap map and a level set" /><published>2026-06-16T00:00:00+08:00</published><updated>2026-06-16T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set</id><content type="html" xml:base="https://jihuan-tian.github.io/math/2026/06/16/understanding-about-jacobian-matrix-of-overlap-map-and-level-set.html"><![CDATA[<h1 id="jacobian-matrix-of-a-multivariable-map">Jacobian matrix of a multivariable map</h1>
 
 <p>For a map of multiple variables, \(F(x): \mathbb{R}^n \rightarrow \mathbb{R}^m\), its Taylor expansion at a point \(x_0\) is</p>
 
@@ -6112,7 +6112,7 @@ because both the differential \(1\)-forms
 vectors \(\{u_1(x), \cdots, u_k(x)\}\) in \(u(x)\) are ordered sets, the
 permutation of which defines an orientation.</p>
 
-<p>The resulted value \(\alpha(u)\) is actually a determinant<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup></p>
+<p>The resulted value \(\alpha(u)\) is actually a determinant<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup></p>
 
 \[\alpha(u) = 
 \begin{vmatrix}
@@ -6131,7 +6131,7 @@ the geometric meaning of determinant.</p>
 
 <div class="footnotes" role="doc-endnotes">
   <ol>
-    <li id="fn:1" role="doc-endnote">
+    <li id="fn:1">
       <p>The following display equation is wrapped around <code class="language-plaintext highlighter-rouge">\begin{equation*} ... \end{equation*}</code> for correct visualization in Emacs Org mode. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
@@ -6394,7 +6394,7 @@ i.e. \(\left\{ v_1,v_2,v_3 \right\}\).</p>
   <li>Under the unified theoretical foundation of Galerkin variation, direct coupling of the Galerkin BEM and Galerkin FEM is much easier in the senses of both numerical analysis and algorithm implementation. Such coupling endows BEM with the capability of handling field domains having multi-media, complex geometry and nonlinear parameters, which greatly enhances the applicability of BEM and outperforms FEM when solving infinite open domain problems.</li>
 </ol>
 
-<p>Backlinks: <a href="/thoughts/2022/12/31/%E5%8D%81%E5%B9%B4.html">《十年》</a>, <a href="/math/2023/05/25/voltage-distribution-simulation-using-3d-galerkin-bem.html">《Voltage distribution simulation using 3D Galerkin BEM》</a></p>]]></content><author><name>Jihuan Tian</name></author><category term="math" /><category term="hierbem" /><category term="bem" /><summary type="html"><![CDATA[目前，我已实现了基于纯代数方法的三维伽辽金边界元 C++ 算法库，主要包括奇异数值积分、矩阵压缩与操作、针对线性迭代求解器的大型矩阵预处理等关键模块。以拉普拉斯方程在狄利克雷边界、诺伊曼边界、混合边界条件下的三个子问题作为测试算例，验证了该算法库的正确性。]]></summary></entry><entry><title type="html">Clarification of basis, base and bases</title><link href="https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases.html" rel="alternate" type="text/html" title="Clarification of basis, base and bases" /><published>2022-11-14T00:00:00+08:00</published><updated>2022-11-14T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases</id><content type="html" xml:base="https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases.html"><![CDATA[<p>According to (Nelson 2008)<sup id="fnref:1" role="doc-noteref"><a href="#fn:1" class="footnote" rel="footnote">1</a></sup> P58</p>
+<p>Backlinks: <a href="/thoughts/2022/12/31/%E5%8D%81%E5%B9%B4.html">《十年》</a>, <a href="/math/2023/05/25/voltage-distribution-simulation-using-3d-galerkin-bem.html">《Voltage distribution simulation using 3D Galerkin BEM》</a></p>]]></content><author><name>Jihuan Tian</name></author><category term="math" /><category term="hierbem" /><category term="bem" /><summary type="html"><![CDATA[目前，我已实现了基于纯代数方法的三维伽辽金边界元 C++ 算法库，主要包括奇异数值积分、矩阵压缩与操作、针对线性迭代求解器的大型矩阵预处理等关键模块。以拉普拉斯方程在狄利克雷边界、诺伊曼边界、混合边界条件下的三个子问题作为测试算例，验证了该算法库的正确性。]]></summary></entry><entry><title type="html">Clarification of basis, base and bases</title><link href="https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases.html" rel="alternate" type="text/html" title="Clarification of basis, base and bases" /><published>2022-11-14T00:00:00+08:00</published><updated>2022-11-14T00:00:00+08:00</updated><id>https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases</id><content type="html" xml:base="https://jihuan-tian.github.io/math/2022/11/14/clarification-of-basis-base-and-bases.html"><![CDATA[<p>According to (Nelson 2008)<sup id="fnref:1"><a href="#fn:1" class="footnote" rel="footnote" role="doc-noteref">1</a></sup> P58</p>
 
 <ul>
   <li>base
@@ -6411,7 +6411,7 @@ i.e. \(\left\{ v_1,v_2,v_3 \right\}\).</p>
 
 <div class="footnotes" role="doc-endnotes">
   <ol>
-    <li id="fn:1" role="doc-endnote">
+    <li id="fn:1">
       <p>Nelson, David, ed. 2008. The Penguin Dictionary of Mathematics: Fourth Edition. 4th edition. London: Penguin Books. <a href="#fnref:1" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
@@ -6836,7 +6836,7 @@ pointwise sense. Hence we still need to prove \(u_n\) converges to
   \end{split}
 \end{equation*}\]
 
-<p>Comment For Sobolev norms in <sup id="fnref:Ada75" role="doc-noteref"><a href="#fn:Ada75" class="footnote" rel="footnote">1</a></sup>, there are also partial derivatives (in the weak sense) of different orders:</p>
+<p>Comment For Sobolev norms in <sup id="fnref:Ada75"><a href="#fn:Ada75" class="footnote" rel="footnote" role="doc-noteref">1</a></sup>, there are also partial derivatives (in the weak sense) of different orders:</p>
 
 \[\lVert u \rVert_{m, p} = \left( \sum_{\lvert \alpha \rvert \leq m} \lVert \partial^{\alpha} u \rVert_p^p \right)^{1 / p} \quad (1 \leq p &lt; \infty) .\]
 
@@ -6844,7 +6844,7 @@ pointwise sense. Hence we still need to prove \(u_n\) converges to
 
 <div class="footnotes" role="doc-endnotes">
   <ol>
-    <li id="fn:Ada75" role="doc-endnote">
+    <li id="fn:Ada75">
       <p>Robert Alexander Adams. Sobolev Spaces (Pure and applied mathematics, a series of monographs and textbooks).  PURE AND APPLIED MATHEMATICS: A series of Monographs and Textbooks ISBN: 9780120441501. Academic Press, June 1975. <a href="#fnref:Ada75" class="reversefootnote" role="doc-backlink">&#8617;</a></p>
     </li>
   </ol>
