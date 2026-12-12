@@ -3,8 +3,9 @@ layout: post
 title: 过程与体验
 date: 2025-12-21
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
+slug: process-and-experience
 ---
 
 做项目计划的关键不在于把计划的内容分门别类地写到哪里、用什么工具、用什么格式。关键在于我们是否规定了定时、定期做项目计划与回顾，且这在段时间里是否以一种认真、严谨的态度去审视项目进展与自身的表现。

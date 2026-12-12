@@ -3,8 +3,9 @@ layout: post
 title: "知识之网"
 date: 2025-11-01
 categories: [thoughts]
-tags: [学习方法]
+tags: [learning-methods]
 mathjax: false
+slug: a-web-of-knowledge
 ---
 
 知识体系的构建不能只是分类的或者分层级的，而应是网状的、彼此联接、相互映照的。

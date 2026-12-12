@@ -3,7 +3,8 @@ layout: post
 title: 文章的撰写与修改要“知止”
 date: 2021-12-29
 categories: [thoughts]
-tags: [科研,写作]
+tags: [research,writing]
+slug: know-when-to-stop-in-writing-and-revision
 ---
 
 > 知止而后有定

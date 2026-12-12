@@ -3,8 +3,9 @@ layout: post
 title: 《教授与疯子》摘录与笔记
 date: 2017-12-11
 categories: [thoughts]
-tags: [阅读,摘录]
+tags: [reading,excerpt]
 mathjax: false
+slug: notes-on-the-professor-and-the-madman
 ---
 
 > P30 人们花费了七十多年的时间，才创造了十二巨册的初版《牛津英语词典》，每一册都如墓碑一般大小。这个庞大的、献给国王的文学杰作完成于一九二八年，最初称为《新英语词典》，最后命名为《牛津英语词典》，按词首字母被人们称为OED。

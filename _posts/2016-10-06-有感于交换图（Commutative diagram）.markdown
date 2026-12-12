@@ -3,7 +3,8 @@ layout: post
 title: 有感于交换图（Commutative diagram）
 date: 2016-10-06
 categories: [thoughts]
-tags: [数学学习]
+tags: [math-learning]
+slug: thoughts-on-commutative-diagrams
 ---
 
 多少结构精美的空间， 

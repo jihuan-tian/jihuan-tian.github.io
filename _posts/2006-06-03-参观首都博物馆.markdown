@@ -3,8 +3,9 @@ layout: post
 title: 参观首都博物馆
 date: 2006-06-03
 categories: [thoughts]
-tags: [游览,随想]
+tags: [sightseeing,musings]
 mathjax: false
+slug: visit-to-the-capital-museum
 ---
 
 今天去参观了首都博物馆，其中展出的是来自[大英博物馆的珍品](http://news.sina.com.cn/c/2006-03-02/04208336908s.shtml)。比较了不起的是，从早上十点左右，几个人一路一口气转下去，直到下午三点，竟然把所有的展览基本浏览了一遍。

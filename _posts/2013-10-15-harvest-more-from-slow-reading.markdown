@@ -3,7 +3,7 @@ layout: post
 title: Harvest more from slow reading
 date: 2013-10-15
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
 ---
 

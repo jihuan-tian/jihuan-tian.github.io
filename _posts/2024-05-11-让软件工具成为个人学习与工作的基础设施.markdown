@@ -3,8 +3,9 @@ layout: post
 title: 让软件工具成为个人学习与工作的基础设施
 date: 2024-05-11
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
+slug: software-tools-as-personal-infrastructure
 ---
 
 要让各种软件工具——尤其是生产力工具——成为我们学习积累、科学研究、信息记录管理、项目开发等人生关键过程要素的稳固且可不断增长和拓展的基础设施。要使用能够让我们保持已有的数据格式与使用习惯，并通过练习和拓展不断提升使用效率，能够持续使用二十年以上乃至四五十年的软件。

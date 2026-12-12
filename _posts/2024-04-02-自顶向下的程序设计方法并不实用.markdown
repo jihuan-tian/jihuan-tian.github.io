@@ -3,8 +3,9 @@ layout: post
 title: 自顶向下的程序设计方法并不实用
 date: 2024-04-02
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: top-down-design-is-not-practical
 ---
 
 “算法”和“数据结构”是程序中的两个要素。将这两个概念并列地提出是为了方便我们在认知与逻辑上对其加以把握。但在具体的算法设计与编码实现上，这两个要素是交融、共生的，彼此之间有着多次迭代的推敲与琢磨过程。

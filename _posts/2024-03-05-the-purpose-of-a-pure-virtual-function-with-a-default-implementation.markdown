@@ -3,7 +3,7 @@ layout: post
 title: The purpose of a pure virtual function with a default implementation
 date: 2024-03-05
 categories: [computer]
-tags: [programming,C++]
+tags: [programming,c++]
 mathjax: false
 
 ---

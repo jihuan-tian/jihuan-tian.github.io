@@ -3,8 +3,9 @@ layout: post
 title: 要看一个人亲力亲为做了什么
 date: 2023-11-20
 categories: [thoughts]
-tags: [论语,管理提升]
+tags: [analects,self-management]
 mathjax: false
+slug: judge-people-by-what-they-do-themselves
 ---
 
 > 《论语·先进篇第十一 11.21》 子曰：「论笃是与，君子者乎？色庄者乎？」

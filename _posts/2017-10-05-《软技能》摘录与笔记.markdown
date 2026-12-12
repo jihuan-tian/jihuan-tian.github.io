@@ -3,8 +3,9 @@ layout: post
 title: 《软技能》摘录与笔记
 date: 2017-10-05
 categories: [thoughts]
-tags: [阅读,摘录,软技能,番茄工作法]
+tags: [reading,excerpt,soft-skills,pomodoro]
 mathjax: false
+slug: notes-on-soft-skills
 ---
 
 # Table of contents

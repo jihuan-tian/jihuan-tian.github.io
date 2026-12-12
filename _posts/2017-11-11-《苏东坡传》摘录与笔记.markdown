@@ -3,8 +3,9 @@ layout: post
 title: 《林语堂：苏东坡传》摘录与笔记
 date: 2017-11-11
 categories: [thoughts]
-tags: [阅读]
+tags: [reading]
 mathjax: false
+slug: notes-on-the-biography-of-su-dongpo
 ---
 
 - [卷一 童年与青年](#卷一-童年与青年)

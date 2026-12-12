@@ -3,7 +3,7 @@ layout: post
 title: Set default web browser for opening links on Linux
 date: 2022-06-07
 categories: [computer]
-tags: [Linux]
+tags: [linux]
 mathjax: false
 ---
 

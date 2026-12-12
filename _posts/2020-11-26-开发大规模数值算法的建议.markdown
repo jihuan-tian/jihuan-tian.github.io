@@ -3,7 +3,8 @@ layout: post
 title: 开发大规模数值算法的建议
 date: 2020-11-26
 categories: [thoughts]
-tags: [算法开发,C++]
+tags: [algorithm-development,c++]
+slug: advice-on-large-scale-numerical-algorithms
 ---
 
 结合我在数值算法开发中的经验与体会，总结出如下几点建议供大家参考。

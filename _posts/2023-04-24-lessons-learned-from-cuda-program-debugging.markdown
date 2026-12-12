@@ -3,7 +3,7 @@ layout: post
 title: Lessons learned from CUDA program debugging
 date: 2023-04-24
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
 ---
 

@@ -3,7 +3,8 @@ layout: post
 title: Lumino City通关启示
 date: 2018-10-05
 categories: [thoughts]
-tags: [随想,论语,设计,游戏]
+tags: [musings,analects,design,game]
+slug: lessons-from-finishing-lumino-city
 ---
 
 <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=450 src="https://music.163.com/outchain/player?type=1&id=34751629&auto=1&height=430" allow="autoplay"></iframe>

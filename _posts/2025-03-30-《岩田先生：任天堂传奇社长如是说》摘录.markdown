@@ -3,8 +3,9 @@ layout: post
 title: 《岩田先生：任天堂传奇社长如是说》摘录
 date: 2025-03-30
 categories: [thoughts]
-tags: [阅读,论语]
+tags: [reading,analects]
 mathjax: false
+slug: excerpt-ask-iwata
 ---
 
 - [大学时代，在电脑卖场遇见的伙伴们](#org1d83801)

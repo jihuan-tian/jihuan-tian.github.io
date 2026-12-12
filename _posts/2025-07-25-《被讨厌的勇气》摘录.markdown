@@ -3,8 +3,9 @@ layout: post
 title: 《被讨厌的勇气》摘录
 date: 2025-07-25
 categories: [thoughts]
-tags: [阅读]
+tags: [reading]
 mathjax: false
+slug: excerpt-the-courage-to-be-disliked
 ---
 
 - [阿德勒心理学要点整理](#阿德勒心理学要点整理)

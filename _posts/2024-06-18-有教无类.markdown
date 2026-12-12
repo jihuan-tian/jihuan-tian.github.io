@@ -3,8 +3,9 @@ layout: post
 title: 有教无类
 date: 2024-06-18
 categories: [thoughts]
-tags: [论语,随想]
+tags: [analects,musings]
 mathjax: false
+slug: education-admits-no-categories
 ---
 
 > 《论语·卫灵公篇第十五 15.39》 子曰：「有教无类。」 

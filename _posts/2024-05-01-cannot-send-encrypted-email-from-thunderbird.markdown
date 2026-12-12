@@ -3,7 +3,7 @@ layout: post
 title: Cannot send encrypted email from Thunderbird
 date: 2024-05-01
 categories: [computer]
-tags: [Thunderbird,gpg]
+tags: [thunderbird,gpg]
 mathjax: false
 ---
 

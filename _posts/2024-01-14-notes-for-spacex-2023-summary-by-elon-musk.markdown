@@ -3,7 +3,7 @@ layout: post
 title: Notes for SpaceX 2023 summary by Elon Musk
 date: 2024-01-14
 categories: [thoughts]
-tags: [SpaceX]
+tags: [spacex]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Setup SSH server using public key authentication
 date: 2023-07-02
 categories: [computer]
-tags: [network,Linux]
+tags: [network,linux]
 mathjax: false
 ---
 

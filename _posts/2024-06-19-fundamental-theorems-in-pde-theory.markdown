@@ -3,7 +3,7 @@ layout: post
 title: Fundamental theorems in PDE theory
 date: 2024-06-19
 categories: [math]
-tags: [PDE]
+tags: [pde]
 mathjax: true
 ---
 

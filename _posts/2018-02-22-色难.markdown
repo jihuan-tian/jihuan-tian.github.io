@@ -3,7 +3,8 @@ layout: post
 title: 色难
 date: 2018-02-22
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
+slug: the-hard-part-is-ones-countenance
 ---
 
 > 《论语 为政篇第二 2.8》子夏问孝。子曰：“色难。有事，弟子服其劳，有酒食，先生馔，曾是以为孝乎？”

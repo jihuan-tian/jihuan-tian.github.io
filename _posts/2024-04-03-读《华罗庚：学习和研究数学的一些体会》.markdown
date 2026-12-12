@@ -3,8 +3,9 @@ layout: post
 title: 读《华罗庚：学习和研究数学的一些体会》
 date: 2024-04-13
 categories: [thoughts]
-tags: [科研,学习方法]
+tags: [research,learning-methods]
 mathjax: false
+slug: notes-on-hua-luogeng-learning-mathematics
 ---
 
 一篇[老文章](https://www.cas.cn/zt/rwzt/jnhlgdcybzn/hlgwj/201011/t20101112_3009646.html)，如今读起来依旧发人深省。

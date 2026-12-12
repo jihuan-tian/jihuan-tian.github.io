@@ -3,7 +3,7 @@ layout: post
 title: My Wacom Intuos 4100
 date: 2023-09-26
 categories: [computer]
-tags: [Wacom,GoodNotes,iPad]
+tags: [wacom,goodnotes,ipad]
 mathjax: false
 ---
 

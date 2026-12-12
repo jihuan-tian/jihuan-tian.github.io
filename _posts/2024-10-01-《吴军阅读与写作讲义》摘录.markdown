@@ -3,8 +3,9 @@ layout: post
 title: 《吴军阅读与写作讲义》摘录
 date: 2024-10-01
 categories: [thoughts]
-tags: [摘录,写作]
+tags: [excerpt,writing]
 mathjax: false
+slug: excerpt-wu-jun-on-reading-and-writing
 ---
 
 - [总序](#org2bad5b7)

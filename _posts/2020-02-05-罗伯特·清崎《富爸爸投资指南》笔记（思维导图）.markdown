@@ -3,7 +3,8 @@ layout: post
 title: 罗伯特·清崎《富爸爸投资指南》笔记（思维导图）
 date: 2020-02-05
 categories: [thoughts]
-tags: [理财,思维导图]
+tags: [personal-finance,mind-map]
+slug: notes-on-rich-dad-guide-to-investing
 ---
 
 <p align="center"><img src="/figures/p69768029.jpg" alt="罗伯特·清崎《富爸爸投资指南》笔记（思维导图）" /></p>

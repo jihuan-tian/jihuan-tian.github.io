@@ -3,7 +3,7 @@ layout: post
 title: Customize the font in Firefox reader mode
 date: 2022-03-24
 categories: [computer]
-tags: [ergonomics,eyes-protection,Firefox]
+tags: [ergonomics,eyes-protection,firefox]
 mathjax: false
 ---
 

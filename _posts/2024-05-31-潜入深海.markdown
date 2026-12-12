@@ -3,8 +3,9 @@ layout: post
 title: 潜入深海
 date: 2024-05-31
 categories: [thoughts]
-tags: [随想]
+tags: [musings]
 mathjax: false
+slug: diving-into-the-deep-sea
 ---
 
 下面这幅画很好地描绘出了我从理论学习和算法开发的过程中获得的一种感悟。

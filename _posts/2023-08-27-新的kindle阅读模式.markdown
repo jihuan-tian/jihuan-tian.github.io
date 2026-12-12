@@ -3,8 +3,9 @@ layout: post
 title: 新的 Kindle 阅读模式
 date: 2023-08-27
 categories: [computer]
-tags: [Kindle,阅读]
+tags: [kindle,reading]
 mathjax: false
+slug: a-new-kindle-reading-mode
 ---
 
 通过 Kindle 上的集中式阅读取代手机上的碎片化阅读。相对于在电脑或手机上的浏览，使用 Kindle 更容易实现“慢阅读”，而非走马观花。同时，由于 Amazon Kindle 服务已退出中国，原先通过微信推送网文到 Kindle 设备的功能已不能使用，所以需要有新的流程收集和阅读网络文章。

@@ -3,7 +3,7 @@ layout: post
 title: Portable hard disk IO problem during rsync
 date: 2022-12-29
 categories: [computer]
-tags: [Linux,command,hardware]
+tags: [linux,command,hardware]
 mathjax: false
 ---
 

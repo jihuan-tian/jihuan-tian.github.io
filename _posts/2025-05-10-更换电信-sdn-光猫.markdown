@@ -5,6 +5,7 @@ date: 2025-05-10
 categories: [computer]
 tags: [network]
 mathjax: false
+slug: replacing-a-telecom-sdn-modem
 ---
 
 五一假期结束前，我在从九江回上海的高铁上远程工作时，就发网络非常不好， SSH 连接时断时续。一开始还以为是手机移动网络信号不好。到家以后第二天发现整个屋里访问外网都是时好时坏。具体情况是 WAN 网络大约每 10 分钟中断一次，中断时长大约 1~2 分钟。中断期间，登录网关管理界面，没有响应。

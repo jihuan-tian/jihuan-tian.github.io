@@ -3,8 +3,9 @@ layout: post
 title: 属于自己的研究
 date: 2024-05-17
 categories: [thoughts]
-tags: [随想,科研]
+tags: [musings,research]
 mathjax: false
+slug: research-that-is-ones-own
 ---
 
 一个人的奋斗像极了那些早年的航海家们率领着船员驶入不知终点与方向的深海；也像是携着一盏孤灯，被一团微弱的光晕笼罩，在地牢里层层深入、打怪摸索的探险家。此时，没有任何人能够告诉你眼下的答案、终极的目标以及判断是否已达目标的标准。只有源于人内心深处强大的信念才是接下来勇敢事迹的支撑。

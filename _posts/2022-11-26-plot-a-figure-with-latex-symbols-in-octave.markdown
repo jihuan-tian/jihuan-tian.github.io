@@ -3,7 +3,7 @@ layout: post
 title: Plot a figure with LaTeX symbols in Octave
 date: 2022-11-26
 categories: [computer]
-tags: [Octave, LaTeX]
+tags: [octave, latex]
 mathjax: false
 ---
 

@@ -3,8 +3,9 @@ layout: post
 title: 阅读文献的方式过于零散
 date: 2024-01-20
 categories: [thoughts]
-tags: [科研,文献]
+tags: [research,literature]
 mathjax: false
+slug: literature-reading-is-too-scattered
 ---
 
 目前阅读文献与记录笔记的方式过于零散，没有整合

@@ -3,8 +3,9 @@ layout: post
 title: 《费马大定理－一个困惑了世间智者358年的迷》摘录
 date: 2008-08-07
 categories: [thoughts]
-tags: [阅读,摘录]
+tags: [reading,excerpt]
 mathjax: true
+slug: excerpt-from-fermats-last-theorem
 ---
 
 # 摘录

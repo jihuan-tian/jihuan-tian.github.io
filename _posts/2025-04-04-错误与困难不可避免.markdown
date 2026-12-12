@@ -3,8 +3,9 @@ layout: post
 title: 错误与困难不可避免
 date: 2025-04-04
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: errors-and-difficulties-cannot-be-avoided
 ---
 
 在大的技术与应用方向、算法功能与性能指标、设计思想与开发原则的指引下，要大胆、自由地按理想中的方案进行设计、勇于尝试不同方案。实践过程中的每一步则要做得细心且扎实。不过，细心踏实做事绝不意味着谨小慎微或是为可能的错误时时处处担心，而应该做到《论语·颜渊篇第十二 12.4》中所说的“[君子不忧不惧]({% post_url 2020-12-11-君子不忧不惧 %})”。

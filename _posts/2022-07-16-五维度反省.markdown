@@ -3,8 +3,9 @@ layout: post
 title: 五维度反省
 date: 2022-07-16
 categories: [thoughts]
-tags: [管理提升,论语]
+tags: [self-management,analects]
 mathjax: false
+slug: reflection-in-five-dimensions
 ---
 
 今日清晨读到傅佩荣微信公众号的文章《每天睡前十分钟培养一种习惯》（[原视频](http://t.cn/A6htSPKd?m=4471956700673280&u=1247263945)）。其中提到：

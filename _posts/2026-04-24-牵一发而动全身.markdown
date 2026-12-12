@@ -3,8 +3,9 @@ layout: post
 title: 牵一发而动全身
 date: 2026-04-24
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: one-tug-moves-the-whole
 ---
 
 自从四月七号开始设计单元数据的预存储 (precomputation and storage of cell data used by a BEM bilinear form) ，到现在已将近三周，仍未完成。

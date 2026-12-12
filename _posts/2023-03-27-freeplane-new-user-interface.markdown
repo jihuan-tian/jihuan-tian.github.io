@@ -3,7 +3,7 @@ layout: post
 title: Freeplane's new user interface
 date: 2023-03-27
 categories: [thoughts]
-tags: [Freeplane]
+tags: [freeplane]
 mathjax: false
 ---
 

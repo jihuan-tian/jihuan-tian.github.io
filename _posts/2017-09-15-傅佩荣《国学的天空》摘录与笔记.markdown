@@ -3,8 +3,9 @@ layout: post
 title: 傅佩荣《国学的天空》摘录与笔记
 date: 2017-09-15
 categories: [thoughts]
-tags: [论语,傅佩荣,阅读,摘录]
+tags: [analects,fu-peirong,reading,excerpt]
 mathjax: false
+slug: notes-on-the-sky-of-chinese-learning
 ---
 
 # Table of contents

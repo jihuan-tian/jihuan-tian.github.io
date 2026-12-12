@@ -5,6 +5,7 @@ date: 2025-08-13
 categories: [thoughts]
 tags: [methodology]
 mathjax: false
+slug: how-to-learn-a-new-language-or-tool
 ---
 
 <a id="org5087e24"></a>

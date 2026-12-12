@@ -3,7 +3,7 @@ layout: post
 title: Documentation is crucial for numerical software projects
 date: 2025-12-14
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
 ---
 

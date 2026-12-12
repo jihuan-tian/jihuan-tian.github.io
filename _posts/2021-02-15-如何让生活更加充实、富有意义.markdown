@@ -3,7 +3,8 @@ layout: post
 title: 如何让生活更加充实、富有意义
 date: 2021-02-15
 categories: [thoughts]
-tags: [随想]
+tags: [musings]
+slug: a-fuller-and-more-meaningful-life
 ---
 
 1. 设定长远和终极目标，作为自己一生的引导。

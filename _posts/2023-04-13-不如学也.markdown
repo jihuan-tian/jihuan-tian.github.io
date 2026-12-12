@@ -3,8 +3,9 @@ layout: post
 title: 不如学也
 date: 2023-04-13
 categories: [thoughts]
-tags: [算法开发,论语]
+tags: [algorithm-development,analects]
 mathjax: false
+slug: better-to-learn
 ---
 
 > 《论语·卫灵公篇第十五 15.31》 子曰：「吾尝终日不食，终夜不寝，以思。无益，不如学也。」

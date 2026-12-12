@@ -3,8 +3,9 @@ layout: post
 title: Microsoft Office论文排版技巧
 date: 2009-04-19
 categories: [computer]
-tags: [MS-Office,排版]
+tags: [ms-office,typesetting]
 mathjax: false
+slug: thesis-typesetting-in-microsoft-office
 ---
 
 # Table of contents

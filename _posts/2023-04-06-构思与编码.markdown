@@ -3,8 +3,9 @@ layout: post
 title: 构思与编码
 date: 2023-04-06
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: conception-and-coding
 ---
 
 今天大致写出了用于计算 Galerkin 边界元中数值奇异积分的 producer-consumer 并行模型代码框架。虽然在细节实施上尚未完成，但也算是近期一直以来在未知的黑暗中不断摸索试探的一点点进展。

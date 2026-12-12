@@ -3,7 +3,8 @@ layout: post
 title: 认知过程
 date: 2017-02-01
 categories: [thoughts]
-tags: [哲学,康德]
+tags: [philosophy,kant]
+slug: the-process-of-cognition
 ---
 
 ![](/figures/p40385071.jpg)

@@ -3,7 +3,8 @@ layout: post
 title: 传道、授业、解惑
 date: 2018-02-03
 categories: [thoughts]
-tags: [学习方法]
+tags: [learning-methods]
+slug: transmit-the-way-teach-and-dispel-doubt
 ---
 
 ![](/figures/p48379901.jpg)

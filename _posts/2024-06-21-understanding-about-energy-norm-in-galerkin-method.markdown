@@ -3,7 +3,7 @@ layout: post
 title: Understanding about energy norm used in Galerkin method
 date: 2024-06-21
 categories: [math]
-tags: [PDE]
+tags: [pde]
 mathjax: true
 ---
 

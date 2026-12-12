@@ -3,8 +3,9 @@ layout: post
 title: 写作的准备工作
 date: 2025-11-28
 categories: [thoughts]
-tags: [写作]
+tags: [writing]
 mathjax: false
+slug: preparation-for-writing
 ---
 
 写作无疑是深度思考、加深理解与记忆的重要方式。写作前做如下准备是必要的。

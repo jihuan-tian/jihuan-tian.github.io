@@ -3,7 +3,7 @@ layout: post
 title: Listening to English audio with lyrics on Linux
 date: 2022-04-16
 categories: [computer]
-tags: [英语学习,Linux,multimedia,ffmpeg]
+tags: [english-learning,linux,multimedia,ffmpeg]
 mathjax: false
 ---
 

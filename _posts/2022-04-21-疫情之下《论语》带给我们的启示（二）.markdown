@@ -3,8 +3,9 @@ layout: post
 title: 疫情之下《论语》带给我们的启示（二）
 date: 2022-04-21
 categories: [thoughts]
-tags: [疫情,论语]
+tags: [pandemic,analects]
 mathjax: false
+slug: analects-under-the-pandemic-part-2
 ---
 
 如今，新冠以燎原之势在上海肆虐，在实质上深刻影响与改变着每个人的生活、情绪、认知与思想。时过境迁，当我再翻看《论语》，发现依然能够找到一些语录，或许可以给处于封控下的我们带来思考、理解、接受、淡然。

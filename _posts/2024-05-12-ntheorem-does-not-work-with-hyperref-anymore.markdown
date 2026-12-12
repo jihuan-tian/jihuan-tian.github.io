@@ -3,7 +3,7 @@ layout: post
 title: ntheorem does not work with hyperref anymore
 date: 2024-05-12
 categories: [computer]
-tags: [LaTeX]
+tags: [latex]
 mathjax: false
 ---
 

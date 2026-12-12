@@ -3,8 +3,9 @@ layout: post
 title: 不知老之将至云尔
 date: 2024-02-18
 categories: [thoughts]
-tags: [论语,家庭]
+tags: [analects,family]
 mathjax: false
+slug: unaware-that-old-age-is-coming
 ---
 
 去年五一回家期间给父母用上了树莓派，并将之前已淘汰的台式机中的 500 GB 硬盘拆了下来接在上面，作为数据仓库。虽然该硬盘只有 5000 rpm 的转速，且缓存仅有 16 MB ，所以数据传输速率欠佳，但这对于父母日常浏览照片、查看歌谱倒也基本够用了。然后，通过树莓派上的 Samba 文件服务器，让他们可以从笔记本电脑和 iPad 远程访问这些数据。

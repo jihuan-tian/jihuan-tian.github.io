@@ -3,8 +3,9 @@ layout: post
 title: “学之不讲”是吾忧也
 date: 2024-03-02
 categories: [thoughts]
-tags: [论语,科研]
+tags: [analects,research]
 mathjax: false
+slug: my-worry-is-learning-left-undiscussed
 ---
 
 > 《论语·子罕篇第九 9.29》子曰：「知者不惑，仁者不忧，勇者不惧。」

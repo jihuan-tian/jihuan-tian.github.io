@@ -3,7 +3,7 @@ layout: post
 title: Kindle jailbreak with an installation of MRPI, KUAL and KoReader
 date: 2025-06-17
 categories: [computer]
-tags: [Kindle]
+tags: [kindle]
 mathjax: false
 ---
 

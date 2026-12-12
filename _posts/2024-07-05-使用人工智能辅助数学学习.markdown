@@ -3,8 +3,9 @@ layout: post
 title: 使用人工智能辅助数学学习
 date: 2024-07-05
 categories: [thoughts]
-tags: [ai,科研]
+tags: [ai,research]
 mathjax: true
+slug: use-ai-to-assist-learning-mathematics
 ---
 
 我曾经尝试将整篇数学期刊文章上传给人工智能，然后作出如下的询问：

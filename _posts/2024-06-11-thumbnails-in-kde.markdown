@@ -3,7 +3,7 @@ layout: post
 title: Thumbnails in KDE
 date: 2024-06-11
 categories: [computer]
-tags: [KDE,Dolphin,Gwenview]
+tags: [kde,dolphin,gwenview]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Squash several minor Git commits into a single one
 date: 2023-03-27
 categories: [computer]
-tags: [Git]
+tags: [git]
 mathjax: false
 ---
 

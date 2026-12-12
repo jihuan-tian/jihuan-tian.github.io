@@ -3,7 +3,7 @@ layout: post
 title: Debian system could not start when fsckd failed for a LUKS partition
 date: 2025-02-21
 categories: [computer]
-tags: [Linux,hard-disk]
+tags: [linux,hard-disk]
 mathjax: false
 ---
 

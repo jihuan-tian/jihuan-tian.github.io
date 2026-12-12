@@ -3,7 +3,7 @@ layout: post
 title: Control figure size and text size in GNU Octave
 date: 2023-09-02
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

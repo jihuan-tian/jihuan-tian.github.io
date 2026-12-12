@@ -3,8 +3,9 @@ layout: post
 title: 严谨细致与不求甚解
 date: 2022-08-18
 categories: [thoughts]
-tags: [数学学习]
+tags: [math-learning]
 mathjax: false
+slug: rigor-versus-not-seeking-every-detail
 ---
 [这篇贴子](https://www.zhihu.com/question/47229428)提到了陶哲轩关于数学研究需要关注大图景的建议：
 

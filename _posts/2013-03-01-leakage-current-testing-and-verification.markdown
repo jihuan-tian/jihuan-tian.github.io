@@ -3,7 +3,7 @@ layout: post
 title: Leakage current testing and verification
 date: 2013-03-01
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
 ---
 

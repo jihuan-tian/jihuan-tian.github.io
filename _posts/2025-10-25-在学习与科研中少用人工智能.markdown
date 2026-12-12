@@ -5,6 +5,7 @@ date: 2025-10-25
 categories: [thoughts]
 tags: [ai]
 mathjax: false
+slug: use-less-ai-in-study-and-research
 ---
 
 对于在学习与科研中使用人工智能，我还是以前的观点：在信息获取的层面可以使用，但在信息的综合、思维、写作、编程、创造的层面尽量少用，尤其是对于学生而言，甚至还要禁用。

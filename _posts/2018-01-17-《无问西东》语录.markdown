@@ -3,7 +3,8 @@ layout: post
 title: 《无问西东》语录
 date: 2018-01-17
 categories: [thoughts]
-tags: [摘录,清华]
+tags: [excerpt,tsinghua]
+slug: quotes-from-forever-young
 ---
 
 <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=298 height=52 src="https://music.163.com/outchain/player?type=2&id=1409751393&auto=1&height=32" allow="autoplay"></iframe>

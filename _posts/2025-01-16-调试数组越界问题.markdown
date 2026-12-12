@@ -5,6 +5,7 @@ date: 2025-01-16
 categories: [computer]
 tags: [programming]
 mathjax: false
+slug: debugging-an-out-of-bounds-array
 ---
 
 为了理解 Git 的工作机制，近期尝试用 C 语言编写 Git 基本功能的简单实现。一如继往 ，在调试 SHA-1 哈希码与对象文件生成的过程中也遇到了一些“怪异”的错误。最终发现是数组越界导致的。由于编译器给出的错误只是现象而不是原因，而且是站在编译的角度来看的，因此当数组存在越界时，报出的错误往往非常“怪异”，显示的出错位置也一般不是错误的发源处。例如，今天在调试 git-in-c 时，程序在退出时会报 OpenSSL CTX 的 `free(str)` 出现问题。若怀疑是 OpenSSL 的问题，则根本无从下手解决。又使用了 valgrind 检测内存是否有错误，结果报告中的一个错误说是：

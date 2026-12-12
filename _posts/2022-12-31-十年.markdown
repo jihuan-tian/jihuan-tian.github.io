@@ -3,8 +3,9 @@ layout: post
 title: 十年
 date: 2022-12-31
 categories: [thoughts]
-tags: [算法开发,年终总结]
+tags: [algorithm-development,year-end-summary]
 mathjax: false
+slug: ten-years
 ---
 
 2022 年的最后一天是做年终总结的时候。而我在这里想要概略地回顾过去十年。

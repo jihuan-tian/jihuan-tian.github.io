@@ -3,7 +3,7 @@ layout: post
 title: Install software from official websites instead of Linux release
 date: 2022-04-05
 categories: [computer]
-tags: [Linux,Firefox]
+tags: [linux,firefox]
 mathjax: false
 ---
 

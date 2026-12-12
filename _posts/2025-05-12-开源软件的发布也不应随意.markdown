@@ -5,6 +5,7 @@ date: 2025-05-12
 categories: [thoughts]
 tags: [free-software]
 mathjax: false
+slug: open-source-releases-should-not-be-casual
 ---
 
 昨天试用了视频编辑软件 Kdenlive 的语音识别功能。该项功能并非 Kdenlive 自己拥有，而是依赖于 Python 的 vosk 包。由此也可以体现出 Linux 下各种工具协同配合的操作模式。

@@ -3,7 +3,7 @@ layout: post
 title: Reverse the colorbar in an Octave figure
 date: 2022-05-30
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

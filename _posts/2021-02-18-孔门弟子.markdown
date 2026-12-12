@@ -3,7 +3,8 @@ layout: post
 title: 孔门弟子
 date: 2021-02-18
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
+slug: disciples-of-confucius
 ---
 
 # Table of contents

@@ -3,7 +3,8 @@ layout: post
 title: 驾考科目一学习笔记（思维导图）
 date: 2019-12-21
 categories: [thoughts]
-tags: [开车,思维导图]
+tags: [driving,mind-map]
+slug: driving-test-subject-1-mind-map
 ---
 
 <p align="center"><img src="/figures/p68558456.jpg" alt="驾考科目一学习笔记（思维导图）" /></p>

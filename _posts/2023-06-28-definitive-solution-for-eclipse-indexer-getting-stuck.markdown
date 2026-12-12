@@ -3,7 +3,7 @@ layout: post
 title: Definitive solution for Eclipse indexer getting stuck
 date: 2023-06-28
 categories: [computer]
-tags: [Eclipse]
+tags: [eclipse]
 mathjax: false
 ---
 

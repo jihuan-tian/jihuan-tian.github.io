@@ -3,8 +3,9 @@ layout: post
 title: 《论语》中的生动画面：色斯举矣，翔而后集
 date: 2023-09-18
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
 mathjax: false
+slug: a-vivid-scene-from-the-analects
 ---
 
 > 《论语·乡党篇第十 10.27》 色斯举矣，翔而后集。曰：「山梁雌雉，时哉时哉！」子路共之，三嗅而作。

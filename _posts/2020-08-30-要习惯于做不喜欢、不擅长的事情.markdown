@@ -3,7 +3,8 @@ layout: post
 title: 要习惯于做不喜欢、不擅长的事情
 date: 2020-08-30
 categories: [thoughts]
-tags: [老子,刻意练习]
+tags: [laozi,deliberate-practice]
+slug: get-used-to-unwelcome-and-unskilled-work
 ---
 
 > 知人者智，自知者明。胜人者有力，自胜者强。知足者富。强行者有志。不失其所者久。死而不亡者，寿。《道德经·三十三》

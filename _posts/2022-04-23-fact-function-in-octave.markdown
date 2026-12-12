@@ -3,7 +3,7 @@ layout: post
 title: The "fact" function in Octave
 date: 2022-04-23
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

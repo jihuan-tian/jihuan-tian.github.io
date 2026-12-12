@@ -3,7 +3,7 @@ layout: post
 title: Installation of NVIDIA RTX A2000 graphic card and configuration for HiDPI
 date: 2022-09-13
 categories: [computer]
-tags: [hardware,NVIDIA,HiDPI]
+tags: [hardware,nvidia,hidpi]
 mathjax: false
 ---
 

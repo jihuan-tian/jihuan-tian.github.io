@@ -3,7 +3,8 @@ layout: post
 title: 康德辞典
 date: 2017-01-26
 categories: [thoughts]
-tags: [哲学,康德]
+tags: [philosophy,kant]
+slug: a-dictionary-of-kant
 ---
 
 \* 表象：

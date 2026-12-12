@@ -3,8 +3,9 @@ layout: post
 title: 打好基础
 date: 2025-03-28
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: lay-a-solid-foundation
 ---
 
 最近实现了 C++ 调用 Julia API 函数并与 Julia 计算结果进行对比的功能。有了这些基础设施，验证底层算法的效率得到子很大提升。原先底层线性代数计算的测试不够充分，虽然边界元算法计算结果看着没问题，但始终不太放心。现在相当于有了 C++ 与 Julia 同时计算、相互对比的两套系统，之前的疑虑就可以随着测试工作的展开逐渐打消。

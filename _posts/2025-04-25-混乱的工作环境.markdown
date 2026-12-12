@@ -3,8 +3,9 @@ layout: post
 title: 混乱的工作环境
 date: 2025-04-25
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: a-disorderly-place-of-work
 ---
 
 清华大学自动化系卓晴老师的书房给人留下很深的印象：这才是适合动手做事的样子。

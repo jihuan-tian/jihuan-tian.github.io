@@ -3,8 +3,9 @@ layout: post
 title: "《Just for Fun》摘录"
 date: 2025-10-14
 categories: [thoughts]
-tags: [摘录]
+tags: [excerpt]
 mathjax: false
+slug: excerpt-just-for-fun
 ---
 
 重新读了 Linus Torvalds 的自传《只是为了好玩》的英文版《Just for Fun》。从书中可以看出，尽管 Linus 做出了 Linux 操作系统内核与 Git 软件版本管理器这两个伟大的软件产品，并且建立起了一万多人的开发者社区，为软件的持续维护与更新提供了可靠保证，但 Linus 本人（即便是在成书时的 2001 年， Linus 31 岁，正值年轻气盛的时候）言行依旧谦虚，处世淡然。同样地，编写了 gcc 编译器、 gdb 程序调试器 、 Emacs 文本编辑器、 make 构建工具的 Richard Stallman 具有相似的品格。因此，无论是作为个人还是团体，我们没有必要刻意地向他人与世界展示自己的理论水平多么高、技术水平多么强，而应真实、谦逊地介绍我们的工作，勇于充分暴露自身的不足，持续改进、尽己所能做出贡献。所谓的“输出型学习”也不是为了人前炫耀，而仅应作为督促自己做出工作成果的激励。同时，也要警惕被国内浮躁、浮夸、侵权、盗名的坏风气侵蚀。

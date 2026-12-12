@@ -3,8 +3,9 @@ layout: post
 title: 回忆几个专注时刻
 date: 2025-04-26
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: recalling-a-few-moments-of-focus
 ---
 
 -   博士期间在清华大学图书馆的外文新书与文献阅览室查看各种资料，做文献调研。在 iBook G4 电脑上做笔记，整理文献综述。（参考[《在清华老馆的岁月》]({% post_url 2016-07-07-在清华老馆的岁月 %})）

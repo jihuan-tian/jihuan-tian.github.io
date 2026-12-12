@@ -5,6 +5,7 @@ date: 2026-06-30
 categories: [thoughts]
 tags: [programming]
 mathjax: false
+slug: glad-to-hear-of-ones-faults
 ---
 
 当程序的运行结果出现种种诡异现象时，我们不用过于担心和焦虑。它们可能仅仅是由于某个小错误导致，而并非意味着完全的失败或者错误百出——正所谓失之毫厘，谬以千里。

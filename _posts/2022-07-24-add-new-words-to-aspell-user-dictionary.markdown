@@ -3,7 +3,7 @@ layout: post
 title: Add new words to Aspell user dictionary
 date: 2022-07-24
 categories: [computer]
-tags: [Aspell,command,Bash]
+tags: [aspell,command,bash]
 mathjax: false
 ---
 

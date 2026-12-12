@@ -3,8 +3,9 @@ layout: post
 title: 《赫尔曼·黑塞：悉达多》摘录
 date: 2018-10-21
 categories: [thoughts]
-tags: [阅读]
+tags: [reading]
 mathjax: false
+slug: excerpt-from-siddhartha
 ---
 
 - [第一部](#第一部)

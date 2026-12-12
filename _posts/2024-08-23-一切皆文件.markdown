@@ -5,6 +5,7 @@ date: 2024-08-23
 categories: [thoughts]
 tags: [programming]
 mathjax: false
+slug: everything-is-a-file
 ---
 
 “一切皆文件”的模型是 UNIX 操作系统最重要的统一性设计理念（详见《UNIX编程艺术》，作者 Eric S. Raymond）。在其之后诞生的 Microsoft Windows、GNU/Linux、Mac OS X 等操作系统也都继承了这一理念。这个将复杂现实抽象为通用模型的设计思想从最初 UNIX 操作系统的诞生就一直贯彻于计算机软件开发中。

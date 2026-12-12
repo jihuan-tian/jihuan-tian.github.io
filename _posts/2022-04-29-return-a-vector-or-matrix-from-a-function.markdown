@@ -3,7 +3,7 @@ layout: post
 title: Return a vector or matrix from a function
 date: 2022-04-29
 categories: [computer]
-tags: [programming,C++,算法开发]
+tags: [programming,c++,algorithm-development]
 mathjax: false
 ---
 

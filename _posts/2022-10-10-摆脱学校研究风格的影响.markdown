@@ -3,8 +3,9 @@ layout: post
 title: 摆脱学校研究风格的影响
 date: 2025-02-17
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: leave-behind-the-research-style-of-school
 ---
 
 对我博士研究生期间的研究工作反省与检讨如下。

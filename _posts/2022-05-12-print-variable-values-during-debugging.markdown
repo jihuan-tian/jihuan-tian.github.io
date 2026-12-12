@@ -3,7 +3,7 @@ layout: post
 title: Print variable values during debugging
 date: 2022-05-12
 categories: [computer]
-tags: [算法开发,Octave,C++]
+tags: [algorithm-development,octave,c++]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: General work flow of writing a test case for the Galerkin BEM project
 date: 2024-03-07
 categories: [computer]
-tags: [bem,hierbem,CMake,unit-test]
+tags: [bem,hierbem,cmake,unit-test]
 mathjax: false
 ---
 

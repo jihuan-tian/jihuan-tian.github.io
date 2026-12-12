@@ -3,8 +3,9 @@ layout: post
 title: 共同开发算法库
 date: 2024-02-08
 categories: [thoughts]
-tags: [算法开发,管理提升]
+tags: [algorithm-development,self-management]
 mathjax: false
+slug: developing-an-algorithm-library-together
 ---
 
 与我自己独立做算法开发项目相比，当有同学参与到项目工作中开始共同开发后，则有更多的问题需要考虑与处理。这固然会花去更多的时间，但对于提升项目开发项率与质量是必须的。具体问题有：

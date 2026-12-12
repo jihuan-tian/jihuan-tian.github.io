@@ -5,6 +5,7 @@ date: 2022-12-30
 categories: [math]
 tags: [hierbem,bem]
 mathjax: false
+slug: bem-library-status-and-introduction
 ---
 
 目前，我已实现了基于纯代数方法的三维伽辽金边界元 C++ 算法库，主要包括奇异数值积分、矩阵压缩与操作、针对线性迭代求解器的大型矩阵预处理等关键模块。以拉普拉斯方程在狄利克雷边界、诺伊曼边界、混合边界条件下的三个子问题作为测试算例，验证了该算法库的正确性。

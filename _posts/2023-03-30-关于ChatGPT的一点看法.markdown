@@ -3,8 +3,9 @@ layout: post
 title: 关于 ChatGPT 的一点看法
 date: 2023-03-30
 categories: [thoughts]
-tags: [ai,ChatGPT]
+tags: [ai,chatgpt]
 mathjax: false
+slug: a-few-thoughts-on-chatgpt
 ---
 
 它只能分析，不能预测。按康德的说法，则是不能做综合判断。它分析所依赖的也只是现有的材料，且终究还是来源于人的思想与创作。同时，如何让其自动生成的结果以精准（accurate）、细腻（lapidary）、稳定（stable）的方式收敛到我们自己想要表达与实现的设计思想、表面与隐含的意思（connotation）、语义色彩与蕴味（nuances），是一个大难题或者是它根本就无法达到的。

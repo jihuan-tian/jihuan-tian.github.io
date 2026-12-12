@@ -3,8 +3,9 @@ layout: post
 title: 《别逗了，费曼先生》摘录
 date: 2025-04-23
 categories: [thoughts]
-tags: [摘录]
+tags: [excerpt]
 mathjax: false
+slug: excerpt-surely-youre-joking-mr-feynman
 ---
 
 - [短评](#orgb207446)

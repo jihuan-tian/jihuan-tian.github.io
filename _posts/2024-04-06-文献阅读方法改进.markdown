@@ -3,8 +3,9 @@ layout: post
 title: 文献阅读方法改进
 date: 2024-04-06
 categories: [thoughts]
-tags: [科研,文献]
+tags: [research,literature]
 mathjax: false
+slug: improving-the-way-of-reading-literature
 ---
 
 1.  纸版（用于精读）和电脑上电子版批注（用于速读）。其中纸版批注还包括推导步骤的补全和理顺。如果文献的打印效果不好，例如字体太小，就直接在iPad上批注。PDF文件并通过Zotero与电脑同步。所有电子稿用Zotero管理就很方便。打印稿则用文件盒分类收纳整理，用彩色标签纸定位具体文献章节。

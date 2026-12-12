@@ -5,6 +5,7 @@ date: 2024-01-02
 categories: [thoughts]
 tags: [hierbem,bem]
 mathjax: false
+slug: bem-library-summary-2023
 ---
 
 -   完成几个主要算法环节包括数值积分、矩阵计算、矩阵分解算法的并行化，比早期未优化版本性能提升 10 倍。

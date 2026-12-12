@@ -3,8 +3,9 @@ layout: post
 title: 劳而不怨
 date: 2023-05-06
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
 mathjax: false
+slug: toil-without-resentment
 ---
 
 > 《论语·里仁篇第四 4.18》子曰：「事父母几谏，见志不从，又敬不违，劳而不怨。」

@@ -3,8 +3,9 @@ layout: post
 title: 突破自己的认知范围
 date: 2024-07-04
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: beyond-ones-present-understanding
 ---
 
 当对一个问题百思不得其解或者证明与计算步骤异常复杂的时候，实际上已经隐约地表明当下采用的思路与方法并不凑效。若继续苦思冥想下去，往往是费力且图劳的，并且会适得其反，影响势气和信心。

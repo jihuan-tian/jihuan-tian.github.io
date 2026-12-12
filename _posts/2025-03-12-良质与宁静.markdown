@@ -3,8 +3,9 @@ layout: post
 title: 良质与宁静
 date: 2025-03-12
 categories: [thoughts]
-tags: [随想,算法开发]
+tags: [musings,algorithm-development]
 mathjax: false
+slug: quality-and-tranquility
 ---
 
 害怕出现问题及随后的一系列麻烦、不愿去厘清混乱与复杂，这都是缺乏勇气与宁静的心态，是懒惰与怯懦的表现。在这一点上需要学习与践行《[禅与摩托车维修艺术](https://www.amazon.com/%E7%A6%85%E4%B8%8E%E6%91%A9%E6%89%98%E8%BD%A6%E7%BB%B4%E4%BF%AE%E8%89%BA%E6%9C%AF-%E7%BE%8E-%E7%BD%97%E4%BC%AF%E7%89%B9%C2%B7M-%E6%B3%A2%E8%A5%BF%E6%A0%BC%EF%BC%88Robert-M-Pirsig%EF%BC%89-%E5%BC%A0%E5%9B%BD%E8%BE%B0/dp/B005O4PUFC)》一书中提到的寻找“良质”、保持“宁静”。唯有如此，才能将数值算法的开发与验证工作做扎实，且同样能将生活中遇到的种种问题都处理好。

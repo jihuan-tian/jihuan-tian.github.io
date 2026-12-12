@@ -3,8 +3,9 @@ layout: post
 title: 尽管平庸但也要努力做事
 date: 2025-11-21
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
+slug: work-hard-even-if-mediocre
 ---
 
 接之前写的《[接受自己的平庸]({% post_url 2025-10-09-接受自己的平庸 %})》：即便我们的写作能力、编码能力、软件架构设计能力还远远达不到理想的水平，甚至对某些理论与技术尚有欠缺，我们仍应以自身现有的学识与手艺去努力做事，包括写文章、写程序、创建并推进属于自己的的项目等一系列具有创造性和充分调动主观能动性的任务。

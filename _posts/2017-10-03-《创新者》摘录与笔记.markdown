@@ -3,8 +3,9 @@ layout: post
 title: 《创新者》摘录与笔记
 date: 2017-10-03
 categories: [thoughts]
-tags: [摘录,阅读,创新]
+tags: [excerpt,reading,innovation]
 mathjax: false
+slug: notes-on-the-innovators
 ---
 
 # Table of contents

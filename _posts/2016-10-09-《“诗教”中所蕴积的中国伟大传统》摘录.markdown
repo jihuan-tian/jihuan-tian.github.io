@@ -3,7 +3,8 @@ layout: post
 title: 《“诗教”中所蕴积的中国伟大传统》摘录
 date: 2016-10-09
 categories: [thoughts]
-tags: [论语,阅读]
+tags: [analects,reading]
+slug: excerpt-on-poetic-education-and-chinese-tradition
 ---
 
 原文：[https://m.douban.com/page/vub8tn3](https://m.douban.com/page/vub8tn3) 

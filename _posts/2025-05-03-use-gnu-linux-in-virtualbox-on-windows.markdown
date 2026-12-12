@@ -3,7 +3,7 @@ layout: post
 title: Use GNU Linux in Virtualbox on Windows
 date: 2025-05-03
 categories: [computer]
-tags: [Linux]
+tags: [linux]
 mathjax: false
 ---
 

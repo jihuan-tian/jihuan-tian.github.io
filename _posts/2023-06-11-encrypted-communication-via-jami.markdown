@@ -3,7 +3,7 @@ layout: post
 title: Encrypted communication via Jami
 date: 2023-06-11
 categories: [computer]
-tags: [Jami,network,security]
+tags: [jami,network,security]
 mathjax: false
 ---
 

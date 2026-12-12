@@ -3,8 +3,9 @@ layout: post
 title: 《黄仁勋:英伟达之芯（斯蒂芬·威特）》摘录
 date: 2025-03-19
 categories: [thoughts]
-tags: [阅读]
+tags: [reading]
 mathjax: false
+slug: excerpt-the-nvidia-way
 ---
 
 - [第2章 职涯早期：AMD、LSI和太阳微系统公司](#org4fb2125)

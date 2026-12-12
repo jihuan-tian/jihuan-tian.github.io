@@ -3,7 +3,7 @@ layout: post
 title: Octave figure window tuning for high DPI monitor
 date: 2022-10-17
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

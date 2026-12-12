@@ -3,7 +3,8 @@ layout: post
 title: 如何面对“建议”
 date: 2017-12-07
 categories: [thoughts]
-tags: [管理提升,论语]
+tags: [self-management,analects]
+slug: facing-advice
 ---
 
 本文从三个方面简单谈一下如何面对建议。包括别人提给自己的、自己给别人的以及来自专家和权威的建议。

@@ -3,8 +3,9 @@ layout: post
 title: 美丽心灵
 date: 2023-02-18
 categories: [thoughts]
-tags: [随想,科研,论语]
+tags: [musings,research,analects]
 mathjax: false
+slug: a-beautiful-mind
 ---
 
 电影《美丽心灵》中的约翰·纳什缘何算得上是心灵美，以前我对此并不理解。一位荣获诺贝尔经济学奖的大师，数学方面卓越的才华与能力毋庸置疑。但他只是沉浸于属于他的数学天地之中，还因自身的精神疾病给亲友、同事带来不少麻烦与痛苦，从中看不出丝毫中国人一般观念所认为的道德意义上的心灵美，更是毫无“感动中国”里提倡的那种自我牺牲与奉献精神。

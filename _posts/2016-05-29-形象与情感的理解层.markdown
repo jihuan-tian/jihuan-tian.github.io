@@ -3,7 +3,8 @@ layout: post
 title: 形象与情感的理解层
 date: 2016-05-29
 categories: [thoughts]
-tags: [学习方法]
+tags: [learning-methods]
+slug: layers-of-understanding-image-and-emotion
 ---
 
 对于概念的定性理解，似乎我一直以来都倾向于在概念本身的抽象层之上构建一个形象的、情感的理解层，再向上才是可以放心使用的应用层。这里所说的“情感上的理解”包括：

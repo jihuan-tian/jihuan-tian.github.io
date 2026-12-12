@@ -3,7 +3,7 @@ layout: post
 title: Upgrade Debian from Bullseye to Bookworm
 date: 2024-05-13
 categories: [computer]
-tags: [Debian]
+tags: [debian]
 mathjax: false
 ---
 

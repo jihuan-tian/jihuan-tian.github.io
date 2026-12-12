@@ -3,7 +3,7 @@ layout: post
 title: 教育的根本目的
 date: 2025-06-12
 categories: [thoughts]
-tags: [pedagogy,论语]
+tags: [pedagogy,analects]
 mathjax: false
 slug: ultimate-goal-of-education
 ---

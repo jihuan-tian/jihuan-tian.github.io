@@ -3,8 +3,9 @@ layout: post
 title: 从实数拓展到复数的代码修改基本完成
 date: 2025-05-11
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: real-to-complex-code-change-nearly-done
 ---
 
 五一假期前，我在尝试使我的伽辽金边界元数值算法库仅基于已有的一套代码而无需重写，就能从实数拓展到复数，从而不光能够求解静态问题，也能求解时谐的波动问题（亥姆霍兹方程，包括标量的声波方程与矢量的高频电磁场方程），从而具有更大的实用价值。在这个过程中，我发现 C++ 标准库中的复数类型 `std::complex` 无法从 CPU host 跨越至 CUDA device ，从而导致大量的编译错误。

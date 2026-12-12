@@ -3,7 +3,7 @@ layout: post
 title: Solve the problem of 100% CPU usage and system freeze from Firefox
 date: 2022-06-22
 categories: [computer]
-tags: [Firefox]
+tags: [firefox]
 mathjax: false
 ---
 

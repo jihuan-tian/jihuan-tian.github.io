@@ -5,6 +5,7 @@ date: 2025-04-04
 categories: [thoughts]
 tags: [note-taking]
 mathjax: false
+slug: work-first-then-tidy-up
 ---
 
 开发工作要专注、连贯，不宜一遇到新的现象与知识点便开始做记录。应该先集中精力，一鼓作气地把开发工作做完，之后再回顾与整理其间用到的各种信息与资料。这就要求在开发的过程中不详细记录，只快速捕捉、收藏灵感与信息。对此， Joplin 的 Web clipper ， Emacs Org capture ，乃至最简单的电子表格、幻灯片、草稿均可作此用途。

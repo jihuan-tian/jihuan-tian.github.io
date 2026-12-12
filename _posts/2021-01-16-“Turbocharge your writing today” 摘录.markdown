@@ -3,7 +3,8 @@ layout: post
 title: “Turbocharge your writing today” 摘录
 date: 2021-01-16
 categories: [thoughts]
-tags: [阅读,摘录,科研,写作]
+tags: [reading,excerpt,research,writing]
+slug: excerpt-turbocharge-your-writing-today
 ---
 
 Gardiner, Maria, and Hugh Kearns. 2011. “Turbocharge Your Writing Today.” Nature 475 (7354): 129–30.

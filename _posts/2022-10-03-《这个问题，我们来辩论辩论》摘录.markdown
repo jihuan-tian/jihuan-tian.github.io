@@ -3,8 +3,9 @@ layout: post
 title: 《这个问题，我们来辩论辩论》摘录
 date: 2022-10-03
 categories: [thoughts]
-tags: [科研,摘录,论语]
+tags: [research,excerpt,analects]
 mathjax: false
+slug: excerpt-lets-debate-this-question
 ---
 
 [原文链接](https://mp.weixin.qq.com/s/eMjWN8x7Bg2USs9rnd6j9A)

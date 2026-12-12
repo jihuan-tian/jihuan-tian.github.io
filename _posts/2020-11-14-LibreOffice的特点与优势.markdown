@@ -4,6 +4,7 @@ title: LibreOffice的特点与优势
 date: 2020-11-14
 categories: [computer]
 tags: [libreoffice]
+slug: features-and-advantages-of-libreoffice
 ---
 
 # Table of contents

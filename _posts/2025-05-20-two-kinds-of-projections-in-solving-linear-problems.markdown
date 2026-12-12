@@ -3,7 +3,7 @@ layout: post
 title: Two kinds of projections in solving linear problems
 date: 2025-05-20
 categories: [math]
-tags: [linear-algebra,PDE]
+tags: [linear-algebra,pde]
 mathjax: true
 ---
 

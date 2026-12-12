@@ -3,8 +3,9 @@ layout: post
 title: 代码修改与重构
 date: 2025-02-09
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: revise-and-refactor-with-care-and-courage
 ---
 
 必须要细心大胆地修改、重构代码，这样我的耐心才能得到磨炼，记忆力才能增强，技艺才会提升。其中，

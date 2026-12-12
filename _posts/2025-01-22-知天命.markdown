@@ -3,8 +3,9 @@ layout: post
 title: 知天命
 date: 2025-01-22
 categories: [thoughts]
-tags: [随想]
+tags: [musings]
 mathjax: false
+slug: know-the-mandate-of-heaven
 ---
 
 Even though I&rsquo;m not as old as 50s, I&rsquo;ve realized that I was born to do things which require great carefulness and rigorousness. This makes me reminiscent of the feeling of taking so many semester and Olympic exams during elementary school and middle school. In these exams, repeated checking every step of the solution, ensuring the correctness of every number and keeping the neatness of the calligraphy were all mandatory. Luckily, I had already got used to such kind of monotonous labor.

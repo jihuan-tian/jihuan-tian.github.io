@@ -5,6 +5,7 @@ date: 2025-01-01
 categories: [thoughts]
 tags: [hierbem,bem]
 mathjax: false
+slug: galerkin-bem-library-summary-2024
 ---
 
 首先感谢老同学 chaoslawful 在部分算法开发和软件工程方面给予的指点和帮助！同时，定期的讨论交流也使想法和技术方案得以逐渐清晰、稳固。

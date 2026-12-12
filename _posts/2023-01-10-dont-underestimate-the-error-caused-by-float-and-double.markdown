@@ -3,7 +3,7 @@ layout: post
 title: Don't underestimate the error caused by float and double
 date: 2023-01-10
 categories: [thoughts]
-tags: [算法开发,Octave,C++]
+tags: [algorithm-development,octave,c++]
 mathjax: true
 ---
 

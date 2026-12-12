@@ -3,7 +3,7 @@ layout: post
 title: Xorg occupies 100% CPU usage which makes Linux system freeze
 date: 2023-08-20
 categories: [computer]
-tags: [NVIDIA,bug]
+tags: [nvidia,bug]
 mathjax: false
 ---
 

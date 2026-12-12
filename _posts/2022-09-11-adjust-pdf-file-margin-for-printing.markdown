@@ -3,7 +3,7 @@ layout: post
 title: Adjust PDF file margin for printing
 date: 2022-09-11
 categories: [computer]
-tags: [PDF]
+tags: [pdf]
 mathjax: false
 ---
 

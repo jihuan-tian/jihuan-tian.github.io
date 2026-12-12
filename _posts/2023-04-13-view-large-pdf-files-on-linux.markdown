@@ -3,7 +3,7 @@ layout: post
 title: View large PDF files on Linux
 date: 2023-04-13
 categories: [computer]
-tags: [Linux,PDF]
+tags: [linux,pdf]
 mathjax: false
 ---
 

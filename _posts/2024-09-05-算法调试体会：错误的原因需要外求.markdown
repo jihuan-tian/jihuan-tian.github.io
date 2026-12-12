@@ -3,8 +3,9 @@ layout: post
 title: 算法调试体会：错误的原因需要外求
 date: 2024-09-05
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: seek-the-cause-of-an-error-outside
 ---
 
 关于映射（mapping）阶数、流形（manifold）类型、有限元空间阶数对于 Laplace 方程解的影响，我摸索并测试了一个多星期，终于得到了合理的解释。

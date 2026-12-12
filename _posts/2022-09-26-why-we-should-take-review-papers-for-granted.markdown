@@ -3,7 +3,7 @@ layout: post
 title: Why we should take review papers for granted
 date: 2022-09-26
 categories: [thoughts]
-tags: [科研,文献]
+tags: [research,literature]
 mathjax: false
 ---
 

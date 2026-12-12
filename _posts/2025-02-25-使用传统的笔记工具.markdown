@@ -5,6 +5,7 @@ date: 2025-02-25
 categories: [thoughts]
 tags: [note-taking]
 mathjax: false
+slug: use-traditional-note-taking-tools
 ---
 
 撰写笔记的关键在于要让自己进入到深度思考、理性判断、周密与大量推导的自由（free）、流畅（flow）、专注（focus）的 3F 状态中。除此之外，任何表面形式以及工具主义的要素都不再重要。凡是影响与阻碍上述三个状态的工具或者工作方式都是低效甚至无效的。

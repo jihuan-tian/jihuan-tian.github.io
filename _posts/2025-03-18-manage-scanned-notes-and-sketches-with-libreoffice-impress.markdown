@@ -3,7 +3,7 @@ layout: post
 title: Manage scanned notes and sketches with LibreOffice Impress
 date: 2025-03-19
 categories: [computer]
-tags: [libreoffice,Bash,note-taking]
+tags: [libreoffice,bash,note-taking]
 mathjax: false
 ---
 

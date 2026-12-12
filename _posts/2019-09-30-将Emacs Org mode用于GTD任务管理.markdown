@@ -3,7 +3,8 @@ layout: post
 title: 将Emacs Org mode用于GTD任务管理
 date: 2019-09-30
 categories: [thoughts]
-tags: [管理提升,org-mode,emacs,GTD]
+tags: [self-management,org-mode,emacs,gtd]
+slug: using-org-mode-for-gtd
 ---
 
 # Table of contents

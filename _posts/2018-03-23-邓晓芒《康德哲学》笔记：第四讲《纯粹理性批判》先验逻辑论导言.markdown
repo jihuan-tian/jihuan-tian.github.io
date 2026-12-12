@@ -3,7 +3,8 @@ layout: post
 title: 邓晓芒《康德哲学》笔记：第四讲《纯粹理性批判》先验逻辑论导言
 date: 2018-03-23
 categories: [thoughts]
-tags: [哲学,康德,思维导图]
+tags: [philosophy,kant,mind-map]
+slug: deng-xiaomang-on-kant-lecture-4-transcendental-logic
 ---
 
 ![](/figures/p49319882.jpg)

@@ -3,8 +3,9 @@ layout: post
 title: 道不同，不相为谋
 date: 2023-01-08
 categories: [thoughts]
-tags: [论语,随想]
+tags: [analects,musings]
 mathjax: false
+slug: different-ways-do-not-take-counsel-together
 ---
 
 <p align="center"><img src="/figures/2023-01-08-道不同不相为谋.jpg" alt="" /></p>

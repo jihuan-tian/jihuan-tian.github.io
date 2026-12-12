@@ -3,7 +3,7 @@ layout: post
 title: 编译工具与开发环境版本协同
 date: 2026-03-05
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
 slug: version-sync-between-build-tools
 ---

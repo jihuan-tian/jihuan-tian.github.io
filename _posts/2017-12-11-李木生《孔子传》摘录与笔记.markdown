@@ -3,8 +3,9 @@ layout: post
 title: 李木生《孔子传》摘录与笔记
 date: 2017-12-11
 categories: [thoughts]
-tags: [论语,阅读,摘录]
+tags: [analects,reading,excerpt]
 mathjax: false
+slug: notes-on-li-musheng-life-of-confucius
 ---
 
 # Table of contents

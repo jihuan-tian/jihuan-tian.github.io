@@ -3,7 +3,7 @@ layout: post
 title: Make iPad as an extension screen for Linux
 date: 2025-02-21
 categories: [computer]
-tags: [Linux,X-Window]
+tags: [linux,x-window]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Redirect program output to log files
 date: 2022-08-03
 categories: [computer]
-tags: [Bash,command]
+tags: [bash,command]
 mathjax: false
 ---
 

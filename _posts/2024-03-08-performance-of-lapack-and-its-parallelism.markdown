@@ -3,7 +3,7 @@ layout: post
 title: Performance of LAPACK and its parallelism
 date: 2023-12-16
 categories: [computer]
-tags: [LAPACK,HPC]
+tags: [lapack,hpc]
 mathjax: true
 ---
 

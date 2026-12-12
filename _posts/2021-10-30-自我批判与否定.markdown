@@ -3,7 +3,8 @@ layout: post
 title: 自我批判与否定
 date: 2021-10-30
 categories: [thoughts]
-tags: [科研,PhD]
+tags: [research,phd]
+slug: self-criticism-and-self-denial
 ---
 
 人需要自我反省、批判、否定、推翻、重构。

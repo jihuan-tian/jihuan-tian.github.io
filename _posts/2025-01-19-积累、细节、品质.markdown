@@ -3,8 +3,9 @@ layout: post
 title: 积累、细节、品质
 date: 2025-01-19
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: accumulation-detail-and-quality
 ---
 
 这既是我自己实践的体会，也是从比我更优秀的人那里获得的指点与启发。

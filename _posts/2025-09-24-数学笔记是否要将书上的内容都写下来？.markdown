@@ -3,8 +3,9 @@ layout: post
 title: 数学笔记是否要将书上的内容都写下来？
 date: 2025-09-24
 categories: [thoughts]
-tags: [数学学习]
+tags: [math-learning]
 mathjax: false
+slug: must-math-notes-copy-the-whole-book
 ---
 
 - [产生该问题的初衷](#org0f0c1d3)

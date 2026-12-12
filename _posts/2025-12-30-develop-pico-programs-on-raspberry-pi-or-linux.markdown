@@ -3,7 +3,7 @@ layout: post
 title: Develop Pico programs on Raspberry Pi or Linux
 date: 2025-12-30
 categories: [computer]
-tags: [Raspberry-Pi,CMake,GDB]
+tags: [raspberry-pi,cmake,gdb]
 mathjax: false
 ---
 

@@ -3,8 +3,9 @@ layout: post
 title: 举国体制
 date: 2022-10-08
 categories: [thoughts]
-tags: [科研,论语,儒家思想]
+tags: [research,analects,confucianism]
 mathjax: false
+slug: the-whole-nation-system
 ---
 
 “举国体制”是当下一个相当热门的讲法。例如，以举国之力发展芯片行业、造大飞机、搞大规模科研项目。似乎只要大就是好、就是了不起、就会令世人感到由衷的惊叹与敬佩。这种精神与品味倒是与电影《普罗米修斯》中“工程师”的巨物崇拜颇为类似，是一种相对原始的、感性的冲动。

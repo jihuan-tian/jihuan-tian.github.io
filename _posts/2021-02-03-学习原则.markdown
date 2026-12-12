@@ -3,7 +3,8 @@ layout: post
 title: 学习原则
 date: 2021-02-03
 categories: [thoughts]
-tags: [学习方法]
+tags: [learning-methods]
+slug: principles-of-learning
 ---
 
 1. 学习的态度（attitude）

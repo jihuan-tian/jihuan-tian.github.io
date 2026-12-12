@@ -3,7 +3,7 @@ layout: post
 title: Share files between Linux, Windows and iOS
 date: 2023-04-01
 categories: [computer]
-tags: [Linux,network,Samba]
+tags: [linux,network,samba]
 mathjax: false
 ---
 

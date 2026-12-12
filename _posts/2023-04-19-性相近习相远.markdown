@@ -3,8 +3,9 @@ layout: post
 title: 性相近，习相远
 date: 2023-04-19
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
 mathjax: false
+slug: natures-are-alike-habits-diverge
 ---
 
 > 《论语·阳货篇第十七 17.2》 子曰：「性相近也，习相远也。」

@@ -3,8 +3,9 @@ layout: post
 title: 克己复理
 date: 2024-02-04
 categories: [thoughts]
-tags: [论语,科研,清华]
+tags: [analects,research,tsinghua]
 mathjax: false
+slug: restrain-oneself-and-return-to-principle
 ---
 
 > 《论语·颜渊篇第十二 12.1》颜渊问仁。子曰：「克己复礼，为仁。一日克己复礼，天下归仁焉。为仁由己，而由仁乎哉？」颜渊曰：「请问其目？」子曰：「非礼勿视，非礼勿听，非礼勿言，非礼勿动。」颜渊曰：「回虽不敏，请事斯语矣！」

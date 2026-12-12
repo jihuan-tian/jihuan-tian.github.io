@@ -3,7 +3,7 @@ layout: post
 title: Writing and thinking are symbiotic
 date: 2022-09-02
 categories: [thoughts]
-tags: [写作]
+tags: [writing]
 mathjax: false
 ---
 

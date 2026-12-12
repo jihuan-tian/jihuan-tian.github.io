@@ -3,8 +3,9 @@ layout: post
 title: 产学研
 date: 2023-06-11
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: industry-university-and-research
 ---
 
 2014 年的时候我曾去位于上海松江的电子代工厂参观。入厂前正好赶上早上 8 点时分昼夜倒班的滚滚人潮。一眼望去，清一色地是稚嫩而疲倦的年轻打工人的脸庞。这其中透出的无助、无望、迷茫，让我觉得他们仿佛待宰的羔羊，在资本无情的胁迫下消耗着宝贵的精力、大好的青春时光、“君子不器”的无限人生可能。

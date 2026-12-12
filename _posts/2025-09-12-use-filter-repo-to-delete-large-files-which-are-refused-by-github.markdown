@@ -3,7 +3,7 @@ layout: post
 title: Use filter-repo to delete large files which are refused by GitHub
 date: 2025-09-12
 categories: [computer]
-tags: [Git]
+tags: [git]
 mathjax: false
 ---
 

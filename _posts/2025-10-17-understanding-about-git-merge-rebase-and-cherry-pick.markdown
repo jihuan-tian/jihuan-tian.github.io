@@ -3,7 +3,7 @@ layout: post
 title: "Understanding about Git merge, rebase and cherry-pick"
 date: 2025-10-17
 categories: [computer]
-tags: [Git]
+tags: [git]
 mathjax: false
 ---
 

@@ -3,8 +3,9 @@ layout: post
 title: 电脑升级至固态硬盘
 date: 2025-12-30
 categories: [thoughts]
-tags: [工具]
+tags: [tool]
 mathjax: false
+slug: upgrading-the-pc-to-an-ssd
 ---
 
 昨晚[电脑升级至 SATA 固态硬盘后]({% post_url 2025-12-29-migrate-system-from-4tb-disk-to-2tb-ssd-sata %})，操作系统启动、Emacs 编辑器启动、 Org Roam 笔记中大量 LaTeX 公式的即时预览、网页加载、文献管理软件 Zotero 启动等涉及大量小文件访问的应用速度都得到了大幅提升。其中，操作系统的启动速度提升了大约十倍。看来两千多元的投入还是非常值得的！这样一来，我于 2011 年 9 月组装的电脑用到现在依然非常流畅，用于边界元算法的开发与验证完全没问题。同时，对于安装在这台电脑上的诸多自由与开源软件我也有了 20 多年的使用经验与积累，且越来越得心应手。

@@ -5,6 +5,7 @@ date: 2024-04-20
 categories: [thoughts]
 tags: [hierbem,bem]
 mathjax: false
+slug: take-algorithm-complexity-seriously
 ---
 
 只提升计算机硬件的性能是不行的，必须要从根本上降低算法的复杂度。

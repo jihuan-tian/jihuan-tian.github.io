@@ -3,8 +3,9 @@ layout: post
 title: 保持平常心，细致而专注
 date: 2023-09-21
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
+slug: keep-calm-careful-and-focused
 ---
 
 不要因为逻辑关系的复杂、理论推导的步骤太多、算法层级嵌套得过深而给自己的心理和精神太多压力，以至于将其将其当作了头脑思维的包袱、记忆的负担——例如，我会经常担心记错或者忘记某个知识点。对此，正确的心态应如 ManateeLazyCat 在他的文章《[读传习录](https://manateelazycat.github.io/2023/09/02/reading-chuanxilu/)》中所讲的：

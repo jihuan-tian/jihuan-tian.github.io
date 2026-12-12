@@ -3,7 +3,8 @@ layout: post
 title: 听杨振宁先生国科大2019-05-09演讲摘录
 date: 2019-09-12
 categories: [thoughts]
-tags: [科研,视频,演讲]
+tags: [research,video,speech]
+slug: excerpt-from-a-talk-by-yang-chen-ning
 ---
 
 1. 当直觉与书本发生冲突时，是自己最好的学习机会。只有随时准备修正自己的直觉，才能不断进步。

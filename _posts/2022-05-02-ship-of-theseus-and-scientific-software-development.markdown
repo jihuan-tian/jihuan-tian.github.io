@@ -3,7 +3,7 @@ layout: post
 title: Ship of Theseus and scientific software development
 date: 2022-05-02
 categories: [thoughts]
-tags: [算法开发,Octave,C++]
+tags: [algorithm-development,octave,c++]
 mathjax: false
 ---
 

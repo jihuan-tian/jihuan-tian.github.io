@@ -3,8 +3,9 @@ layout: post
 title: 傅佩荣《论语300讲》摘录与笔记
 date: 2018-07-13
 categories: [thoughts]
-tags: [论语,傅佩荣,阅读,摘录]
+tags: [analects,fu-peirong,reading,excerpt]
 mathjax: false
+slug: notes-on-300-lectures-on-the-analects
 ---
 
 # Table of contents

@@ -3,7 +3,7 @@ layout: post
 title: Summary of multi-index convention for partial derivatives
 date: 2022-02-04
 categories: [math]
-tags: [PDE]
+tags: [pde]
 mathjax: true
 ---
 

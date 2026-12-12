@@ -5,6 +5,7 @@ date: 2024-05-21
 categories: [thoughts]
 tags: [travel]
 mathjax: false
+slug: a-trip-to-hangzhou
 ---
 
 本次与小仙女的杭州西湖游览历时两天（5 月 17 日至 18 日）。特意选在了五一节之后出行，为了避开人流高峰，减少感染新冠的风险，以免影响学习和工作，耗时误事。景点和路线的选择也倾向于小众但在小红书上颇受欢迎的。

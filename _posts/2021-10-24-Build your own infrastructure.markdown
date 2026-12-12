@@ -3,7 +3,7 @@ layout: post
 title: Build your own infrastructure
 date: 2021-10-24
 categories: [thoughts]
-tags: [算法开发,思想]
+tags: [algorithm-development,ideas]
 ---
 
 Working on an existing infrastructure developed by other people or team is completely different from building an infrastructure from scratch on your own, in the ways of thinking, in the design philosophy followed, in the methodology practiced, in the tool chain adopted, etc.

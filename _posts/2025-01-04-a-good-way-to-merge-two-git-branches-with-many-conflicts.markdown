@@ -3,7 +3,7 @@ layout: post
 title: A good way to merge two Git branches with many conflicts
 date: 2025-01-04
 categories: [computer]
-tags: [Git]
+tags: [git]
 mathjax: false
 ---
 

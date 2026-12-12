@@ -5,6 +5,7 @@ date: 2024-10-01
 categories: [thoughts]
 tags: [note-taking]
 mathjax: false
+slug: improve-notes-by-the-card-method
 ---
 
 近期读完了《卡片笔记写作法》一书。从中获得了不少启发，故整理出对于个人笔记的改进措施如下。

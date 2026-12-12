@@ -3,7 +3,7 @@ layout: post
 title: Disable alternate colors in KDE Plasma
 date: 2022-07-23
 categories: [computer]
-tags: [KDE]
+tags: [kde]
 mathjax: false
 ---
 

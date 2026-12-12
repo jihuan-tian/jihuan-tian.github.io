@@ -3,8 +3,9 @@ layout: post
 title: 《传习录》中关于精金的阐述
 date: 2024-07-07
 categories: [thoughts]
-tags: [科研,孟子,传习录]
+tags: [research,mencius,instructions-for-practical-living]
 mathjax: false
+slug: the-pure-gold-in-the-instructions-for-living
 ---
 
 > 盖所以为精金者，在足色，而不在分两，所以为圣者，在纯乎天理，而不在才力也。

@@ -3,8 +3,9 @@ layout: post
 title: 《论优美感和崇高感》摘录与笔记
 date: 2017-09-30
 categories: [thoughts]
-tags: [阅读,摘录,康德,哲学]
+tags: [reading,excerpt,kant,philosophy]
 mathjax: false
+slug: notes-on-the-beautiful-and-the-sublime
 ---
 
 康德. *论优美感和崇高感*. 商务印书馆, 2009. Kindle edition.

@@ -3,7 +3,7 @@ layout: post
 title: Use ddcutil to control external monitor
 date: 2023-03-02
 categories: [computer]
-tags: [Linux,command]
+tags: [linux,command]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: "Enable backlinks in Jekyll blog"
 date: 2024-09-28
 categories: [computer]
-tags: [Jekyll]
+tags: [jekyll]
 mathjax: false
 ---
 

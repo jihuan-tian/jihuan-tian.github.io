@@ -3,8 +3,9 @@ layout: post
 title: 编程与写作
 date: 2022-05-28
 categories: [thoughts]
-tags: [programming,写作]
+tags: [programming,writing]
 mathjax: false
+slug: programming-and-writing
 ---
 
 <p align="center"><img src="/figures/2022-05-28-强大心力.png" alt="" /></p>

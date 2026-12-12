@@ -3,8 +3,9 @@ layout: post
 title: 重读《哈尔莫斯：怎样做数学研究》
 date: 2025-07-19
 categories: [thoughts]
-tags: [数学学习,阅读]
+tags: [math-learning,reading]
 mathjax: false
+slug: rereading-halmos-on-doing-mathematics
 ---
 
 > 数学并非是一门演绎科学——那已是老生常谈了。当你试图去证明一个定理时，你不仅只是罗列假设，然后开始推理，你所要做的工作应是反复试验，不断摸索，猜测。

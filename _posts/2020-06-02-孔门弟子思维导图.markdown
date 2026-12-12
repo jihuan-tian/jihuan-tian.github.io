@@ -3,7 +3,8 @@ layout: post
 title: 孔门弟子思维导图
 date: 2020-06-02
 categories: [thoughts]
-tags: [思维导图,论语]
+tags: [mind-map,analects]
+slug: mind-map-of-the-disciples-of-confucius
 ---
 
 ![](/figures/p73117018.jpg)

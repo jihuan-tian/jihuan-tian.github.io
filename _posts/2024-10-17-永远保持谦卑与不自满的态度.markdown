@@ -3,8 +3,9 @@ layout: post
 title: 永远保持谦卑与不自满的态度
 date: 2024-10-17
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: stay-humble-and-never-self-satisfied
 ---
 
 根据我的经验与体会，曾经笃信的想法、判断、自我评价、决策并不一定总是正确的，尽管在当初毫不自知，自我感觉良好。

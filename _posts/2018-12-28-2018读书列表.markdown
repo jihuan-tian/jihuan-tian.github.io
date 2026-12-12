@@ -3,7 +3,8 @@ layout: post
 title: 2018读书列表
 date: 2018-12-28
 categories: [thoughts]
-tags: [阅读]
+tags: [reading]
+slug: reading-list-of-2018
 ---
 
 1. 2018-01-10: 奇特的一生 : 柳比歇夫坚持56年的“时间统计法” / \[俄\]格拉宁 / 侯焕闳、唐其慈 / 北京联合出版公司 / 2016-6-1

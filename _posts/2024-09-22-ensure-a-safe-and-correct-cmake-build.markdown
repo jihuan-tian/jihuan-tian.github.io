@@ -3,7 +3,7 @@ layout: post
 title: Ensure a safe and correct CMake build
 date: 2024-09-22
 categories: [computer]
-tags: [CMake]
+tags: [cmake]
 mathjax: false
 ---
 

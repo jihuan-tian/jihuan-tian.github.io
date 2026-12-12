@@ -3,8 +3,9 @@ layout: post
 title: 要记住两个状态
 date: 2024-12-13
 categories: [thoughts]
-tags: [习惯]
+tags: [habit]
 mathjax: false
+slug: remember-two-states
 ---
 
 要记住并保持两个状态：一是头脑异常清晰，注意力高度集中，数学推理非常流畅的状态；另一个是充分休息后神清气爽、焕然一新的状态。这就是一张一弛的道理，要通过休息、健身、冥想来实践。

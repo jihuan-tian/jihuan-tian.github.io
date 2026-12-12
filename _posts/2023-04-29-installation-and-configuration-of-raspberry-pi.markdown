@@ -3,7 +3,7 @@ layout: post
 title: Installation and configuration of Raspberry Pi
 date: 2023-04-29
 categories: [computer]
-tags: [Raspberry-Pi]
+tags: [raspberry-pi]
 mathjax: false
 ---
 

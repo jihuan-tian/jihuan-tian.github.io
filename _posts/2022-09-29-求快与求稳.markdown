@@ -3,8 +3,9 @@ layout: post
 title: 求快与求稳
 date: 2022-09-29
 categories: [thoughts]
-tags: [孟子,职场,输出型学习,科研,算法开发]
+tags: [mencius,workplace,output-learning,research,algorithm-development]
 mathjax: false
+slug: seeking-speed-versus-seeking-stability
 ---
 
 我越来越清晰地意识到这一点：

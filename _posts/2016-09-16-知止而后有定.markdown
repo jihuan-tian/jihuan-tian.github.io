@@ -3,7 +3,8 @@ layout: post
 title: 知止而后有定
 date: 2016-09-16
 categories: [thoughts]
-tags: [专注,管理提升]
+tags: [focus,self-management]
+slug: stability-comes-after-knowing-where-to-stop
 ---
 
 > 知止而后有定，定而后能静，静而后能安，安而后能虑，虑而后能得。

@@ -3,8 +3,9 @@ layout: post
 title: 涩泽荣一《论语与算盘》摘录与笔记
 date: 2017-09-28
 categories: [thoughts]
-tags: [论语,阅读,摘录]
+tags: [analects,reading,excerpt]
 mathjax: false
+slug: notes-on-the-analects-and-the-abacus
 ---
 
 # Table of contents

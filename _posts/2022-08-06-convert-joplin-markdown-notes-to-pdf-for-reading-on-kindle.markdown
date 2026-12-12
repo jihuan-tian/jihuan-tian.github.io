@@ -3,7 +3,7 @@ layout: post
 title: Convert Joplin Markdown notes to PDF for reading on Kindle
 date: 2022-08-06
 categories: [computer]
-tags: [Joplin,LaTeX,Pandoc,Kindle]
+tags: [joplin,latex,pandoc,kindle]
 mathjax: false
 ---
 

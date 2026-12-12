@@ -3,7 +3,7 @@ layout: post
 title: Compile ffmpeg with CUDA
 date: 2023-09-08
 categories: [computer]
-tags: [CUDA,ffmpeg]
+tags: [cuda,ffmpeg]
 mathjax: false
 ---
 

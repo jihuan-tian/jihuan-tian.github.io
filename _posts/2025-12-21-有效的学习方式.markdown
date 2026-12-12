@@ -3,8 +3,9 @@ layout: post
 title: 有效的学习方式
 date: 2025-12-21
 categories: [thoughts]
-tags: [学习方法]
+tags: [learning-methods]
 mathjax: false
+slug: an-effective-way-of-learning
 ---
 
 我以前学习数学理论与软件编程时，总是想在精读全书之后再去解题或者动手做项目。其结果往往是卡在某个地方，中途放弃。其实，最有效的学习方式应该是：

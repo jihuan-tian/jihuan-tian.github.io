@@ -3,8 +3,9 @@ layout: post
 title: 朱光潜《谈美》摘录与笔记
 date: 2018-02-09
 categories: [thoughts]
-tags: [阅读,摘录,美学,朱光潜]
+tags: [reading,excerpt,aesthetics,zhu-guangqian]
 mathjax: false
+slug: notes-on-zhu-guangqian-on-beauty
 ---
 
 # Table of contents

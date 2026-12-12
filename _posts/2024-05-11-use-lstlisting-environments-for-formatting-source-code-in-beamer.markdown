@@ -3,7 +3,7 @@ layout: post
 title: Use lstlisting environments for formatting source code in Beamer
 date: 2024-05-11
 categories: [computer]
-tags: [LaTeX,Beamer,lstlistings]
+tags: [latex,beamer,lstlistings]
 mathjax: false
 ---
 

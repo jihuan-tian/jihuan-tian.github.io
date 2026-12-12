@@ -3,8 +3,9 @@ layout: post
 title: 放弃中文译著
 date: 2023-06-29
 categories: [thoughts]
-tags: [阅读,英语学习]
+tags: [reading,english-learning]
 mathjax: false
+slug: give-up-chinese-translations
 ---
 
 我找到了《黒客与画家》（作者：Paul Graham）这本书的英文版。与之前读过的中文版略加对照，在第一章的开头就发现了翻译上的不准确或不恰当。例如，

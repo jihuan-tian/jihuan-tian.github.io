@@ -3,7 +3,7 @@ layout: post
 title: Review on GNU Octave
 date: 2023-08-30
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

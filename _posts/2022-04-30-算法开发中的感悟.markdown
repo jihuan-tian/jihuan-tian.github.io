@@ -3,8 +3,9 @@ layout: post
 title: 算法开发中的感悟
 date: 2022-04-30
 categories: [thoughts]
-tags: [随想,算法开发]
+tags: [musings,algorithm-development]
 mathjax: false
+slug: reflections-during-algorithm-development
 ---
 
 # 保持编程能力常青

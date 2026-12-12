@@ -3,7 +3,7 @@ layout: post
 title: Do not go gentle into that good night
 date: 2024-10-09
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
 ---
 

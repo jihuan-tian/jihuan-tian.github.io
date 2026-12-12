@@ -3,8 +3,9 @@ layout: post
 title: 在不同的数学知识之间构建关联
 date: 2024-11-16
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: link-different-parts-of-mathematics
 ---
 
 > 《[费马大定理－一个困惑了世间智者358年的迷]({% post_url 2008-08-07-《费马大定理》摘录 %})》

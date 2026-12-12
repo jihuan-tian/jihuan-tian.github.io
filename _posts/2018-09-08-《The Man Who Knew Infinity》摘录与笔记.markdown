@@ -3,8 +3,9 @@ layout: post
 title: 《The Man Who Knew Infinity》摘录与笔记
 date: 2018-09-08
 categories: [thoughts]
-tags: [阅读,摘录,数学学习]
+tags: [reading,excerpt,math-learning]
 mathjax: false
+slug: notes-on-the-man-who-knew-infinity
 ---
 
 # Table of contents

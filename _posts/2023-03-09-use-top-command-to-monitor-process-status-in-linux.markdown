@@ -3,7 +3,7 @@ layout: post
 title: Use top command to monitor process status in Linux
 date: 2023-03-09
 categories: [computer]
-tags: [command,Linux]
+tags: [command,linux]
 mathjax: false
 ---
 

@@ -3,8 +3,9 @@ layout: post
 title: "接受自己的平庸"
 date: 2025-10-09
 categories: [thoughts]
-tags: [管理提升]
+tags: [self-management]
 mathjax: false
+slug: accept-ones-own-mediocrity
 ---
 
 软件开发、文章撰写这类工作是没有标准答案的。软件究竟能否被用户接受，文章是否能够被出版社录用，这都没有一个明确的量化标准可以参考。因此，为了用户的接受与出版社的录用而将自己的目标设定为把事情做到完美无瑕，那么这些任务就会被无限地拖延（procrastination）下去。我自己便一直有这种拖延症：写文章的效率很低，往往困在一句话甚至是一个词上，反复修改，半天都写不出一段完整的内容。而这对于 HierBEM 项目开发与文档工作的推进是致命的。

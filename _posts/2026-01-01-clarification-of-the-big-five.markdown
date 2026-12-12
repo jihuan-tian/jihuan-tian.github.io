@@ -3,7 +3,7 @@ layout: post
 title: Clarification of the big-five
 date: 2026-01-01
 categories: [computer]
-tags: [C++]
+tags: [c++]
 mathjax: false
 ---
 

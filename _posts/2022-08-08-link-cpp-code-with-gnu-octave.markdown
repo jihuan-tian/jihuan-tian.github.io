@@ -3,7 +3,7 @@ layout: post
 title: Link C++ code with GNU Octave
 date: 2022-08-08
 categories: [computer]
-tags: [C++,Octave,算法开发]
+tags: [c++,octave,algorithm-development]
 mathjax: false
 ---
 

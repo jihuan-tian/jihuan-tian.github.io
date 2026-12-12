@@ -3,8 +3,9 @@ layout: post
 title: 平民的教育
 date: 2024-12-12
 categories: [thoughts]
-tags: [随想]
+tags: [musings]
 mathjax: false
+slug: education-for-ordinary-people
 ---
 
 观看了巴黎圣母院重开音乐会，感受顶级艺术的魅力，才知道自己乃至环境、体制的局限。品味顶级的科学与精湛的技艺亦然。

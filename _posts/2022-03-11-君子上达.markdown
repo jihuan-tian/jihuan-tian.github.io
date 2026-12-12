@@ -3,8 +3,9 @@ layout: post
 title: 君子上达
 date: 2022-03-11
 categories: [thoughts]
-tags: [论语,随想,算法开发]
+tags: [analects,musings,algorithm-development]
 mathjax: false
+slug: a-gentleman-reaches-upward
 ---
 
 > 《论语·宪问篇第十四 14.23》 子曰：「君子上达，小人下达。」

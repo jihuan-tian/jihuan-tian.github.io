@@ -3,7 +3,8 @@ layout: post
 title: 释放纯数学理论中的生产力
 date: 2020-08-29
 categories: [thoughts]
-tags: [数学学习,算法开发,职场,立志]
+tags: [math-learning,algorithm-development,workplace,aspiration]
+slug: release-productivity-in-pure-mathematics
 ---
 
 在一些从事工科研究与技术工作的人的观念里，纯粹的数学理论与工程应用实践是割裂的：似乎理论搞得越深入，就越是脱离实际，并且因无法在短时间内产生利益，从而难有用武之地。

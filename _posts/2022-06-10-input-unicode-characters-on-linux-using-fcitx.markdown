@@ -3,7 +3,7 @@ layout: post
 title: Input Unicode characters on Linux using Fcitx
 date: 2022-06-10
 categories: [computer]
-tags: [Fcitx]
+tags: [fcitx]
 mathjax: false
 ---
 

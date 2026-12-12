@@ -3,7 +3,7 @@ layout: post
 title: Understanding about ellipticity of operators
 date: 2024-06-07
 categories: [math]
-tags: [PDE]
+tags: [pde]
 mathjax: true
 ---
 

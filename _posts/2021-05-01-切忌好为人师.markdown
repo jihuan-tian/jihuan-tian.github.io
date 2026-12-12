@@ -3,7 +3,8 @@ layout: post
 title: 切忌好为人师
 date: 2021-05-01
 categories: [thoughts]
-tags: [孟子,随想]
+tags: [mencius,musings]
+slug: do-not-be-eager-to-instruct-others
 ---
 
 孟子于《离娄上》提到“人之患，在好为人师。”想来恐怕有如下几个原因使人如此。

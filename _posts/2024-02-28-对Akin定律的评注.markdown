@@ -3,8 +3,9 @@ layout: post
 title: 对 Akin 定律的评注
 date: 2024-02-28
 categories: [thoughts]
-tags: [阅读,管理提升]
+tags: [reading,self-management]
 mathjax: false
+slug: notes-on-akins-laws
 ---
 
 [Akin&rsquo;s Laws of Spacecraft Design](https://spacecraft.ssl.umd.edu/akins_laws.html)

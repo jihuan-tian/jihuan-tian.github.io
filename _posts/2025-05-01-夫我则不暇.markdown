@@ -3,8 +3,9 @@ layout: post
 title: 夫我则不暇
 date: 2025-05-01
 categories: [thoughts]
-tags: [随想,论语]
+tags: [musings,analects]
 mathjax: false
+slug: i-have-no-leisure-for-that
 ---
 
 > 《论语·宪问篇第十四 14.29》 贡方人。子曰：「赐也，贤乎哉？夫我则不暇！」

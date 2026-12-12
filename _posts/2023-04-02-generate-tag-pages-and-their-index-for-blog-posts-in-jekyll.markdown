@@ -3,7 +3,7 @@ layout: post
 title: Generate tag pages and their index for blog posts in Jekyll
 date: 2023-04-02
 categories: [computer]
-tags: [Jekyll,知识联接]
+tags: [jekyll,knowledge-connection]
 mathjax: false
 ---
 

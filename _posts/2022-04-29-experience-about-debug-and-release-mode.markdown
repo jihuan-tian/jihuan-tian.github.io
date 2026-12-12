@@ -3,7 +3,7 @@ layout: post
 title: Experience about debug and release mode
 date: 2022-04-29
 categories: [computer]
-tags: [programming,C++,算法开发]
+tags: [programming,c++,algorithm-development]
 mathjax: false
 ---
 

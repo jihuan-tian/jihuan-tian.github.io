@@ -3,8 +3,9 @@ layout: post
 title: 算法开发的两种模式
 date: 2026-05-06
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: two-modes-of-developing-algorithms
 ---
 
 在初次设计与开发 HierBEM 伽辽金边界元算法库时，因为我的目标明确且每次只涉及一条技术路线，采用提灯走夜路的方式——即，只需照亮与看清脚下的路和眼前的一片范围——便足以应对。身处围绕自己的一小团光晕中，在黑暗中试探地移动，就能逐步走向期望的终点。通过理论知识的学习与编程技能的训练，这团光晕的范围会不断扩大，从而让我在探索的过程中拥有更多的自信，提高了代码开发的效率与准确度。

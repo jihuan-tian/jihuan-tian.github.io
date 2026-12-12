@@ -3,7 +3,7 @@ layout: post
 title: 亥姆霍兹声学方程求解器调试体会
 date: 2026-01-15
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
 slug: helmholtz-acoustic-solver-debug-experience
 ---

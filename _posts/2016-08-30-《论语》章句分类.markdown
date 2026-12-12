@@ -3,7 +3,8 @@ layout: post
 title: 《论语》章句分类
 date: 2016-08-30
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
+slug: classifying-passages-of-the-analects
 ---
 
 # Table of contents

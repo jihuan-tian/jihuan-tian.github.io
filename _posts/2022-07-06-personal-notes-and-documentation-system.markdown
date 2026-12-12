@@ -3,7 +3,7 @@ layout: post
 title: Personal notes and documentation system
 date: 2022-07-06
 categories: [thoughts]
-tags: [note-taking,anki,LaTeX]
+tags: [note-taking,anki,latex]
 mathjax: false
 ---
 

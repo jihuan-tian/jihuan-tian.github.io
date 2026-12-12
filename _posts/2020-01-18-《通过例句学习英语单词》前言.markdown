@@ -3,7 +3,8 @@ layout: post
 title: 《通过例句学习英语单词》前言
 date: 2020-01-18
 categories: [thoughts]
-tags: [英语学习]
+tags: [english-learning]
+slug: preface-to-learning-english-words-by-example
 ---
 
 # Preface to "Learning English words via sentences"

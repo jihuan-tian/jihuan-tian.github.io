@@ -3,7 +3,7 @@ layout: post
 title: 不作期许，打消内耗
 date: 2026-01-29
 categories: [thoughts]
-tags: [管理提升,算法开发]
+tags: [self-management,algorithm-development]
 slug: discard-expectation-and-dispel-overthinking
 mathjax: false
 ---

@@ -3,7 +3,8 @@ layout: post
 title: 驾考科目三历程简记
 date: 2019-12-21
 categories: [thoughts]
-tags: [开车]
+tags: [driving]
+slug: a-brief-record-of-driving-test-subject-3
 ---
 
 # 11/18/19 科目三第一次考试：失败

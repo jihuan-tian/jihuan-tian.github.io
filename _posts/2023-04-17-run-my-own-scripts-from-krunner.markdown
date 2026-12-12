@@ -3,7 +3,7 @@ layout: post
 title: Run my own scripts from KRunner
 date: 2023-04-17
 categories: [computer]
-tags: [KDE]
+tags: [kde]
 mathjax: false
 ---
 

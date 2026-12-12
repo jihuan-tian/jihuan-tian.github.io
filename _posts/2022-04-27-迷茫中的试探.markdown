@@ -3,8 +3,9 @@ layout: post
 title: 迷茫中的试探
 date: 2022-04-27
 categories: [thoughts]
-tags: [数学学习]
+tags: [math-learning]
 mathjax: false
+slug: probing-one-step-while-feeling-lost
 ---
 
 证明数学定理需要找对路子，才会势如破竹。若使用蛮力，只会将自己搞得精疲力竭而无所得。当然，即便出现这样困顿的局面，也只是暂时的情况。这些迷茫中的试探构成了日后彻底澄清与理解一切的基础，甚至可以说是必由之路。因此，我们也不必对其感到厌恶与恐惧。反而要习惯于它的存在，做到平心静气地与之和平相处，并相信所有这些感受与经历自有其价值。

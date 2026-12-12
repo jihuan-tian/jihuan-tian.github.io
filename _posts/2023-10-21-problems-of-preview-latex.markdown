@@ -3,7 +3,7 @@ layout: post
 title: Problems of preview-latex
 date: 2023-10-21
 categories: [computer]
-tags: [LaTeX,preview-latex,AUCTeX,lstlistings]
+tags: [latex,preview-latex,auctex,lstlistings]
 mathjax: false
 ---
 

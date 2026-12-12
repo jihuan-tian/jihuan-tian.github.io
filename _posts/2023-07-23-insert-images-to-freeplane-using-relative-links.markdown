@@ -3,7 +3,7 @@ layout: post
 title: Insert images to Freeplane using relative links
 date: 2023-07-23
 categories: [computer]
-tags: [Freeplane]
+tags: [freeplane]
 mathjax: false
 ---
 

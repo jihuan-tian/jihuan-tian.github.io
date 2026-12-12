@@ -3,8 +3,9 @@ layout: post
 title: 博士研究点滴（2007）
 date: 2023-03-14
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
+slug: doctoral-research-notes-2007
 ---
 
 这里将我博士期研究期间的点滴与心路历程摘录出来，似乎仍有感触与启发。

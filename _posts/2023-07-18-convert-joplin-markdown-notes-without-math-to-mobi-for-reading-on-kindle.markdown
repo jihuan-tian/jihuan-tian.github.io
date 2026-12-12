@@ -3,7 +3,7 @@ layout: post
 title: Convert Joplin Markdown notes without math to mobi for reading on Kindle
 date: 2023-07-18
 categories: [computer]
-tags: [Kindle,Joplin,Pandoc]
+tags: [kindle,joplin,pandoc]
 mathjax: false
 ---
 

@@ -3,8 +3,9 @@ layout: post
 title: 实现数学算法前的准备工作
 date: 2024-11-30
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
+slug: prepare-before-coding-a-mathematical-algorithm
 ---
 
 就像是建筑施工要有张蓝图一样，在编程实现数学算法之前也要将相关的数学理论推导顺畅、整理清楚，形成一个流程或是大纲。根据这个大纲，再去构建数据结构、绘制算法流程。有了这两张蓝图在手，才可以开始编写代码。

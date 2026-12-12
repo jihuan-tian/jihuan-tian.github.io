@@ -3,8 +3,9 @@ layout: post
 title: 君子有所不为
 date: 2022-09-30
 categories: [thoughts]
-tags: [职场,论语,管理提升]
+tags: [workplace,analects,self-management]
 mathjax: false
+slug: things-a-gentleman-will-not-do
 ---
 
 > 《论语·子张篇第十九 19.4》子夏曰：“虽小道，必有可观者焉；致远恐泥，是以君子不为也。”

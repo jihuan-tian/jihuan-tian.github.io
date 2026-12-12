@@ -3,7 +3,7 @@ layout: post
 title: My early dreams
 date: 2023-04-14
 categories: [thoughts]
-tags: [回忆,数学学习]
+tags: [reminiscence,math-learning]
 mathjax: false
 ---
 

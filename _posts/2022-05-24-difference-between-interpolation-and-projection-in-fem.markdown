@@ -3,7 +3,7 @@ layout: post
 title: Difference between interpolation and projection in FEM
 date: 2022-05-24
 categories: [math]
-tags: [FEM]
+tags: [fem]
 mathjax: true
 ---
 

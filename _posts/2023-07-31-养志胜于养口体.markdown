@@ -3,8 +3,9 @@ layout: post
 title: 养志胜于养口体
 date: 2023-07-31
 categories: [thoughts]
-tags: [国学,孟子,家庭]
+tags: [chinese-classics,mencius,family]
 mathjax: false
+slug: nourish-the-will-rather-than-the-body
 ---
 
 昨日收到母亲买的土法工艺制成的豆瓣酱一罐。罐体制作精良，打开后里面的酱也非常香。以前我自己买过李锦记等牌子，但都没有这次的好。

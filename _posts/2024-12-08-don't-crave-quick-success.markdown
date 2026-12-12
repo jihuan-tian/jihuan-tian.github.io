@@ -3,7 +3,7 @@ layout: post
 title: Don't crave quick success
 date: 2024-12-08
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: true
 ---
 

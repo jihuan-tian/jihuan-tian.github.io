@@ -3,7 +3,7 @@ layout: post
 title: Enable the title bar of GTK+ 3 window in KDE Plasma
 date: 2022-06-21
 categories: [computer]
-tags: [KDE]
+tags: [kde]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Experience from CUDA program debugging
 date: 2023-02-21
 categories: [thoughts]
-tags: [算法开发]
+tags: [algorithm-development]
 mathjax: false
 ---
 

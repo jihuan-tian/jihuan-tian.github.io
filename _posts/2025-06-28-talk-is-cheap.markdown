@@ -3,7 +3,7 @@ layout: post
 title: "Talk is cheap"
 date: 2025-06-28
 categories: [thoughts]
-tags: [科研]
+tags: [research]
 mathjax: false
 ---
 

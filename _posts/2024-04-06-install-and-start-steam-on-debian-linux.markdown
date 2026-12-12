@@ -3,7 +3,7 @@ layout: post
 title: Install and start Steam on Debian Linux
 date: 2024-04-06
 categories: [computer]
-tags: [游戏]
+tags: [game]
 mathjax: false
 ---
 

@@ -3,7 +3,7 @@ layout: post
 title: Preserve tags, comments and ratings for files on Linux
 date: 2023-08-01
 categories: [computer]
-tags: [rsync,KDE,command,Dolphin]
+tags: [rsync,kde,command,dolphin]
 mathjax: false
 ---
 

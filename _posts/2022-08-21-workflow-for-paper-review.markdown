@@ -3,7 +3,7 @@ layout: post
 title: Workflow for paper review
 date: 2022-08-21
 categories: [thoughts]
-tags: [科研,文献,Zotero,org-mode]
+tags: [research,literature,zotero,org-mode]
 mathjax: false
 ---
 

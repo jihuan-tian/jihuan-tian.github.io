@@ -3,8 +3,9 @@ layout: post
 title: 不要建议、推荐、宣传、布道
 date: 2024-12-18
 categories: [thoughts]
-tags: [论语,孟子,随想]
+tags: [analects,mencius,musings]
 mathjax: false
+slug: do-not-advise-recommend-promote-or-preach
 ---
 
 不要轻易给他人提供建议（包括人生方向、职业发展、学习方法等）、推荐资源（包括书籍、视频）、宣传或布道某条理论多么深刻、某项技术多么强大、某个软件功能多么丰富。

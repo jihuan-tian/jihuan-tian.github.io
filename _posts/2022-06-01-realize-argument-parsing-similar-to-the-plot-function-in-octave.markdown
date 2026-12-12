@@ -3,7 +3,7 @@ layout: post
 title: Realize argument parsing similar to the "plot" function in Octave
 date: 2022-06-01
 categories: [computer]
-tags: [Octave]
+tags: [octave]
 mathjax: false
 ---
 

@@ -3,7 +3,8 @@ layout: post
 title: 好之者不如乐之者
 date: 2016-05-28
 categories: [thoughts]
-tags: [论语]
+tags: [analects]
+slug: joy-in-learning-beats-mere-liking
 ---
 
 孔子说：“知之者不如好之者，好之者不如乐之者”。

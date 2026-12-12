@@ -3,8 +3,9 @@ layout: post
 title: "关于复习电子版数学笔记不易保持专注的问题"
 date: 2025-09-26
 categories: [thoughts]
-tags: [数学学习]
+tags: [math-learning]
 mathjax: false
+slug: hard-to-focus-on-digital-math-notes
 ---
 
 我在复习 Org roam 数学笔记时，存在不容易进入心流状态并保持专注的问题。通过与 ChatGPT 的交谈，得到如下结论：

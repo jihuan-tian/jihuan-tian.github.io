@@ -3,7 +3,7 @@ layout: post
 title: Usage of the const keyword in C++
 date: 2021-01-15
 categories: [thoughts]
-tags: [programming,C++]
+tags: [programming,c++]
 mathjax: false
 ---
 

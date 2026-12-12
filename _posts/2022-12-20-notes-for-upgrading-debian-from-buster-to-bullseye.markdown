@@ -3,7 +3,7 @@ layout: post
 title: Notes for upgrading Debian from Buster to Bullseye
 date: 2022-12-20
 categories: [computer]
-tags: [Linux,Debian]
+tags: [linux,debian]
 mathjax: false
 ---
 

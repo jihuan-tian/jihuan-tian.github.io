@@ -3,8 +3,9 @@ layout: post
 title: 学习与研究自由
 date: 2022-07-03
 categories: [thoughts]
-tags: [科研,论语]
+tags: [research,analects]
 mathjax: false
+slug: freedom-of-learning-and-research
 ---
 
 自学数学最好能配有一本与个人拥有的理论基础和知识体系、对学科背景和发展历史的了解程度、习惯的逻辑推演和表述方式相契合，且推导过程细致入微、鲜有逻辑跳跃，同时又能上升到方法论层次而授人以渔的优秀教科书或专著。单就内容组织与数学推导的细致程度来说，当以德国人的著作更胜一筹（Teutonic thoroughness）。正所谓凡事怕认真二字，而“细致”便是“认真”的一个重要而具体的体现。

@@ -3,8 +3,9 @@ layout: post
 title: 如何面对终生学习
 date: 2022-04-13
 categories: [thoughts]
-tags: [科研,随想,孟子]
+tags: [research,musings,mencius]
 mathjax: false
+slug: how-to-face-lifelong-learning
 ---
 
 > 《孟子·离娄下》 是故君子有终身之忧，无一朝之患也。

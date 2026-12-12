@@ -3,7 +3,7 @@ layout: post
 title: Metaphor from Tiny Wings
 date: 2023-06-15
 categories: [thoughts]
-tags: [算法开发,论语,游戏]
+tags: [algorithm-development,analects,game]
 mathjax: false
 ---
 

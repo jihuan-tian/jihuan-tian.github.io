@@ -3,7 +3,7 @@ layout: post
 title: Noise reduction for recording using PulseAudio
 date: 2024-04-06
 categories: [computer]
-tags: [audio,multimedia,PulseAudio]
+tags: [audio,multimedia,pulseaudio]
 mathjax: false
 ---
 
