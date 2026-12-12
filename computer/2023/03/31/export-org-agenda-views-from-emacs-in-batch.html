@@ -74,16 +74,16 @@
           
             <a href="/tags/org-mode">org-mode</a>
           
-            <a href="/tags/GTD">GTD</a>
+            <a href="/tags/gtd">gtd</a>
           
         
       </time></p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
-    <p>As mentioned in the previous posts <a href="/thoughts/2019/04/30/%E4%BB%A5Emacs-Org-mode%E4%B8%BA%E6%A0%B8%E5%BF%83%E7%9A%84%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E6%96%B9%E6%A1%88.html">以 Emacs Org mode 为核心的任务管理方案</a> and <a href="/thoughts/2019/09/30/%E5%B0%86Emacs-Org-mode%E7%94%A8%E4%BA%8EGTD%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86.html">将 Emacs Org mode 用于 GTD 任务管理</a>, the basic philosophy and key procedures of GTD can be realized with Org agenda. For frequent reviewing of todo lists in inbox, finished tasks and deadlines, I need to export corresponding agenda views into HTML files and host them on my local Apache server. This export operation can be automated in batch by starting Emacs from the command line and executing the lisp function <code class="language-plaintext highlighter-rouge">org-batch-store-agenda-views</code>.</p>
+    <p>As mentioned in the previous posts <a href="/thoughts/2019/04/30/a-task-system-centered-on-org-mode.html">以 Emacs Org mode 为核心的任务管理方案</a> and <a href="/thoughts/2019/09/30/using-org-mode-for-gtd.html">将 Emacs Org mode 用于 GTD 任务管理</a>, the basic philosophy and key procedures of GTD can be realized with Org agenda. For frequent reviewing of todo lists in inbox, finished tasks and deadlines, I need to export corresponding agenda views into HTML files and host them on my local Apache server. This export operation can be automated in batch by starting Emacs from the command line and executing the lisp function <code class="language-plaintext highlighter-rouge">org-batch-store-agenda-views</code>.</p>
 
-<p>First, customize the variable <code class="language-plaintext highlighter-rouge">org-agenda-custom-commands</code> according to <a href="/thoughts/2019/09/30/%E5%B0%86Emacs-Org-mode%E7%94%A8%E4%BA%8EGTD%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86.html">this post</a>.</p>
+<p>First, customize the variable <code class="language-plaintext highlighter-rouge">org-agenda-custom-commands</code> according to <a href="/thoughts/2019/09/30/using-org-mode-for-gtd.html">this post</a>.</p>
 
 <p>To start Emacs from command line for the export, do not load the default <code class="language-plaintext highlighter-rouge">~/.emacs</code> initialization file, otherwise, Emacs will wait for user input about whether killing the server if there is already an Emacs process, or whether loading desktop files. Therefore, the command line option <code class="language-plaintext highlighter-rouge">-q</code> or <code class="language-plaintext highlighter-rouge">-Q</code> should be used.</p>
 

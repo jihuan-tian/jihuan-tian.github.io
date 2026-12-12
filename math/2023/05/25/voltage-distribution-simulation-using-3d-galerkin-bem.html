@@ -89,7 +89,7 @@
 <p align="center"><img src="/figures/2023-05-25-potential-distribution-left-zoom-in.png" alt="Potential distribution: left end zoomed in" /></p>
 <p align="center"><img src="/figures/2023-05-25-potential-distribution-label-zoom-in.png" alt="Potential distribution: label zoomed in" /></p>
 
-<p>在去年 12 月份，我已初步实现了求解混合边界条件下 Laplace 方程的<a href="/math/2022/12/30/%E8%BE%B9%E7%95%8C%E5%85%83%E7%AE%97%E6%B3%95%E5%BC%80%E5%8F%91%E7%8A%B6%E6%80%81%E4%B8%8E%E7%AE%97%E6%B3%95%E5%BA%93%E7%AE%80%E4%BB%8B.html">三维伽辽金边界元算法</a>。那个时候曾尝试求解该模型，程序徘徊于矩阵的构建长达五天时间，都未能进入到方程的求解阶段。今年以来通过学习、实践、应用 CUDA 编程技术，终于在今天收获上述结果。整个计算过程中，内存占用量在 13 GB，左右，并未超过我的服务器 16 GB 的总内存。</p>
+<p>在去年 12 月份，我已初步实现了求解混合边界条件下 Laplace 方程的<a href="/math/2022/12/30/bem-library-status-and-introduction.html">三维伽辽金边界元算法</a>。那个时候曾尝试求解该模型，程序徘徊于矩阵的构建长达五天时间，都未能进入到方程的求解阶段。今年以来通过学习、实践、应用 CUDA 编程技术，终于在今天收获上述结果。整个计算过程中，内存占用量在 13 GB，左右，并未超过我的服务器 16 GB 的总内存。</p>
 
 <p>若再回溯到 2020 年 10 月项目初期，那时我使用了 GNU Octave 对奇异数值积分与基于满阵的边界元方程进行求解。仅仅是 200 多个单元的模型也要计算一个多小时。而当单元数增加到 2000 左右时， Octave 脚本运行了一个多星期，导致整个机器卡死，也未得到任何结果。由此看来，对于有限元、边界元这种内存用量大、计算密集型的算法，除了对个别理论公式做解析性的推导、验证，否则从一开始就要远离 Octave 、 Python 这样的脚本语言。</p>
 
