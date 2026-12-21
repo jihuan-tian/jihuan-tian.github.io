@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>在Linux下使用UPS电源与监控程序配置 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="在Linux下使用UPS电源与监控程序配置" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="为了防止异外断电对台式机中的机械硬盘造成物理损伤以及丢失正在编辑的数据，我最近搜索调研了UPS电源。挑选的主要依据是相比于台式机的平均运行功率，UPS电源功率应留出一定的裕度。同时，要有能够在Linux系统下监测电源状态、并当电池耗尽后自动执行脚本程序的软件工具。最终，我购买了施奈德的后备式UPS电源APC BK650M2。" />
+<meta property="og:description" content="为了防止异外断电对台式机中的机械硬盘造成物理损伤以及丢失正在编辑的数据，我最近搜索调研了UPS电源。挑选的主要依据是相比于台式机的平均运行功率，UPS电源功率应留出一定的裕度。同时，要有能够在Linux系统下监测电源状态、并当电池耗尽后自动执行脚本程序的软件工具。最终，我购买了施奈德的后备式UPS电源APC BK650M2。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2021/11/21/ups-on-linux-and-monitoring-configuration.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2021/11/21/ups-on-linux-and-monitoring-configuration.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-11-21T16:37:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="在Linux下使用UPS电源与监控程序配置" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2021-11-21T16:37:00+08:00","datePublished":"2021-11-21T16:37:00+08:00","description":"为了防止异外断电对台式机中的机械硬盘造成物理损伤以及丢失正在编辑的数据，我最近搜索调研了UPS电源。挑选的主要依据是相比于台式机的平均运行功率，UPS电源功率应留出一定的裕度。同时，要有能够在Linux系统下监测电源状态、并当电池耗尽后自动执行脚本程序的软件工具。最终，我购买了施奈德的后备式UPS电源APC BK650M2。","headline":"在Linux下使用UPS电源与监控程序配置","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2021/11/21/ups-on-linux-and-monitoring-configuration.html"},"url":"https://jihuan-tian.github.io/computer/2021/11/21/ups-on-linux-and-monitoring-configuration.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">在Linux下使用UPS电源与监控程序配置</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2021-11-21T16:37:00+08:00" itemprop="datePublished">
+        Sun, Nov 21, W46, 2021 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/ups">ups</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>为了防止异外断电对台式机中的机械硬盘造成物理损伤以及丢失正在编辑的数据，我最近搜索调研了UPS电源。挑选的主要依据是相比于台式机的平均运行功率，UPS电源功率应留出一定的裕度。同时，要有能够在Linux系统下监测电源状态、并当电池耗尽后自动执行脚本程序的软件工具。最终，我购买了施奈德的后备式UPS电源APC BK650M2。</p>
+
+<p><img src="/figures/101087-20211121162903487-391495961.jpg" alt="" title="施奈德后备式UPS电源APC BK650M2" /></p>
+
+<p>图 1 施奈德后备式UPS电源APC BK650M2。</p>
+
+<p>虽然施奈德官方提供的PowerChute软件只支持Windows系统，但Linux下亦有<code class="language-plaintext highlighter-rouge">apcupsd</code>可以使用。该软件以守护进程的方式运行，通过串行数据通信的方式（串口或USB）实时获取UPS电源信息，包括当前外部输入电压、负载功率、电池电量等。当电池电量低于指定值时，会自动运行脚本程序<code class="language-plaintext highlighter-rouge">/etc/apcupsd/apccontrol</code>，以实现电脑系统的自动关闭或任何用户指定的操作。</p>
+
+<p>把UPS电源与电脑连好后，根据<code class="language-plaintext highlighter-rouge">apcupsd</code>的<a href="http://www.apcupsd.org/manual/manual.html">说明文档</a>，我们首先使用<code class="language-plaintext highlighter-rouge">lsusb</code>命令检查Linux系统是否能检测到已连接的UPS电源。</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ lsusb | grep Uninterruptible
+Bus 002 Device 004: ID 051d:0002 American Power Conversion Uninterruptible Power Supply
+</code></pre></div></div>
+
+<p>确认能够找到设备后，编辑<code class="language-plaintext highlighter-rouge">apcupsd</code>的配置文件<code class="language-plaintext highlighter-rouge">/etc/apcupsd/apcupsd.conf</code>，将其中<code class="language-plaintext highlighter-rouge">UPSCABLE</code>与<code class="language-plaintext highlighter-rouge">UPSTYPE</code>两项均设为<code class="language-plaintext highlighter-rouge">usb</code>。</p>
+
+<div class="language-conf highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">UPSCABLE</span> <span class="n">usb</span>
+<span class="n">UPSTYPE</span> <span class="n">usb</span>
+</code></pre></div></div>
+
+<p>因为台式机与UPS电源之间是通过USB通讯的，所以需要注释掉配置文件中的串口设置部分：</p>
+
+<div class="language-conf highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">DEVICE</span> /<span class="n">dev</span>/<span class="n">ttyS0</span>
+</code></pre></div></div>
+
+<p>接下来，设置一下当外部失去电力转为UPS供电后，电池剩余多少电量时电脑自动执行脚本程序<code class="language-plaintext highlighter-rouge">/etc/apcupsd/apccontrol</code>。我这里的设置条件是“电池电量小于5%或仅够支持3分钟”。</p>
+
+<div class="language-conf highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># When the battery level is &lt;= 5%, shutdown the computer.
+</span><span class="n">BATTERYLEVEL</span> <span class="m">5</span>
+<span class="c"># When the remaining power can only last 3 minutes, shutdown the computer.
+</span><span class="n">MINUTES</span> <span class="m">3</span>
+</code></pre></div></div>
+
+<p>在<code class="language-plaintext highlighter-rouge">/etc/apcupsd/apccontrol</code>中的<code class="language-plaintext highlighter-rouge">doshutdown</code>部分，我将原先的关闭系统指令替换为使系统进入睡眠状态。这样一来，等供电恢复后重新开机，则可以回到之前的工作状态。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">;;</span>
+doshutdown<span class="o">)</span>
+<span class="nb">echo</span> <span class="s2">"UPS </span><span class="k">${</span><span class="nv">2</span><span class="k">}</span><span class="s2"> initiated Shutdown Sequence"</span> | <span class="k">${</span><span class="nv">WALL</span><span class="k">}</span>
+<span class="c"># /usr/local/bin/scripts/umount_disks.sh</span>
+<span class="c"># echo "Veracrypt disks have been umounted!"</span>
+<span class="c"># ${SHUTDOWN} -h now "apcupsd UPS ${2} initiated shutdown"</span>
+<span class="nb">echo</span> <span class="s2">"System will enter into hibernation!"</span>
+systemctl hibernate
+<span class="p">;;</span>
+</code></pre></div></div>
+
+<p>至此，可以启动<code class="language-plaintext highlighter-rouge">apcupsd</code>系统服务了。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nv">$ </span><span class="nb">sudo</span> /etc/init.d/apcupsd start
+</code></pre></div></div>
+
+<p>该服务启动后，除了正常的UPS电源实时监测外，还会在本机的3551端口上开启一个Web服务器。我们可以在命令行终端使用<code class="language-plaintext highlighter-rouge">apcaccess</code>命令来获得电源的运行状态。其中的主要参数为：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">LINEV</code>：线电压</li>
+  <li><code class="language-plaintext highlighter-rouge">LOADPCT</code>：负载占比</li>
+  <li><code class="language-plaintext highlighter-rouge">TIMELEFT</code>：电池剩余维持时间</li>
+  <li><code class="language-plaintext highlighter-rouge">LOTRANS</code>：最低容许输入电压</li>
+  <li><code class="language-plaintext highlighter-rouge">HITRANS</code>：最高容许输入电压</li>
+  <li><code class="language-plaintext highlighter-rouge">BATTV</code>：电池输出电压</li>
+  <li><code class="language-plaintext highlighter-rouge">NOMPOWER</code>：额定功率</li>
+</ul>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ sudo apcaccess status
+APC : 001,036,0870
+DATE : 2021-09-03 13:09:29 +0800
+HOSTNAME : [YOUR-HOST-NAME]
+VERSION : 3.14.14 (31 May 2016) debian
+UPSNAME : [YOUR-UPS-NAME]
+CABLE : USB Cable
+DRIVER : USB UPS Driver
+UPSMODE : Stand Alone
+STARTTIME: 2021-09-03 13:03:24 +0800
+MODEL : Back-UPS BK650M2-CH
+STATUS : ONLINE
+LINEV : 226.0 Volts
+LOADPCT : 20.0 Percent
+BCHARGE : 100.0 Percent
+TIMELEFT : 29.9 Minutes
+MBATTCHG : 5 Percent
+MINTIMEL : 3 Minutes
+MAXTIME : 0 Seconds
+SENSE : Low
+LOTRANS : 160.0 Volts
+HITRANS : 278.0 Volts
+ALARMDEL : 30 Seconds
+BATTV : 13.5 Volts
+LASTXFER : No transfers since turnon
+NUMXFERS : 0
+TONBATT : 0 Seconds
+CUMONBATT: 0 Seconds
+XOFFBATT : N/A
+SELFTEST : OK
+STATFLAG : 0x05000008
+SERIALNO : 000000000000
+BATTDATE : 2001-01-01
+NOMINV : 220 Volts
+NOMBATTV : 12.0 Volts
+NOMPOWER : 390 Watts
+FIRMWARE : 294803G -292804G
+END APC : 2021-09-03 13:09:39 +0800
+</code></pre></div></div>
+
+
+  </div><a class="u-url" href="/computer/2021/11/21/ups-on-linux-and-monitoring-configuration.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

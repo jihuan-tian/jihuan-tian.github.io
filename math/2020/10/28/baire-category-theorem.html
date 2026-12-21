@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Baire Category Theorem | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Baire Category Theorem" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Theorem (Baire) Let \(X\) be a complete metric space and \(\{O_k\}_{k \geq 1}\) a countable collection of dense subsets of \(X\). Then \(\bigcap_{k=1}^{\infty} O_k\) is dense in \(X\)." />
+<meta property="og:description" content="Theorem (Baire) Let \(X\) be a complete metric space and \(\{O_k\}_{k \geq 1}\) a countable collection of dense subsets of \(X\). Then \(\bigcap_{k=1}^{\infty} O_k\) is dense in \(X\)." />
+<link rel="canonical" href="https://jihuan-tian.github.io/math/2020/10/28/baire-category-theorem.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/math/2020/10/28/baire-category-theorem.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2020-10-28T10:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Baire Category Theorem" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2020-10-28T10:00:00+08:00","datePublished":"2020-10-28T10:00:00+08:00","description":"Theorem (Baire) Let \\(X\\) be a complete metric space and \\(\\{O_k\\}_{k \\geq 1}\\) a countable collection of dense subsets of \\(X\\). Then \\(\\bigcap_{k=1}^{\\infty} O_k\\) is dense in \\(X\\).","headline":"Baire Category Theorem","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/math/2020/10/28/baire-category-theorem.html"},"url":"https://jihuan-tian.github.io/math/2020/10/28/baire-category-theorem.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+    <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/SVG"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/noUndefined.js", "TeX/AMScd.js"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      skipTags: ["script","noscript","style","textarea","pre","code"],
+      processEscapes: true,
+      processEnvironments: true,
+      preview: "TeX"
+    },
+    TeX: {
+      Macros: {
+        intd: "\\,{\\rm d}",
+        diff: "{\\rm d}",
+        Diff: "{\\rm D}",
+        pdiff: "\\partial",
+        DD: ["\\frac{\\diff}{\\diff #2}\\left( #1 \\right)", 2],
+        Dd: ["\\frac{\\diff #1}{\\diff #2}", 2],
+        PD: ["\\frac{\\pdiff}{\\pdiff #2}\\left( #1 \\right)", 2],
+        Pd: ["\\frac{\\pdiff #1}{\\pdiff #2}", 2],
+        rme: "{\\rm e}",
+        rmi: "{\\rm i}",
+        rmj: "{\\rm j}",
+        vect: ["\\boldsymbol{#1}", 1],
+        phs: ["\\dot{#1}", 1],
+        phsvect: ["\\boldsymbol{\\dot{#1}}", 1],
+        dform: ["\\overset{\\rightharpoonup}{\\boldsymbol{#1}}", 1],
+        cochain: ["\\overset{\\rightharpoonup}{#1}", 1],
+        bigabs: ["\\bigg\\lvert#1\\bigg\\rvert", 1],
+        Abs: ["\\big\\lvert#1\\big\\rvert", 1],
+        abs: ["\\lvert#1\\rvert", 1],
+        bignorm: ["\\bigg\\lVert#1\\bigg\\rVert", 1],
+        Norm: ["\\big\\lVert#1\\big\\rVert", 1],
+        norm: ["\\lVert#1\\rVert", 1],
+        normvect: "\\vect{n}",
+        ouset: ["\\overset{#3}{\\underset{#2}{#1}}", 3],
+        cscript: ["\\;\\; #1", 1],
+        suchthat: "\\textit{S.T. }",
+        prefstar: "\\ast",
+        restrict: "\\big\\vert",
+        sgn: "{\\rm sgn}",
+        erf: "{\\rm erf}",
+        Bd: "{\\rm Bd}",
+        Int: "{\\rm Int}",
+        dim: "{\\rm dim}",
+        rank: "{\\rm rank}",
+        range: "{\\rm range}",
+        divergence: "{\\rm div}",
+        curl: "{\\rm curl}",
+        grad: "{\\rm grad}",
+        tr: "{\\rm tr}",
+        lhs: "{\\rm LHS}",
+        rhs: "{\\rm RHS}",
+        span: "{\\rm span}",
+        diag: "{\\rm diag}",
+        argmin: "{\\rm argmin}",
+        argmax: "{\\rm argmax}",
+        esssup: "{\\rm esssup}",
+        essinf: "{\\rm essinf}",
+        kernel: "{\\rm ker}",
+        image: "{\\rm Im}",
+        diam: "{\\rm diam}",
+        dist: "{\\rm dist}",
+        const: "{\\rm const}",
+        real: "{\\rm Re}",
+        imag: "{\\rm Imag}"
+      },
+      equationNumbers: { autoNumber: "AMS" }
+    }
+  });
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+
+  
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Baire Category Theorem</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2020-10-28T10:00:00+08:00" itemprop="datePublished">
+        Wed, Oct 28, W43, 2020 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/math">Math</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/real-analysis">real-analysis</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><strong>Theorem</strong> (Baire) Let \(X\) be a complete metric space and \(\{O_k\}_{k \geq 1}\) a countable collection of dense subsets of \(X\). Then \(\bigcap_{k=1}^{\infty} O_k\) is dense in \(X\).</p>
+
+<p><strong>Analysis</strong>: <em>This theorem belongs to the kind of propositions from which there seems to be no obvious tools or conditions for us to directly produce something as intermediate results or clues. Usually, such circumstances require an additional structure constructed by ourselves to assist the proof. Note that although the wording “constructed” is used here, it is not <a href="https://mathworld.wolfram.com/ConstructiveProof.html">constructive proof</a>. For this theorem, we need to construct a sequence of successively embedded balls, each of which is contained in a corresponding \(O_k\) and any two balls from which are not tangent to each other. Meanwhile, the intersection of all these balls contains a point in any open set in \(X\), which proves its density.</em></p>
+
+<p><strong>Proof</strong>: Let \(U\) be an arbitrary open set in \(X\). Because \(O_1\) is dense in \(X\), \(O_1 \cap U\) is a nonempty open set. Select an \(x\) from \(O_1 \cap U\), there is an open ball \(B_1 = B(x_1, r_1)\) contained in \(O_1 \cap U\).</p>
+
+<p>Similarly, because \(O_2\) is dense, there is an \(x_2\) in \(O_2 \cap B_1\). Because \(O_2 \cap B_1\) is open, there is another open ball \(B_2 = B(x_2, r_2)\) embedded in \(B_1\). We can select the radius \(r_2\) of \(B_2\) to be small enough such that the boundary of \(B_2\) does not touch that of \(B_1\), i.e. the two balls are not internally tangent. To determine a valid value range of \(r_2\), two limiting cases should be considered.</p>
+
+<ol>
+  <li>When \(x_2\) is confined in the ball \(B(x_1, \frac{r_1}{2})\), as long as \(r_2\) is smaller than \(\frac{r_1}{2}\), \(B_2\) will not touch the boundary of \(B_1\) (see Figure 1).</li>
+  <li>When \(x_2\) is selected outside the ball \(B(x_1, \frac{r_1}{2})\), as long as \(r_2\) is smaller than \(r_1 - \rho(x_1, x_2)\), \(B_2\) will not touch the boundary of \(B_1\) (see Figure 2).</li>
+</ol>
+
+<p>Therefore, by selecting \(r_2 &lt; \min\{\frac{r_1}{2}, r_1 - \rho(x_1, x_2)\}\), \(B_2\) does not touch the boundary of \(B_1\) so that \(\bar{B}_2\) is completely contained within \(B_1\).</p>
+
+<p><img src="/figures/777042-20201028095849800-805620335.png" alt="" /></p>
+
+<p>Figure 1. \(B_2\) embedded in \(B_1\) when \(r_2 \approx \frac{r_1}{2}\).</p>
+
+<p><img src="/figures/777042-20201028095911394-1217020313.png" alt="" /></p>
+
+<p>Figure 2. \(B_2\) embedded in \(B_1\) when \(r_2 \approx r_1 - \rho(x_1, x_2)\).</p>
+
+<p>Continue the above operation, a sequence of open balls \(\{B_k\}\) can be obtained such that \(\bar{B}_{k+1} \subset B_k\), \(B_k \subset O_k\) and \(r_k \rightarrow 0\) when \(k \rightarrow \infty\). For any \(\varepsilon &gt; 0\), there exists \(N\) such that \(r_N &lt; \frac{\varepsilon}{2}\) and when \(m, n &gt; N\), \(x_m\) and \(x_n\), being the centers of \(B_m\) and \(B_n\) respectively, belong to the same ball \(B_N\). Hence, \(\rho(x_m, x_n) &lt; 2r_N &lt; \varepsilon\) and the sequence of ball centers \(\{x_k\}\) is a Cauchy sequence. Because \(X\) is complete, there exists \(x\) in \(X\) such that \(x_k \rightarrow x\).</p>
+
+<p>Because the sequence of balls are successively embedded, when \(k &gt; N\), \(x_k\) belongs to \(B_{N+1}\). In addition, because these ball are not internally tangent, the limit \(x\) of \(\{x_k\}\) is contained in \(\bar{B}_{N+1}\), which is also contained in \(B_N\) and then in \(O_N\). Note that this \(N\) is arbitrarily given, \(x\) belongs to \(\bigcap_{k=1}^{\infty} O_k\). Meanwhile, since any open ball \(B_k\) is contained in the open set \(U\), \(x\) also belongs to \(U\) and \(U \cap \{\bigcap_{k=1}^{\infty} O_k\}\) is not empty. Because \(U\) is arbitrary in \(X\), \(\bigcap_{k=1}^{\infty} O_k\) is dense.</p>
+
+\[\square\]
+
+<p>With Baire Theorem proved, Baire Category Theorem can be proved directly.</p>
+
+<p><strong>Theorem</strong> (Baire Category Theorem) Let \(X\) be a complete metric space. Then no nonempty open subset of \(X\) is of first category.</p>
+
+<p><strong>Proof</strong>: Let \(\{E_n\}\) be a countable collection of nowhere dense sets and \(O_n = (\bar{E}_n)^{\rm c}\), hence \(O_n\) is dense. Due to Baire Theorem, \(\bigcap_{n=1}^{\infty} O_n = \bigcap_{n=1}^{\infty} (\bar{E}_n)^{\rm c} = \left( \bigcup_{n=1}^{\infty} \bar{E}_n \right)^{\rm c}\) is dense in \(X\). Therefore, any nonempty open set \(U\) in \(X\) has a nonempty intersection with it, which means \(U\) is not contained in \(\bigcup_{n=1}^{\infty} \bar{E}_n\) and neither is it contained in \(\bigcup_{n=1}^{\infty} E_n\). So \(U\) is not of first category. N.B. Because \(X\) itself is a nonempty open set, \(X\) is not of first category.</p>
+
+\[\square\]
+
+
+  </div><a class="u-url" href="/math/2020/10/28/baire-category-theorem.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

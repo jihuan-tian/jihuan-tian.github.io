@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>制作显示欢迎信息的脚本程序 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="制作显示欢迎信息的脚本程序" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="终端程序恐怕是Linux用户使用最为频繁的了。我的Debian系统启动后便是直接进入的终端界面。为了在每次登录时或者是在X视窗环境下打开终端程序时显示一些欢迎信息，比如当前的日期、名人警句等，从而可以增加一些生活情趣，就可以创建一个脚本程序，然后在~/.bashrc文件调用它。我自己就写了一个welcome.sh，执行时首先显示当前登录的用户名与主机名，然后打印出当天的日期、当天处于今年的第几个星期——这一数据在项目汇报中常被使用。同时，显示当天是今年的第几天，计算出距离年末还有几天，这样就可以给自己警醒，“又一年即将过去，自己是否珍惜了时光？”。最后，脚本调用fortune程序，随机显示一些警句或有意思的话。将这些综合起来，写成welcome.sh脚本如下：" />
+<meta property="og:description" content="终端程序恐怕是Linux用户使用最为频繁的了。我的Debian系统启动后便是直接进入的终端界面。为了在每次登录时或者是在X视窗环境下打开终端程序时显示一些欢迎信息，比如当前的日期、名人警句等，从而可以增加一些生活情趣，就可以创建一个脚本程序，然后在~/.bashrc文件调用它。我自己就写了一个welcome.sh，执行时首先显示当前登录的用户名与主机名，然后打印出当天的日期、当天处于今年的第几个星期——这一数据在项目汇报中常被使用。同时，显示当天是今年的第几天，计算出距离年末还有几天，这样就可以给自己警醒，“又一年即将过去，自己是否珍惜了时光？”。最后，脚本调用fortune程序，随机显示一些警句或有意思的话。将这些综合起来，写成welcome.sh脚本如下：" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-06-18T18:48:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="制作显示欢迎信息的脚本程序" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2015-06-18T18:48:00+08:00","datePublished":"2015-06-18T18:48:00+08:00","description":"终端程序恐怕是Linux用户使用最为频繁的了。我的Debian系统启动后便是直接进入的终端界面。为了在每次登录时或者是在X视窗环境下打开终端程序时显示一些欢迎信息，比如当前的日期、名人警句等，从而可以增加一些生活情趣，就可以创建一个脚本程序，然后在~/.bashrc文件调用它。我自己就写了一个welcome.sh，执行时首先显示当前登录的用户名与主机名，然后打印出当天的日期、当天处于今年的第几个星期——这一数据在项目汇报中常被使用。同时，显示当天是今年的第几天，计算出距离年末还有几天，这样就可以给自己警醒，“又一年即将过去，自己是否珍惜了时光？”。最后，脚本调用fortune程序，随机显示一些警句或有意思的话。将这些综合起来，写成welcome.sh脚本如下：","headline":"制作显示欢迎信息的脚本程序","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html"},"url":"https://jihuan-tian.github.io/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">制作显示欢迎信息的脚本程序</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2015-06-18T18:48:00+08:00" itemprop="datePublished">
+        Thu, Jun 18, W24, 2015 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/linux">linux</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>终端程序恐怕是Linux用户使用最为频繁的了。我的Debian系统启动后便是直接进入的终端界面。为了在每次登录时或者是在X视窗环境下打开终端程序时显示一些欢迎信息，比如当前的日期、名人警句等，从而可以增加一些生活情趣，就可以创建一个脚本程序，然后在<strong>~/.bashrc</strong>文件调用它。我自己就写了一个<strong>welcome.sh</strong>，执行时首先显示当前登录的用户名与主机名，然后打印出当天的日期、当天处于今年的第几个星期——这一数据在项目汇报中常被使用。同时，显示当天是今年的第几天，计算出距离年末还有几天，这样就可以给自己警醒，“又一年即将过去，自己是否珍惜了时光？”。最后，脚本调用<strong>fortune</strong>程序，随机显示一些警句或有意思的话。将这些综合起来，写成<strong>welcome.sh</strong>脚本如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"welcome.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+welcome.sh [OPTIONS]
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+Display a welcome message.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+    <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Delete a same character from the beginning of a variable. The source variable is the global variable $src_string</span>
+<span class="c"># $1: pattern character</span>
+<span class="k">function </span>del_leading_chars<span class="o">()</span> <span class="o">{</span>
+    <span class="nb">local </span>pat_char
+    <span class="nb">local </span>prev_src_string_len
+    <span class="nb">local </span>src_string_len
+
+    <span class="nb">declare</span> <span class="nt">-i</span> prev_src_string_len
+    <span class="nb">declare</span> <span class="nt">-i</span> src_string_len
+
+    <span class="nv">pat_char</span><span class="o">=</span><span class="nv">$1</span>
+    <span class="nv">prev_src_string_len</span><span class="o">=</span>0
+    <span class="nv">src_string_len</span><span class="o">=</span><span class="k">${#</span><span class="nv">src_string</span><span class="k">}</span>
+
+    <span class="k">while</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$prev_src_string_len</span> <span class="o">!=</span> <span class="nv">$src_string_len</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">do
+    </span><span class="nv">prev_src_string_len</span><span class="o">=</span><span class="nv">$src_string_len</span>
+    <span class="nv">src_string</span><span class="o">=</span><span class="k">${</span><span class="nv">src_string</span><span class="p">/#</span><span class="k">${</span><span class="nv">pat_char</span><span class="k">}</span><span class="p">/</span><span class="k">}</span>
+    <span class="nv">src_string_len</span><span class="o">=</span><span class="k">${#</span><span class="nv">src_string</span><span class="k">}</span>
+    <span class="k">done</span>
+<span class="o">}</span>
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":h"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+    </span>h  <span class="p">)</span>  display_help
+        <span class="nb">exit </span>0 <span class="p">;;</span>
+    <span class="se">\?</span> <span class="p">)</span>  display_help
+        <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+
+<span class="nb">declare</span> <span class="nt">-i</span> <span class="nv">total_dates</span><span class="o">=</span>365
+<span class="nv">year</span><span class="o">=</span><span class="sb">`</span><span class="nb">date</span> +%Y<span class="sb">`</span>
+
+<span class="c"># Test leap year</span>
+<span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$year</span> <span class="o">%</span> <span class="m">100</span> <span class="o">==</span> <span class="m">0</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+    if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$year</span> <span class="o">%</span> <span class="m">400</span> <span class="o">==</span> <span class="m">0</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nv">total_dates</span><span class="o">=</span>366
+    <span class="k">fi
+else
+    if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$year</span> <span class="o">%</span> <span class="m">4</span> <span class="o">==</span> <span class="m">0</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nv">total_dates</span><span class="o">=</span>366
+    <span class="k">fi
+fi
+
+</span><span class="nv">src_string</span><span class="o">=</span><span class="sb">`</span><span class="nb">date</span> +%j<span class="sb">`</span>
+del_leading_chars <span class="s1">'0'</span>
+<span class="nv">cur_day_no</span><span class="o">=</span><span class="nv">$src_string</span>
+<span class="nv">src_string</span><span class="o">=</span><span class="sb">`</span><span class="nb">date</span> +%V<span class="sb">`</span>
+del_leading_chars <span class="s1">'0'</span>
+<span class="nv">cur_week_no</span><span class="o">=</span><span class="nv">$src_string</span>
+
+<span class="nb">echo</span> <span class="s2">"********************************************************"</span>
+<span class="nb">echo</span> <span class="s2">"Hello "</span><span class="sb">`</span><span class="nb">whoami</span><span class="sb">`</span><span class="s2">"! ""Welcome to "</span><span class="sb">`</span><span class="nb">hostname</span><span class="sb">`</span><span class="s2">"!"</span>
+<span class="nb">echo</span> <span class="s2">"Today is "</span><span class="sb">`</span><span class="nb">date</span> <span class="s2">"+%A, %B %d, %Y"</span><span class="sb">`</span>
+<span class="nb">echo</span> <span class="s2">"Week </span><span class="nv">$cur_week_no</span><span class="s2">, day </span><span class="nv">$cur_day_no</span><span class="s2">, remaining days </span><span class="k">$((</span><span class="nv">$total_dates</span> <span class="o">-</span> <span class="nv">$cur_day_no</span><span class="k">))</span><span class="s2">"</span>
+<span class="nb">echo</span> <span class="s2">"********************************************************"</span>
+fortune
+</code></pre></div></div>
+
+<p>将<strong>welcome.sh</strong>放入<strong>~/.bashrc</strong>后，现在再打开终端程序，就会显示出现面的信息：</p>
+
+<p><img src="/figures/181847201547190.png" alt="" /></p>
+
+
+  </div><a class="u-url" href="/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

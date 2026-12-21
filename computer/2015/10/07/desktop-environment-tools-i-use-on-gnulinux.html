@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>我在GNU/Linux下使用的桌面环境工具组合 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="我在GNU/Linux下使用的桌面环境工具组合" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="为了使GNU/Linux桌面环境下加载的程序较少以节省内存资源和提高启动时间，我目前并不使用重量级的桌面环境KDE和Gnome，甚至连登录窗界面gdm或xdm都不用，而是直接启动到控制台，登录后调用startx进入X视窗环境。所使用的工具组合列举如下：" />
+<meta property="og:description" content="为了使GNU/Linux桌面环境下加载的程序较少以节省内存资源和提高启动时间，我目前并不使用重量级的桌面环境KDE和Gnome，甚至连登录窗界面gdm或xdm都不用，而是直接启动到控制台，登录后调用startx进入X视窗环境。所使用的工具组合列举如下：" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-10-07T17:59:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="我在GNU/Linux下使用的桌面环境工具组合" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2015-10-07T17:59:00+08:00","datePublished":"2015-10-07T17:59:00+08:00","description":"为了使GNU/Linux桌面环境下加载的程序较少以节省内存资源和提高启动时间，我目前并不使用重量级的桌面环境KDE和Gnome，甚至连登录窗界面gdm或xdm都不用，而是直接启动到控制台，登录后调用startx进入X视窗环境。所使用的工具组合列举如下：","headline":"我在GNU/Linux下使用的桌面环境工具组合","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">我在GNU/Linux下使用的桌面环境工具组合</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2015-10-07T17:59:00+08:00" itemprop="datePublished">
+        Wed, Oct 7, W40, 2015 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/sawfish">sawfish</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>为了使GNU/Linux桌面环境下加载的程序较少以节省内存资源和提高启动时间，我目前并不使用重量级的桌面环境KDE和Gnome，甚至连登录窗界面gdm或xdm都不用，而是直接启动到控制台，登录后调用startx进入X视窗环境。所使用的工具组合列举如下：</p>
+
+<ul>
+  <li>X视窗环境启动：startx</li>
+  <li>窗口管理器：Sawfish</li>
+  <li>amixer：系统音量设置</li>
+  <li>键盘与鼠标配置：xmodmap</li>
+  <li>网络管理器：wicd（需删除NetworkManager）</li>
+  <li>xscreensaver：屏幕保护程序</li>
+  <li>类似于Windows的底部工具栏：perlpanel</li>
+  <li>shutter：截屏工具</li>
+  <li>amor：屏幕宠物玩具</li>
+  <li>workrave：定时休息、活动提醒工具，用于缓解视疲劳，身体疲劳</li>
+  <li>xclock：桌面模拟或数字时钟</li>
+  <li>knotes：桌面即时贴</li>
+</ul>
+
+<h3 id="在bashrc中设置音频">在~/.bashrc中设置音频</h3>
+
+<p>首先介绍登录到控制台时，在~/.bashrc中定义的一些环境变量，它们会在启动X Window后，由amixer命令使用，用于系统音量控制。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Default sound device</span>
+<span class="nb">export </span><span class="nv">DEFAULT_SOUND</span><span class="o">=</span><span class="nv">numid</span><span class="o">=</span>3,iface<span class="o">=</span>MIXER,name<span class="o">=</span><span class="s2">"'Master Playback Volume'"</span>
+<span class="c"># Max sound for the two channels supported by the sound card</span>
+<span class="nb">declare</span> <span class="nt">-i</span> MAX_SOUND_VOLUME
+<span class="nb">export </span><span class="nv">MAX_SOUND_VOLUME</span><span class="o">=</span>65536
+<span class="c"># Default sound volume percentage for the two channels when starting X window</span>
+<span class="nb">declare</span> <span class="nt">-i</span> DEFAULT_LSOUND_VOLUME_PERCENTAGE DEFAULT_RSOUND_VOLUME_PERCENTAGE
+<span class="nb">export </span><span class="nv">DEFAULT_LSOUND_VOLUME_PERCENTAGE</span><span class="o">=</span>40
+<span class="nb">export </span><span class="nv">DEFAULT_RSOUND_VOLUME_PERCENTAGE</span><span class="o">=</span>40
+<span class="c"># Default sound volume for the two channels when starting X window</span>
+<span class="nb">declare</span> <span class="nt">-i</span> DEFAULT_LSOUND_VOLUME DEFAULT_RSOUND_VOLUME
+<span class="nb">export </span><span class="nv">DEFAULT_LSOUND_VOLUME</span><span class="o">=</span><span class="k">$((</span><span class="nv">$MAX_SOUND_VOLUME</span> <span class="o">*</span> <span class="nv">$DEFAULT_LSOUND_VOLUME_PERCENTAGE</span> <span class="o">/</span> <span class="m">100</span><span class="k">))</span>
+<span class="nb">export </span><span class="nv">DEFAULT_RSOUND_VOLUME</span><span class="o">=</span><span class="k">$((</span><span class="nv">$MAX_SOUND_VOLUME</span> <span class="o">*</span> <span class="nv">$DEFAULT_RSOUND_VOLUME_PERCENTAGE</span> <span class="o">/</span> <span class="m">100</span><span class="k">))</span>
+<span class="c"># Whether play init sound when starting X window</span>
+<span class="nb">export </span><span class="nv">STARTX_INIT_SOUND</span><span class="o">=</span>1
+
+<span class="c"># Aliases for starting X with or without sound</span>
+<span class="nb">alias </span><span class="nv">xs</span><span class="o">=</span><span class="s2">"export STARTX_INIT_SOUND=1; startx"</span>
+<span class="nb">alias </span><span class="nv">xq</span><span class="o">=</span><span class="s2">"export STARTX_INIT_SOUND=0; startx"</span>
+</code></pre></div></div>
+
+<p>针对以上代码解释如下：</p>
+
+<ol>
+  <li>DEFAULT_SOUND变量包含了指定操作系统ALSA声卡驱动调音器设备的编号与名称。amixer以该值为参数，可以控制相应音频的音量。该设备信息可以在命令行执行amixer contents显示出来，如下所示。可以看出，默认音频设备音量的最小值为0，最大值为65536（2字节），最小调整量为1，当前左、右声道音量值均为17790。</li>
+</ol>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>numid=4,iface=MIXER,name='Master Playback Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=3,iface=MIXER,name='Master Playback Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=65536,step=1
+  : values=17790,17790
+numid=2,iface=MIXER,name='Capture Switch'
+  ; type=BOOLEAN,access=rw------,values=1
+  : values=on
+numid=1,iface=MIXER,name='Capture Volume'
+  ; type=INTEGER,access=rw------,values=2,min=0,max=65536,step=1
+  : values=28174,28174
+</code></pre></div></div>
+
+<ol>
+  <li>
+    <p>MAX_SOUND_VOLUME变量存储了最大音量值65536。</p>
+  </li>
+  <li>
+    <p>DEFAULT_LSOUND_VOLUME_PERCENTAGE与DEFAULT_RSOUND_VOLUME_PERCENTAGE分别为左、右声道的默认音量百分比，目前设为40%。</p>
+  </li>
+  <li>
+    <p>DEFAULT_LSOUND_VOLUME与DEFAULT_RSOUND_VOLUME分别为左、右声道的默认音量整数值。</p>
+  </li>
+  <li>
+    <p>STARTX_INIT_SOUND变量为1时，在调用startx进入X Window时，会自动播放欢迎音乐；为0时则不播放。播放命令在~/.xinitrc中设置。</p>
+  </li>
+  <li>
+    <p>创建了两个aliases，xs为调用startx时播放欢迎音乐，xq则不播放。</p>
+  </li>
+</ol>
+
+<h3 id="设置xinitrc">设置~/.xinitrc</h3>
+
+<p>在控制台登录后，有了~/.bashrc中的设置，就可以调用xs或xq来启动startx进入X Window视窗环境。启动过程中的相关配置与必要程序加载是在~/.xinitrc中设置的。其内容如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Export ibus environment variables</span>
+<span class="nb">export </span><span class="nv">XMODIFIERS</span><span class="o">=</span>@im<span class="o">=</span>ibus
+<span class="nb">export </span><span class="nv">GTK_IM_MODULE</span><span class="o">=</span>ibus
+<span class="nb">export </span><span class="nv">QT_IM_MODULE</span><span class="o">=</span>ibus
+
+<span class="c"># Load NVIDIA configurations</span>
+nvidia-settings <span class="nt">--load-config-only</span>
+
+<span class="c"># Load keyboard and mouse configurations</span>
+xmodmap ~/.xmodmaprc &amp;
+<span class="c"># Load X server resources</span>
+xrdb ~/.Xresources &amp;
+
+<span class="c"># Load image(s) as desktop wallpaper</span>
+<span class="c"># set_wallpaper.sh -r 0 -w 1920 -h 1080 -x 1280 -y 0 $picture/wallpapers/sunflower.jpg &amp;</span>
+set_multi_wallpapers.sh <span class="nt">-t</span> 300 &amp;
+<span class="c"># Set the default sound volume</span>
+amixer cset <span class="nv">numid</span><span class="o">=</span>3,iface<span class="o">=</span>MIXER,name<span class="o">=</span><span class="s1">'Master Playback Volume'</span> <span class="nv">$DEFAULT_LSOUND_VOLUME</span>,<span class="nv">$DEFAULT_RSOUND_VOLUME</span> &amp;
+<span class="c"># Play welcome sound: Steve Jobs' speech</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$STARTX_INIT_SOUND</span><span class="s2">"</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>mplayer <span class="nv">$music</span>/speech/steve<span class="se">\ </span><span class="nb">jobs</span><span class="se">\ </span><span class="k">in</span><span class="se">\ </span>harvard<span class="se">\ </span>clip.mp3 &lt; /dev/null <span class="o">&gt;</span> /dev/null &amp;
+<span class="k">fi</span>
+
+<span class="c"># Adjust touchpad pressure sensitivity</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$cur_host_name</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"QuantumBoy"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>synclient <span class="nv">PressureMotionMinZ</span><span class="o">=</span>8
+    synclient <span class="nv">PressureMotionMaxZ</span><span class="o">=</span>80
+<span class="k">fi</span>
+
+<span class="c"># Start window manager</span>
+sawfish <span class="nt">--display</span><span class="o">=</span>:0
+</code></pre></div></div>
+
+<p>针对以上代码解释如下：</p>
+
+<ol>
+  <li>
+    <p>导出ibus输入法相关的环境变量。</p>
+  </li>
+  <li>
+    <p>执行nvidia-settings加载NVIDIA配置。</p>
+  </li>
+  <li>
+    <p>使用xmodmap加载键盘与鼠标配置，主要是交换Caps Lock与左Control键，交换鼠标左右键。具体内容参见<a href="/computer/2015/06/13/remote-connect-to-windows-desktop-with-freerdp.html">这里</a>。</p>
+  </li>
+  <li>
+    <p>使用xrdb加载视窗资源文件~/.Xresources，其中针对不同的程序设置X显示参数，设置光标主题。其内容如下：</p>
+  </li>
+</ol>
+
+<div class="language-conf highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">Xcursor</span>.<span class="n">theme</span>: <span class="n">oxy</span>-<span class="n">green</span>
+<span class="n">XClock</span>.<span class="n">Clock</span>.<span class="n">hourColor</span>: <span class="n">red</span>
+<span class="n">XClock</span>.<span class="n">Clock</span>.<span class="n">minuteColor</span>: <span class="n">green</span>
+<span class="n">XClock</span>.<span class="n">Clock</span>.<span class="n">minorColor</span>: <span class="n">blue</span>
+<span class="n">XClock</span>.<span class="n">Clock</span>.<span class="n">majorColor</span>: <span class="n">black</span>
+</code></pre></div></div>
+
+<ol>
+  <li>
+    <p>启动set_multi_wallpapers.sh脚本加载动态壁纸，或调用set_wallpaper.sh加载单张壁纸。具体内容参见<a href="/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html">这里</a>。</p>
+  </li>
+  <li>
+    <p>使用amixer设置系统默认音量。左右声道的音量值来自环境变量DEFAULT_LSOUND_VOLUME和DEFAULT_RSOUND_VOLUME。</p>
+  </li>
+  <li>
+    <p>根据环境变量STARTX_INIT_SOUND的值判断是否加播放启动音频。目前，我播放的是乔布斯说的stay hungray、stay foolish那段话。</p>
+  </li>
+  <li>
+    <p>根据电脑的主机名判断，如果使用的是自己的笔记本电脑ZaReason Ultralap 440的话，则执行synclient命令设置触摸板压力阈值。</p>
+  </li>
+  <li>
+    <p>最后，启动Sawfish窗口管理器。</p>
+  </li>
+</ol>
+
+<h3 id="sawfish设置sawfishrc">Sawfish设置：~/.sawfishrc</h3>
+
+<p>Sawfish是一款轻量级的窗口管理器，基于librep库支持使用Lisp语言对其进行配置：包括窗口显示属性，快捷键绑定等。所以，所谓的轻量级实际上是高性能、省资源，但其功能可以通过编程配置得极为强大。下面介绍我在~/.sawfishrc文件对其的配置。其中主要实现的功能有：</p>
+
+<ol>
+  <li>将常用程序绑定到指定的快捷上。按下快捷键后，若与其关联的程序未启动，则将其启动并放到前端；若已启动，则将其提升到前端。该功能的实现依赖于jump-or-exec模块。有了这个功能，则无需频繁地使用鼠标在不同的窗口间切换了，非常方便。目前，我绑定的快捷键如下：</li>
+</ol>
+
+<ul>
+  <li>Win+1：命令行终端程序Konsole；</li>
+  <li>Win+2：文件管理器Dolphin；</li>
+  <li>Win+3：文本编辑器Emacs；</li>
+  <li>Win+4：多国语言电子词典Stardict或Goldendict；</li>
+  <li>Win+5：网页浏览器Iceweasel，它是Mozilla Firefox在Debian下的名称；</li>
+  <li>Win+6：邮件客户端（亦是RSS阅读器、日历、任务管理，类似于微软的Outlook）Icedove，它是Mozilla Thunderbird在Debian下的名称；</li>
+  <li>Win+7：办公软件LibreOffice；</li>
+  <li>Win+8：图片、照片浏览器Gwenview。该软件比Windows下的图片查看器好很多：可以看GIF动画，亦可以直接看视频；</li>
+  <li>Win+9：音频播放器Audacious，播放无损音乐ape、flac的不二之选；</li>
+  <li>Win+0：调用tv_nomen.sh脚本程序播放有线电视，参见<a href="/computer/2015/06/20/watch-tv-programs-with-gnulinux.html">这里</a>。</li>
+</ul>
+
+<p>以上功能与设置的代码如下。其中的display-close-message函数用于在屏幕上显示已启动程序的名称，给用户以信息反馈，并在指定时间后自动关闭。</p>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Load jump-or-exec module</span>
+<span class="p">(</span><span class="nb">require</span> <span class="ss">'jump-or-exec</span><span class="p">)</span>
+
+<span class="c1">;; Display a message which can automatically disappear</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">message</span> <span class="nv">seconds</span> <span class="k">&amp;optional</span> <span class="nv">attributes</span><span class="p">)</span>
+  <span class="s">"display MESSAGE for SECONDS seconds and make the message disappeared.
+The default display-message don't close the message window automatically"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">display-message</span> <span class="nv">message</span> <span class="nv">attributes</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">make-timer</span>
+   <span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+     <span class="p">(</span><span class="nv">display-message</span><span class="p">))</span> <span class="nv">seconds</span><span class="p">))</span>
+
+<span class="c1">;; KDE terminal konsole</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-1"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"^Konsole@"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start KDE terminal..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"konsole &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Dolphin file manager </span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-2"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"Dolphin$"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Dolphin file manager..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"dolphin &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Emacs text editor</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-3"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"^Emacs@"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Emacs text editor..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"emacs &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Stardict</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-4"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"^StarDict$"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Stardict electronic dictionary..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"stardict &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Iceweasel</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-5"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"Iceweasel$"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Iceweasel web browser..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"iceweasel &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Icedove</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-6"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"(Mozilla Thunderbird)|(Icedove)"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Icedove mail and news..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"icedove &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; LibreOffice</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-7"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"LibreOffice"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start LibreOffice..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"libreoffice &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Gwenview</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-8"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"Gwenview$"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Gwenview image viewer..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"gwenview &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; Audacious</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-9"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"Audacious"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start Audacious music player..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"audacious &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+
+<span class="c1">;; TV</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-0"</span> <span class="o">`</span><span class="p">(</span><span class="nv">jump-or-exec</span> <span class="s">"MPlayer TV"</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+				       <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Start TV..."</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">system</span> <span class="s">"tv_nomen.sh &amp;"</span><span class="p">))</span>
+				    <span class="o">,</span><span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">wind</span><span class="p">)</span>
+				       <span class="p">(</span><span class="nv">display-window</span> <span class="nv">wind</span><span class="p">))))</span>
+</code></pre></div></div>
+
+<ol>
+  <li>在进入X Window时自动加载指定程序，相当于Windows中的自启动项目。目前我加载的程序有：</li>
+</ol>
+
+<ul>
+  <li>ibus输入法；</li>
+  <li>网络管理器wicd-gtk；</li>
+  <li>允许触摸板点击脚本enable_tapbutton.sh（仅在我的ZaReason Ultralap 440笔记本电脑上有效）；</li>
+  <li>xscreensaver屏幕保护程序，其中包含了非常酷的屏保特效，我目前使用的是3D骇客帝国；</li>
+  <li>类似于Windows的底部工具栏：perlpanel</li>
+  <li>shutter：截屏工具</li>
+  <li>amor：屏幕宠物玩具</li>
+  <li>workrave：定时休息、活动提醒工具，用于缓解视疲劳，身体疲劳</li>
+  <li>xclock：桌面模拟或数字时钟</li>
+  <li>knotes：桌面即时贴</li>
+</ul>
+
+<p>相关配置代码如下：</p>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Define startup programs</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">startup-programs</span>
+  <span class="o">'</span><span class="p">(</span>
+    <span class="c1">;; Start ibus input method: -x option starts ibus XIM server, -r option</span>
+    <span class="c1">;; replaces existing daemon. In addition, the following environment</span>
+    <span class="c1">;; variables should be set, otherwise, KDE programs cannot use ibus input</span>
+    <span class="c1">;; method.</span>
+    <span class="p">(</span><span class="s">"ibus-daemon"</span> <span class="s">"-xrd"</span><span class="p">)</span>
+    <span class="c1">;; Start wicd network manager</span>
+    <span class="p">(</span><span class="s">"wicd-gtk"</span> <span class="s">"-t"</span><span class="p">)</span>
+    <span class="c1">;; Enable touchpad tapping</span>
+    <span class="p">(</span><span class="s">"enable_tapbutton.sh"</span><span class="p">)</span>
+    <span class="c1">;; Start screensaver</span>
+    <span class="p">(</span><span class="s">"xscreensaver"</span> <span class="s">"-no-splash"</span><span class="p">)</span>
+    <span class="c1">;; Start panel</span>
+    <span class="p">(</span><span class="s">"perlpanel"</span><span class="p">)</span>
+    <span class="c1">;; Start Shutter for taking snapshots</span>
+    <span class="p">(</span><span class="s">"shutter"</span><span class="p">)</span>
+    <span class="c1">;; Start amor toy: white kitty</span>
+    <span class="p">(</span><span class="s">"amor"</span><span class="p">)</span>
+    <span class="c1">;; Start xclock</span>
+    <span class="p">(</span><span class="s">"xclock"</span><span class="p">)</span>
+    <span class="c1">;; Start knotes</span>
+    <span class="p">(</span><span class="s">"knotes"</span><span class="p">)</span>
+    <span class="c1">;; Start workrave</span>
+    <span class="p">(</span><span class="s">"workrave"</span><span class="p">)))</span>
+
+<span class="c1">;; Execute startup programs one by one</span>
+<span class="p">(</span><span class="nb">mapc</span> <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">program</span><span class="p">)</span>
+        <span class="p">(</span><span class="nb">apply</span> <span class="nv">start-process</span> <span class="p">(</span><span class="nv">make-process</span> <span class="nv">standard-output</span><span class="p">)</span> <span class="nv">program</span><span class="p">))</span>
+      <span class="nv">startup-programs</span><span class="p">)</span>
+
+<span class="c1">;; Make sure active processes are killed before sawfish exits</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-exit-hook</span>
+          <span class="p">(</span><span class="k">lambda</span> <span class="p">()</span>
+            <span class="p">(</span><span class="nb">mapc</span> <span class="nv">stop-process</span> <span class="p">(</span><span class="nv">active-processes</span><span class="p">))))</span>
+</code></pre></div></div>
+
+<ol>
+  <li>音量控制：目前音量控制绑定的快捷键如下</li>
+</ol>
+
+<ul>
+  <li>Win+]：运行volume-up-by-ratio，增加音量1%</li>
+  <li>Win+[：运行volume-down-by-ratio，减小音量1%</li>
+  <li>Win+\：运行toggle-volume-mute，在当静音与当前音量间切换</li>
+</ul>
+
+<p>其所关联的Sawfish函数会调用amixer命令来完成指定的操作。具体可以查阅amixer相关帮助。Sawfish代码如下：</p>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span>
+<span class="c1">;; System sound volume related variables and functions</span>
+<span class="c1">;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">max-volume</span> <span class="p">(</span><span class="nv">string-&gt;number</span> <span class="p">(</span><span class="nv">getenv</span> <span class="s">"MAX_SOUND_VOLUME"</span><span class="p">)))</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">min-volume</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">current-left-volume</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">current-right-volume</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">left-volume-before-mute</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">right-volume-before-mute</span> <span class="mi">0</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">volume-adjust-ratio-step</span> <span class="mf">0.01</span><span class="p">)</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">toggle-mute-flag</span> <span class="no">nil</span><span class="p">)</span>
+
+<span class="c1">;; Get volume for both left and right channels and store them into variables</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">get-volume</span><span class="p">()</span>
+  <span class="s">"Get the volume string"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let*</span> <span class="p">((</span><span class="nv">res-stream</span> <span class="p">(</span><span class="nb">make-string-output-stream</span><span class="p">))</span>
+	 <span class="p">(</span><span class="nv">proc</span> <span class="p">(</span><span class="nv">make-process</span> <span class="nv">res-stream</span><span class="p">))</span>
+	 <span class="p">(</span><span class="nv">res-str</span><span class="p">)</span>
+	 <span class="p">(</span><span class="nv">res-str-splitted</span><span class="p">))</span>
+    <span class="p">(</span><span class="nv">call-process</span> <span class="nv">proc</span> <span class="no">nil</span> <span class="s">"/usr/local/bin/scripts/get_volume.sh"</span><span class="p">)</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">res-str</span> <span class="p">(</span><span class="nb">get-output-stream-string</span> <span class="nv">res-stream</span><span class="p">))</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">res-str-splitted</span> <span class="p">(</span><span class="nv">string-split</span> <span class="s">","</span> <span class="p">(</span><span class="nv">substring</span> <span class="nv">res-str</span> <span class="mi">0</span> <span class="p">(</span><span class="nb">-</span> <span class="p">(</span><span class="nb">length</span> <span class="nv">res-str</span><span class="p">)</span> <span class="mi">1</span><span class="p">))))</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">current-left-volume</span> <span class="p">(</span><span class="nv">string-&gt;number</span> <span class="p">(</span><span class="nb">nth</span> <span class="mi">0</span> <span class="nv">res-str-splitted</span><span class="p">)))</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">current-right-volume</span> <span class="p">(</span><span class="nv">string-&gt;number</span> <span class="p">(</span><span class="nb">nth</span> <span class="mi">1</span> <span class="nv">res-str-splitted</span><span class="p">)))))</span>
+<span class="p">(</span><span class="nv">get-volume</span><span class="p">)</span>
+
+<span class="c1">;; Get volume percentage string</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">get-volume-percentage-str</span> <span class="p">(</span><span class="nv">vol</span><span class="p">)</span>
+  <span class="s">"Get the percentage of the specified volume quantity in string format"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">concat</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="p">(</span><span class="nb">round</span> <span class="p">(</span><span class="nb">*</span> <span class="p">(</span><span class="nb">/</span> <span class="nv">vol</span> <span class="nv">max-volume</span><span class="p">)</span> <span class="mi">100</span><span class="p">)))</span> <span class="s">"%"</span><span class="p">))</span>
+
+<span class="c1">;; Set volume by ratio</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">set-volume-by-ratio</span> <span class="p">(</span><span class="nv">lft-vol</span> <span class="nv">rt-vol</span><span class="p">)</span>
+  <span class="s">"Set volume by percentage"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">system</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"amixer cset "</span> <span class="p">(</span><span class="nv">getenv</span> <span class="s">"DEFAULT_SOUND"</span><span class="p">)</span> <span class="s">" "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">lft-vol</span><span class="p">))</span> <span class="s">","</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">rt-vol</span><span class="p">))</span> <span class="s">" &amp;"</span><span class="p">))</span>
+  <span class="p">(</span><span class="nv">get-volume</span><span class="p">))</span>
+
+<span class="c1">;; Set volume by value</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">set-volume-by-value</span> <span class="p">(</span><span class="nv">lft-vol</span> <span class="nv">rt-vol</span><span class="p">)</span>
+  <span class="s">"Set volume by value"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">system</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"amixer cset "</span> <span class="p">(</span><span class="nv">getenv</span> <span class="s">"DEFAULT_SOUND"</span><span class="p">)</span> <span class="s">" "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">lft-vol</span><span class="p">)</span> <span class="s">","</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">rt-vol</span><span class="p">)</span> <span class="s">" &amp;"</span><span class="p">))</span>
+  <span class="p">(</span><span class="nv">get-volume</span><span class="p">))</span>
+
+<span class="c1">;; Increase volume by ratio</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">volume-up-by-ratio</span> <span class="p">(</span><span class="nv">vol</span><span class="p">)</span>
+  <span class="s">"Increase volume by ratio"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">tmp-lft-vol</span><span class="p">)</span>
+	<span class="p">(</span><span class="nv">tmp-rt-vol</span><span class="p">))</span>
+    <span class="p">(</span><span class="nv">get-volume</span><span class="p">)</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-lft-vol</span> <span class="p">(</span><span class="nb">+</span> <span class="nv">current-left-volume</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">vol</span><span class="p">)))</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-rt-vol</span> <span class="p">(</span><span class="nb">+</span> <span class="nv">current-right-volume</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">vol</span><span class="p">)))</span>
+    <span class="c1">;; Detect if the volume is larger than max-volume</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&gt;</span> <span class="nv">tmp-lft-vol</span> <span class="nv">max-volume</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-lft-vol</span> <span class="nv">max-volume</span><span class="p">))</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&gt;</span> <span class="nv">tmp-rt-vol</span> <span class="nv">max-volume</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-rt-vol</span> <span class="nv">max-volume</span><span class="p">))</span>
+    
+    <span class="p">(</span><span class="nv">set-volume-by-value</span> <span class="nv">tmp-lft-vol</span> <span class="nv">tmp-rt-vol</span><span class="p">)))</span>
+
+<span class="c1">;; Decrease volume by ratio</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">volume-down-by-ratio</span> <span class="p">(</span><span class="nv">vol</span><span class="p">)</span>
+  <span class="s">"Decrease volume by ratio"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">tmp-lft-vol</span><span class="p">)</span>
+	<span class="p">(</span><span class="nv">tmp-rt-vol</span><span class="p">))</span>
+    <span class="p">(</span><span class="nv">get-volume</span><span class="p">)</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-lft-vol</span> <span class="p">(</span><span class="nb">-</span> <span class="nv">current-left-volume</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">vol</span><span class="p">)))</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-rt-vol</span> <span class="p">(</span><span class="nb">-</span> <span class="nv">current-right-volume</span> <span class="p">(</span><span class="nb">*</span> <span class="nv">max-volume</span> <span class="nv">vol</span><span class="p">)))</span>
+    <span class="c1">;; Detect if the volume is smaller than min-volume</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&lt;</span> <span class="nv">tmp-lft-vol</span> <span class="nv">min-volume</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-lft-vol</span> <span class="nv">min-volume</span><span class="p">))</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&lt;</span> <span class="nv">tmp-rt-vol</span> <span class="nv">min-volume</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">tmp-rt-vol</span> <span class="nv">min-volume</span><span class="p">))</span>
+    
+    <span class="p">(</span><span class="nv">set-volume-by-value</span> <span class="nv">tmp-lft-vol</span> <span class="nv">tmp-rt-vol</span><span class="p">)))</span>
+
+<span class="c1">;; Mute volume</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">volume-mute</span> <span class="p">()</span>
+  <span class="s">"Mute system sound"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">set-volume-by-value</span> <span class="nv">min-volume</span> <span class="nv">min-volume</span><span class="p">))</span>
+
+<span class="c1">;; Unmute volume</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">volume-unmute</span> <span class="p">()</span>
+  <span class="s">"Unmute system sound"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">set-volume-by-value</span> <span class="nv">left-volume-before-mute</span> <span class="nv">right-volume-before-mute</span><span class="p">))</span>
+
+<span class="c1">;; Full volume</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">volume-max</span> <span class="p">()</span>
+  <span class="s">"Set to max sound volume"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">set-volume-by-value</span> <span class="nv">max-volume</span> <span class="nv">max-volume</span><span class="p">))</span>
+
+<span class="c1">;; Toggle mute</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">toggle-volume-mute</span> <span class="p">()</span>
+  <span class="s">"Toggle between current sound volume and mute"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">get-volume</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">and</span> <span class="p">(</span><span class="nb">=</span> <span class="nv">current-left-volume</span> <span class="nv">min-volume</span><span class="p">)</span> <span class="p">(</span><span class="nb">=</span> <span class="nv">current-right-volume</span> <span class="nv">min-volume</span><span class="p">))</span>
+      <span class="p">(</span><span class="k">if</span> <span class="nv">toggle-mute-flag</span>
+	  <span class="p">(</span><span class="k">progn</span>
+	    <span class="p">(</span><span class="nv">volume-unmute</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">setq</span> <span class="nv">toggle-mute-flag</span> <span class="no">nil</span><span class="p">)</span>
+	    <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Sound restored to L:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-left-volume</span><span class="p">)</span> <span class="s">" R:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-right-volume</span><span class="p">))</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)))</span>
+    <span class="p">(</span><span class="k">progn</span>
+      <span class="p">(</span><span class="k">setq</span> <span class="nv">left-volume-before-mute</span> <span class="nv">current-left-volume</span><span class="p">)</span>
+      <span class="p">(</span><span class="k">setq</span> <span class="nv">right-volume-before-mute</span> <span class="nv">current-right-volume</span><span class="p">)</span>
+      <span class="p">(</span><span class="nv">volume-mute</span><span class="p">)</span>
+      <span class="p">(</span><span class="k">setq</span> <span class="nv">toggle-mute-flag</span> <span class="no">t</span><span class="p">)</span>
+      <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Mute"</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="c1">;; Increase sound volume</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-]"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			<span class="p">(</span><span class="nv">volume-up-by-ratio</span> <span class="nv">volume-adjust-ratio-step</span><span class="p">)</span>
+			<span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Volume L:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-left-volume</span><span class="p">)</span> <span class="s">" R:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-right-volume</span><span class="p">))</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)))</span>
+
+<span class="c1">;; Decrease sound volume</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-["</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			<span class="p">(</span><span class="nv">volume-down-by-ratio</span> <span class="nv">volume-adjust-ratio-step</span><span class="p">)</span>
+			<span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Volume L:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-left-volume</span><span class="p">)</span> <span class="s">" R:"</span> <span class="p">(</span><span class="nv">get-volume-percentage-str</span> <span class="nv">current-right-volume</span><span class="p">))</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)))</span>
+
+<span class="c1">;; Toggle sound mute and unmute</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-\\"</span> <span class="o">`</span><span class="p">(</span><span class="nv">toggle-volume-mute</span><span class="p">))</span>
+</code></pre></div></div>
+
+<p>以上代码中还用到了自己编写的脚本get_volume.sh用于获取系统当前音量，具体如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+amixer cget <span class="nv">$DEFAULT_SOUND</span> | gawk <span class="s1">'{if(match($0, /values=([[:digit:]]+,[[:digit:]]+)/, res) != 0) print res[1];}'</span>
+</code></pre></div></div>
+
+<ol>
+  <li>关闭与激活屏幕保护程序：看电影的时候就不要启动屏保了，所以需要这样的功能。绑定的快捷键为Win+p。相关配置如下。</li>
+</ol>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span>
+<span class="c1">;; xscreensaver related variables and functions</span>
+<span class="c1">;; ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">xscreensaver-enabled</span> <span class="no">t</span><span class="p">)</span>
+
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">enable-xscreensaver</span> <span class="p">()</span>
+  <span class="s">"Enable xscreensaver"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">system</span> <span class="s">"exec /usr/bin/xscreensaver -no-splash &amp;"</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">setq</span> <span class="nv">xscreensaver-enabled</span> <span class="no">t</span><span class="p">))</span>
+
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">disable-xscreensaver</span> <span class="p">()</span>
+  <span class="s">"Disable xscreensaver"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">system</span> <span class="s">"exec /usr/bin/xscreensaver-command -exit &amp;"</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">setq</span> <span class="nv">xscreensaver-enabled</span> <span class="no">nil</span><span class="p">))</span>
+
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">toggle-xscreensaver-activation</span> <span class="p">()</span>
+  <span class="s">"Activate/deactivate xscreensaver"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">if</span> <span class="nv">xscreensaver-enabled</span>
+      <span class="p">(</span><span class="nv">disable-xscreensaver</span><span class="p">)</span>
+    <span class="p">(</span><span class="nv">enable-xscreensaver</span><span class="p">)))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-p"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			<span class="p">(</span><span class="nv">toggle-xscreensaver-activation</span><span class="p">)</span>
+			<span class="p">(</span><span class="k">if</span> <span class="nv">xscreensaver-enabled</span>
+			    <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Screensaver enabled!"</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Screensaver disabled!"</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+</code></pre></div></div>
+
+<ol>
+  <li>关闭与激活触控板按钮（仅对笔记本电脑有效），快捷键为Win+z。相关配置如下：</li>
+</ol>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; ;;;;;;;;;;;;;;;;;;;;</span>
+<span class="c1">;; Touchpad operation</span>
+<span class="c1">;; ;;;;;;;;;;;;;;;;;;;;</span>
+<span class="p">(</span><span class="k">setq</span> <span class="nv">tapbutton-enabled</span> <span class="no">t</span><span class="p">)</span>
+<span class="c1">;; Toggle tap button function of the touchpad</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-z"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			<span class="p">(</span><span class="nv">system</span> <span class="s">"toggle_tapbutton.sh &amp;"</span><span class="p">)</span>
+			<span class="p">(</span><span class="k">setq</span> <span class="nv">tapbutton-enabled</span> <span class="p">(</span><span class="nb">not</span> <span class="nv">tapbutton-enabled</span><span class="p">))</span>
+			<span class="p">(</span><span class="k">if</span> <span class="nv">tapbutton-enabled</span>
+			    <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Tap button enabled!"</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="s">"Tap button disabled!"</span> <span class="nv">alert-msg-short-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+</code></pre></div></div>
+
+<p>其中调用了自己编写的脚本程序toggle_tapbutton.sh与enable_tapbutton.sh，其内容分别为：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"toggle_tapbutton.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh">
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+This script is used to disable/enable the finger tap function of Synaptics touchpad.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+    <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":h"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+    </span>h  <span class="p">)</span>  display_help
+        <span class="nb">exit </span>0 <span class="p">;;</span>
+    <span class="se">\?</span> <span class="p">)</span>  display_help
+        <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nv">$OSTYPE</span> <span class="o">=</span> <span class="s1">'linux-gnu'</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nv">tap1</span><span class="o">=</span><span class="sb">`</span>synclient <span class="nt">-l</span> | <span class="nb">grep </span>TapButton1 | <span class="nb">cut</span> <span class="nt">-d</span> <span class="s1">'='</span> <span class="nt">-f</span> 2 | <span class="nb">tr</span> <span class="nt">-d</span> <span class="o">[</span>:space:]<span class="sb">`</span>
+    <span class="nv">tap2</span><span class="o">=</span><span class="sb">`</span>synclient <span class="nt">-l</span> | <span class="nb">grep </span>TapButton2 | <span class="nb">cut</span> <span class="nt">-d</span> <span class="s1">'='</span> <span class="nt">-f</span> 2 | <span class="nb">tr</span> <span class="nt">-d</span> <span class="o">[</span>:space:]<span class="sb">`</span>
+    <span class="nv">tap3</span><span class="o">=</span><span class="sb">`</span>synclient <span class="nt">-l</span> | <span class="nb">grep </span>TapButton3 | <span class="nb">cut</span> <span class="nt">-d</span> <span class="s1">'='</span> <span class="nt">-f</span> 2 | <span class="nb">tr</span> <span class="nt">-d</span> <span class="o">[</span>:space:]<span class="sb">`</span>
+
+    <span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$tap1</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$tap2</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$tap3</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>enable_tapbutton.sh
+    <span class="k">else
+    </span>disable_tapbutton.sh
+    <span class="k">fi
+    
+    </span><span class="nb">exit </span>0
+<span class="k">fi
+
+</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$warning_prefix</span><span class="s2"> Operating system or host name is not supported!"</span>
+</code></pre></div></div>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"enable_tapbutton.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh">
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+This script is used to enable the finger tap function of Synaptics touchpad.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+    <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":h"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+    </span>h  <span class="p">)</span>  display_help
+        <span class="nb">exit </span>0 <span class="p">;;</span>
+    <span class="se">\?</span> <span class="p">)</span>  display_help
+        <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nv">$OSTYPE</span> <span class="o">=</span> <span class="s1">'linux-gnu'</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>synclient <span class="nv">TapButton1</span><span class="o">=</span>3
+    synclient <span class="nv">TapButton2</span><span class="o">=</span>1
+    synclient <span class="nv">TapButton3</span><span class="o">=</span>2
+    <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Finger tapping on touchpad has been enabled!"</span>
+
+    <span class="nb">exit </span>0
+<span class="k">fi
+
+</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$warning_prefix</span><span class="s2"> Operating system or host name is not supported!"</span>
+</code></pre></div></div>
+
+<ol>
+  <li>窗口与桌面操作函数与快捷键：其中一些功能是Sawfish自带的，直接在设置对话窗口中绑定即可。</li>
+</ol>
+
+<ul>
+  <li>Win+e：显示当前窗口信息，包括名称、大小、位置、组编号</li>
+</ul>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Display window position and dimension</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">display-window-paras</span> <span class="p">()</span>
+  <span class="s">"Display the position, dimension and group ID of the current window."</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let*</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span>
+	 <span class="p">(</span><span class="nv">win-width</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">window-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-height</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">window-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-x</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">window-position</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-y</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">window-position</span> <span class="nv">cur-win</span><span class="p">))))</span>
+    <span class="p">(</span><span class="nv">display-message</span>
+     <span class="p">(</span><span class="nv">concat</span> <span class="s">"Name: "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="nv">cur-win</span><span class="p">)</span> <span class="s">"\n"</span>
+	     <span class="s">"Dimension: "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">win-width</span><span class="p">)</span> <span class="s">"x"</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">win-height</span><span class="p">)</span> <span class="s">"\n"</span>
+	     <span class="s">"Position: "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">win-x</span><span class="p">)</span> <span class="s">"x"</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="nv">win-y</span><span class="p">)</span> <span class="s">"\n"</span>
+	     <span class="s">"Group ID: "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="p">(</span><span class="nv">window-actual-group-id</span> <span class="nv">cur-win</span><span class="p">)))</span>
+     <span class="nv">alert-msg-attrib</span><span class="p">)))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-e"</span> <span class="o">`</span><span class="p">(</span><span class="nv">display-window-paras</span><span class="p">))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Win+c：将窗口放置于屏幕（Screen）中心。其中调用了current-head-dimension与current-head-offset，所以可以支持多个显示器。</li>
+</ul>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Center to screen</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">center-to-screen</span> <span class="p">(</span><span class="nv">cur-win</span><span class="p">)</span>
+  <span class="s">"Center the current window to the current screen"</span>
+  <span class="p">(</span><span class="nv">interactive</span> <span class="s">"%f"</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let*</span> <span class="p">((</span><span class="nv">screen-width</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">current-head-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">screen-height</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">current-head-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">screen-x</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">current-head-offset</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">screen-y</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">current-head-offset</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-width</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">window-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-height</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">window-dimensions</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-x</span> <span class="p">(</span><span class="nb">car</span> <span class="p">(</span><span class="nv">window-position</span> <span class="nv">cur-win</span><span class="p">)))</span>
+	 <span class="p">(</span><span class="nv">win-y</span> <span class="p">(</span><span class="nb">cdr</span> <span class="p">(</span><span class="nv">window-position</span> <span class="nv">cur-win</span><span class="p">))))</span>
+    <span class="c1">;; Adjust x position</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&gt;=</span> <span class="nv">win-width</span> <span class="nv">screen-width</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">win-x</span> <span class="nv">screen-x</span><span class="p">)</span>
+      <span class="p">(</span><span class="k">setq</span> <span class="nv">win-x</span> <span class="p">(</span><span class="nb">round</span> <span class="p">(</span><span class="nb">+</span> <span class="p">(</span><span class="nb">/</span> <span class="p">(</span><span class="nb">-</span> <span class="nv">screen-width</span> <span class="nv">win-width</span><span class="p">)</span> <span class="mi">2</span><span class="p">)</span> <span class="nv">screen-x</span><span class="p">))))</span>
+    
+    <span class="c1">;; Adjust y position</span>
+    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">&gt;=</span> <span class="nv">win-height</span> <span class="nv">screen-height</span><span class="p">)</span>
+	<span class="p">(</span><span class="k">setq</span> <span class="nv">win-y</span> <span class="nv">screen-y</span><span class="p">)</span>
+      <span class="p">(</span><span class="k">setq</span> <span class="nv">win-y</span> <span class="p">(</span><span class="nb">round</span> <span class="p">(</span><span class="nb">+</span> <span class="p">(</span><span class="nb">/</span> <span class="p">(</span><span class="nb">-</span> <span class="nv">screen-height</span> <span class="nv">win-height</span><span class="p">)</span> <span class="mi">2</span><span class="p">)</span> <span class="nv">screen-y</span><span class="p">))))</span>
+
+    <span class="c1">;; Modify window position</span>
+    <span class="p">(</span><span class="nv">move-window-to</span> <span class="nv">cur-win</span> <span class="nv">win-x</span> <span class="nv">win-y</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Win+f：显示与隐藏窗口边框。在一些电影上可以看到黑客用的电脑程序没有窗口边框。</li>
+</ul>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Toggle window type between default and unframed</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">toggle-window-frame</span> <span class="p">(</span><span class="nv">cur-win</span><span class="p">)</span>
+  <span class="s">"Toggle window type between default and unframed"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">=</span> <span class="p">(</span><span class="nv">window-type</span> <span class="nv">cur-win</span><span class="p">)</span> <span class="ss">'unframed</span><span class="p">)</span>
+      <span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">cur-win</span> <span class="ss">'default</span><span class="p">)</span>
+    <span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">cur-win</span> <span class="ss">'unframed</span><span class="p">)))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-f"</span> <span class="o">`</span><span class="p">(</span><span class="nv">toggle-window-frame</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Win+Ctrl+1~9：将窗口添加到指定组，这就像是在玩星际编队。</li>
+</ul>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Window group related functions</span>
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-1"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">1</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-2"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">2</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-3"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">3</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-4"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">4</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-5"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">5</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-6"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">6</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-7"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">7</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-8"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">8</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">window-keymap</span>
+	   <span class="s">"Super-C-9"</span> <span class="o">`</span><span class="p">(</span><span class="k">progn</span>
+			  <span class="p">(</span><span class="k">let</span> <span class="p">((</span><span class="nv">cur-win</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">)))</span>
+			  <span class="p">(</span><span class="nv">add-window-to-group</span> <span class="nv">cur-win</span> <span class="mi">1</span><span class="p">)</span>
+			  <span class="p">(</span><span class="nv">display-close-message</span> <span class="p">(</span><span class="nv">concat</span> <span class="s">"Window "</span> <span class="p">(</span><span class="nv">window-name</span> <span class="p">(</span><span class="nv">input-focus</span><span class="p">))</span> <span class="s">" added to group "</span> <span class="p">(</span><span class="nv">number-&gt;string</span> <span class="mi">9</span><span class="p">))</span> <span class="nv">alert-msg-time</span> <span class="nv">alert-msg-attrib</span><span class="p">))))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Win+i：最小化窗口</li>
+</ul>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="nb">defun</span> <span class="nv">iconify-current-group</span> <span class="p">(</span><span class="nv">cur-win</span><span class="p">)</span>
+  <span class="s">"Iconify current window group"</span>
+  <span class="p">(</span><span class="nv">interactive</span> <span class="s">"%f"</span><span class="p">)</span>
+  <span class="p">(</span><span class="nv">iconify-group</span> <span class="nv">cur-win</span><span class="p">))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>Win+m：在最大化与窗口当前大小间切换</li>
+  <li>Win+Shift+v：将窗口在垂直方向上放大</li>
+  <li>Win+Shift+h：将窗口在水平方向上放大</li>
+  <li>Win+k：杀掉当前窗口</li>
+  <li>Win+t：在窗口提升一层与下降一层间切换</li>
+  <li>Win+d：显示桌面</li>
+  <li>Win+s：在窗口正常状态与收起状态间切换。所谓的收起即将窗口内容隐藏，只剩下标题栏</li>
+  <li>Ctrl+Alt+left, right, up, down：在四个桌面间切换</li>
+  <li>Win+left, right, up, down：让当前窗口向不同方向移动直至碰到屏幕边界或另一个窗口的边界</li>
+  <li>Win+w：显示所有桌面菜单</li>
+  <li>Win+SPC：显示当前窗口菜单</li>
+  <li>Win+r：显示Sawfish桌面右键菜单</li>
+  <li>Win+a：显示系统应用菜单</li>
+  <li>Win+TAB：在窗口间循环</li>
+  <li>Win+Ctrl+TAB：在窗口间反向循环</li>
+  <li>Win+l：显示窗口列表菜单</li>
+  <li>Win+`：执行Sawfish函数</li>
+  <li>Ctrl+Alt+r：重启Sawfish</li>
+  <li>Ctrl+Alt+q：退出Sawfish</li>
+</ul>
+
+<ol>
+  <li>显示笔记本电池信息：调用了acpi命令，快捷键为Win+b，代码如下：</li>
+</ol>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Display batter information by calling acpi</span>
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">display-batter-info</span> <span class="p">()</span>
+  <span class="s">"Display batter information by calling acpi"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="k">let*</span> <span class="p">((</span><span class="nv">res-stream</span> <span class="p">(</span><span class="nb">make-string-output-stream</span><span class="p">))</span>
+	 <span class="p">(</span><span class="nv">proc</span> <span class="p">(</span><span class="nv">make-process</span> <span class="nv">res-stream</span><span class="p">))</span>
+	 <span class="p">(</span><span class="nv">res-str</span><span class="p">))</span>
+    <span class="p">(</span><span class="nv">call-process</span> <span class="nv">proc</span> <span class="no">nil</span> <span class="s">"acpi"</span> <span class="s">"-i"</span> <span class="s">"-b"</span><span class="p">)</span>
+    <span class="p">(</span><span class="k">setq</span> <span class="nv">res-str</span> <span class="p">(</span><span class="nb">get-output-stream-string</span> <span class="nv">res-stream</span><span class="p">))</span>
+    <span class="p">(</span><span class="nv">display-message</span> <span class="nv">res-str</span> <span class="nv">alert-msg-attrib</span><span class="p">)))</span>
+
+<span class="p">(</span><span class="nv">bind-keys</span> <span class="nv">global-keymap</span>
+	   <span class="s">"Super-b"</span> <span class="o">`</span><span class="p">(</span><span class="nv">display-batter-info</span><span class="p">))</span>
+</code></pre></div></div>
+
+<ol>
+  <li>添加窗口hook（before-add-window-hook）对符合匹配条件的窗口赋以特殊属性，如令其不显示在窗口循环列表中、自启动后保持最大化、指定窗口初始大小、将窗口固定显示在桌面某个位置等。需要用到正则表达式模块rep.regexp匹配字符串，以及sawfish.wm.commands.groups和sawfish.wm.frames模块获取窗口属性。相关配置如下：</li>
+</ol>
+
+<div class="language-lisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="nb">require</span> <span class="ss">'rep.regexp</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">require</span> <span class="ss">'sawfish.wm.commands.groups</span><span class="p">)</span>
+<span class="p">(</span><span class="nb">require</span> <span class="ss">'sawfish.wm.frames</span><span class="p">)</span>
+
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">get-wm-window-type</span> <span class="p">(</span><span class="nv">win</span><span class="p">)</span>
+  <span class="s">"Get the _NET_WM_WINDOW_TYPE property of a window"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nb">aref</span> <span class="p">(</span><span class="nb">nth</span> <span class="mi">2</span> <span class="p">(</span><span class="nv">get-x-property</span> <span class="nv">win</span> <span class="ss">'_NET_WM_WINDOW_TYPE</span><span class="p">))</span> <span class="mi">0</span><span class="p">))</span>
+
+<span class="p">(</span><span class="nb">defun</span> <span class="nv">get-wm-property</span> <span class="p">(</span><span class="nv">win</span> <span class="nv">prop</span><span class="p">)</span>
+  <span class="s">"Get the x window property of a window"</span>
+  <span class="p">(</span><span class="nv">interactive</span><span class="p">)</span>
+  <span class="p">(</span><span class="nb">nth</span> <span class="mi">2</span> <span class="p">(</span><span class="nv">get-x-property</span> <span class="nv">win</span> <span class="nv">prop</span><span class="p">)))</span>
+
+<span class="c1">;; Set LibreOffice Impress window property</span>
+<span class="c1">;; Remove window frame of LibreOffice Impress window when it is in fullscreen</span>
+<span class="c1">;; presentation.</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">and</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"^soffice"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_CLASS</span><span class="p">))</span> <span class="p">(</span><span class="nb">=</span> <span class="p">(</span><span class="nv">get-wm-window-type</span> <span class="nv">w</span><span class="p">)</span> <span class="ss">'_NET_WM_WINDOW_TYPE_NORMAL</span><span class="p">))</span>
+		<span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">w</span> <span class="ss">'unframed</span><span class="p">)))</span>
+	  <span class="no">t</span><span class="p">)</span>
+
+<span class="c1">;; Set FreeRDP window property</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"^FreeRDP"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">w</span> <span class="ss">'unframed</span><span class="p">))))</span>
+	  <span class="no">t</span><span class="p">)</span>
+
+<span class="c1">;; Set xclock window property</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"^xclock$"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">mark-window-as-dock</span> <span class="nv">w</span><span class="p">)</span>
+		  <span class="p">(</span><span class="nv">window-put</span> <span class="nv">w</span> <span class="ss">'task-list-skip</span> <span class="no">t</span><span class="p">)</span>
+		  <span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">w</span> <span class="ss">'unframed</span><span class="p">))))</span>
+	  <span class="no">t</span><span class="p">)</span>
+
+<span class="c1">;; Set Audacious window property</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"[aA]udacious"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">mark-window-as-desktop</span> <span class="nv">w</span><span class="p">)</span>
+		  <span class="p">(</span><span class="nv">window-put</span> <span class="nv">w</span> <span class="ss">'task-list-skip</span> <span class="no">t</span><span class="p">))))</span>
+	  <span class="no">t</span><span class="p">)</span>
+
+<span class="c1">;; Set Workrave window property</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nb">and</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"[wW]orkrave"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_CLASS</span><span class="p">))</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"[wW]orkrave"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">)))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">mark-window-as-dock</span> <span class="nv">w</span><span class="p">)</span>
+		  <span class="p">(</span><span class="nv">window-put</span> <span class="nv">w</span> <span class="ss">'task-list-skip</span> <span class="no">t</span><span class="p">))))</span>
+	  <span class="no">t</span><span class="p">)</span>
+
+<span class="c1">;; Set full-window online video window property (played in Iceweasel)</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"plugin-container"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">maximize-window-fullscreen</span> <span class="nv">w</span><span class="p">)))))</span>
+
+<span class="c1">;; Set Wesnoth full-window property</span>
+<span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'before-add-window-hook</span>
+	  <span class="p">(</span><span class="k">lambda</span> <span class="p">(</span><span class="nv">w</span><span class="p">)</span>
+	    <span class="p">(</span><span class="k">if</span> <span class="p">(</span><span class="nv">string-match</span> <span class="s">"The Battle for Wesnoth"</span> <span class="p">(</span><span class="nv">get-wm-property</span> <span class="nv">w</span> <span class="ss">'WM_NAME</span><span class="p">))</span>
+		<span class="p">(</span><span class="k">progn</span>
+		  <span class="p">(</span><span class="nv">set-window-type</span> <span class="nv">w</span> <span class="ss">'unframed</span><span class="p">)</span>
+		  <span class="p">(</span><span class="nv">move-window-to</span> <span class="nv">w</span> <span class="mi">1280</span> <span class="mi">0</span><span class="p">)))))</span>
+</code></pre></div></div>
+
+<h3 id="总结">总结</h3>
+
+<p>由本文介绍可以看出，通过将GNU/Linux下不同的工具组合起来，如startx、Sawfish、xmodmap、amixer等，便可以实现节省系统资源、高效、方便的桌面操作环境。</p>
+
+<p>Backlinks: <a href="/computer/2015/10/24/create-the-same-linux-environment-on-windows.html">《在Windows上创建同样的Linux操作环境》</a></p>
+
+  </div><a class="u-url" href="/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

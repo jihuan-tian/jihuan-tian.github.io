@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>使用GNU/Linux播放电视节目 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="使用GNU/Linux播放电视节目" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="目前，生活中很多事情都可以在电脑前完成，读书、写程序、听音乐、看视频等。如果也可以在电脑上收看有线电视节目的话，那就更好了。为此，我购买了圆刚视频采集卡AverMedia C725B。如下图所示。" />
+<meta property="og:description" content="目前，生活中很多事情都可以在电脑前完成，读书、写程序、听音乐、看视频等。如果也可以在电脑上收看有线电视节目的话，那就更好了。为此，我购买了圆刚视频采集卡AverMedia C725B。如下图所示。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2015/06/20/watch-tv-programs-with-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2015/06/20/watch-tv-programs-with-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-06-20T21:04:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="使用GNU/Linux播放电视节目" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2015-06-20T21:04:00+08:00","datePublished":"2015-06-20T21:04:00+08:00","description":"目前，生活中很多事情都可以在电脑前完成，读书、写程序、听音乐、看视频等。如果也可以在电脑上收看有线电视节目的话，那就更好了。为此，我购买了圆刚视频采集卡AverMedia C725B。如下图所示。","headline":"使用GNU/Linux播放电视节目","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2015/06/20/watch-tv-programs-with-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2015/06/20/watch-tv-programs-with-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">使用GNU/Linux播放电视节目</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2015-06-20T21:04:00+08:00" itemprop="datePublished">
+        Sat, Jun 20, W24, 2015 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/linux">linux</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>目前，生活中很多事情都可以在电脑前完成，读书、写程序、听音乐、看视频等。如果也可以在电脑上收看有线电视节目的话，那就更好了。为此，我购买了圆刚视频采集卡AverMedia C725B。如下图所示。</p>
+
+<p><img src="/figures/201252395912515.jpg" alt="" /></p>
+
+<p>官方给出的此卡介绍为（详见<a href="http://solutions.avermedia.com/?q=zh-cn/products/capture-cards/sd/ezmaker-sdk-express-b">这里</a>）：</p>
+
+<blockquote>
+  <p>C725标清采集卡是一张支持AV端子、S端子以及立体声输入的PCI-E撷取卡，可将PAL、NTSC和SECAM等模拟格式影像数字化，撷取并另存为 无压缩的AVI格式档案。C725标清采集卡随附的软件开发工具包(SDK)提供常用功能，能帮助开发者或系统整合商轻松且有效率地完成工作。此外，这套 SDK可兼容于Visual C++和 Visual Basic等主流程序语言，让开发者可更轻易上手。</p>
+</blockquote>
+
+<p>官方声称支持Linux，而且驱动程序需要向其索取，网站不提供下载。然而，AverMedia C725是否真的可以在自己的Debian Wheezy（3.2.0-4-amd64 #1 SMP Debian 3.2.51-1 x86_64 GNU/Linux）上工作就不好说了，只好冒点风险试一下。</p>
+
+<p>在安装好AverMedia PCI卡后，首先向官方联系取得驱动程序。需要注意的是，一定要获得与自己的Linux内核版本一致的驱动，否则编译极有可能不通过。我自己就是在尝试了官方默认提供的适用于老版本内核的驱动失败后，才要求圆刚的技术人员重新为自己编译了一个适用于Linux 3.2.51的版本。有了官方提供的驱动，再安装linux-source包与linux-headers包，就可以开始编译驱动了。首先，需要导出环境变量C_INCLUDE_PATH，其中包含了linux-source提供的dvb相关文件：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">C_INCLUDE_PATH</span><span class="o">=</span>/usr/include/:/usr/src/linux-source-3.2/drivers/media/dvb/dvb-core/:/usr/src/linux-source-3.2/drivers/media/dvb/frontends/
+</code></pre></div></div>
+
+<p>之后的编译过程就是通常的make三步曲，一切都很顺利。</p>
+
+<p>有了硬件基础后，电视播放软件我选择使用mplayer，录制视频则是mencoder。由于命令行所需的参数很多，我写了一个脚本程序rtv.sh，可以方便的播放或录制节目。通过指定命令行参数watch、nowatch、onlywatch，该脚本可以在三种模式下运行：</p>
+
+<ul>
+  <li>watch：在播放电视的同时，将视频存为avi文件；</li>
+  <li>nowatch：只录制节目存为avi文件，不实时播放；</li>
+  <li>onlywatch：只用mplayer看节目而不录制。</li>
+</ul>
+
+<p>该脚本用到了如下几个程序：</p>
+
+<ul>
+  <li>mencoder：从视频采集卡以指定的格式获取视频流并将其输出到一个名称FIFO管道（named FIFO pipe）；</li>
+  <li>tee：从标准输入获得数据流再将其转向至标准输出。利用管道行，可以将名称FIFO管道的内容作为tee命令的标准输入，而tee命令的标准输出作为mplayer程序的标准输入予以播放。同时，tee命令可以使用命令行参数<strong>-a filename</strong>。这样，在将数据流送至标准输出乃至mplayer的同时，也会将其保存至指定的文件。利用这个机制，就可以实现同时播放并录制电视节目了；</li>
+  <li>mplayer：播放由tee转来的视频流。</li>
+</ul>
+
+<p>脚本程序的执行过程是：首先检测用户的命令行参数输入，然后查看是否已有mencoder、tee、mplayer进程运行。若存在，则表明已经在播放或录制节目了，从而提示用户后退出；否则，执行如下的流程：</p>
+
+<ol>
+  <li>首先，使用mkfifo创建名称FIFO管道/tmp/tv.fifo；</li>
+  <li>其次，用cat命令输出该管道的内容至标准输出，利用管道行将该输出作为tee命令的标准输入。在录制与播放的模式下（watch），将其分为两路，一路送至avi文件，一路送至mplayer用于播放；在只录制不播放的模式下（nowatch），只输出至avi文件；在纯播放模式下（onlywatch），只送至mplayer。</li>
+  <li>最后，用mencoder从AverMedia C725B采集卡在系统中的设备节点/dev/video0截取视频流，以指定的格式输出到之前创建的名称管道。</li>
+</ol>
+
+<p>脚本程序的源代码为：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"rtv.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+rtv MODE [FILE]
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+Record or watch TV. MODE can be 'watch', 'onlywatch', 'nowatch'. When 'watch' or 'nowatch' is specified, the file name must be provided.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+rtv nowatch test.avi
+rtv watch test.avi
+rtv onlywatch
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+    
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+    <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":h"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+    </span>h  <span class="p">)</span>  display_help
+        <span class="nb">exit </span>0 <span class="p">;;</span>
+    <span class="se">\?</span> <span class="p">)</span>  display_help
+        <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Define a function for returning a process id</span>
+<span class="k">function </span>get_pid_by_name<span class="o">()</span>
+<span class="o">{</span>
+    <span class="nb">local </span>process_str
+
+    <span class="nb">echo</span> <span class="s2">"Searching process </span><span class="nv">$1</span><span class="s2">..."</span>
+    <span class="nv">process_str</span><span class="o">=</span><span class="sb">`</span>ps aux | <span class="nb">grep</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> | <span class="nb">tr</span> <span class="nt">--squeeze-repeats</span> <span class="s1">'[:blank:]+'</span> <span class="s1">'\t'</span> | <span class="nb">cut</span> <span class="nt">-f</span> 2<span class="sb">`</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$process_str</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+        <span class="c"># The process for grep appears in the second field</span>
+        <span class="nv">process_str</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$process_str</span> | <span class="nb">cut</span> <span class="nt">-s</span> <span class="nt">-d</span> <span class="s1">' '</span> <span class="nt">-f</span> 1<span class="sb">`</span>
+        <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$process_str</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then 
+            </span><span class="nv">temp_pid</span><span class="o">=</span><span class="nv">$process_str</span>
+            <span class="nb">echo</span> <span class="s2">"The process id is </span><span class="nv">$temp_pid</span><span class="s2">!"</span>
+        <span class="k">else
+            </span><span class="nb">echo</span> <span class="s2">"The process </span><span class="nv">$1</span><span class="s2"> cannot be found, perfect!"</span>
+        <span class="k">fi
+    else
+        </span><span class="nb">echo</span> <span class="s2">"The process </span><span class="nv">$1</span><span class="s2"> cannot be found, perfect!"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Start execute the command</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nv">$OSTYPE</span> <span class="o">=</span> <span class="s1">'linux-gnu'</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="o">[</span> <span class="sb">`</span><span class="nb">hostname</span><span class="sb">`</span> <span class="o">=</span> <span class="s2">"QuantumHome"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    if</span> <span class="o">[</span> <span class="nt">-z</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Please specify the recording and watching mode: watch|nowatch|onlywatch"</span>
+    <span class="nb">exit </span>0
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">!=</span> <span class="s2">"onlywatch"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="o">[</span> <span class="nt">-z</span> <span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Please provide the video file name to be saved!"</span>
+    <span class="nb">exit </span>0
+    <span class="k">fi</span>
+
+    <span class="c"># Declare the pid as integers</span>
+    <span class="nb">declare</span> <span class="nt">-i</span> <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">mplayer_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">mencoder_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">tee_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+    get_pid_by_name mencoder
+    <span class="nv">mencoder_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+    <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+    get_pid_by_name <span class="nb">tee
+    </span><span class="nv">tee_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+    <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+    get_pid_by_name mplayer
+    <span class="nv">mplayer_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+    <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+    <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$mencoder_pid</span><span class="o">!=-</span><span class="m">1</span> <span class="o">&amp;&amp;</span> <span class="nv">$mplayer_pid</span><span class="o">!=-</span><span class="m">1</span> <span class="o">&amp;&amp;</span> <span class="nv">$tee_pid</span><span class="o">!=-</span><span class="m">1</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> A tv recording or watching activity is now working, please exit it first!"</span>
+    <span class="nb">exit </span>0
+    <span class="k">fi</span>
+
+    <span class="c"># Create FIFO named pipe</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="o">!</span> <span class="nt">-e</span> <span class="s2">"/tmp/tv.fifo"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> FIFO does not exist, now being created..."</span>
+    <span class="nb">mkfifo</span> /tmp/tv.fifo <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Creating FIFO successful!"</span>
+    <span class="k">fi</span>
+
+    <span class="c"># Start tee and mplayer</span>
+    <span class="k">case</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="k">in
+    </span>watch <span class="p">)</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Start recording tv and watch it using mplayer..."</span>
+                <span class="c"># Note: sudo must be used in order to make mplayer appear</span>
+                <span class="nb">cat</span> /tmp/tv.fifo | <span class="nb">tee</span> <span class="nt">-a</span> <span class="s2">"</span><span class="k">${</span><span class="nv">2</span><span class="p">%.avi</span><span class="k">}</span><span class="s2">.avi"</span> | <span class="nb">sudo</span> <span class="nt">-u</span> orlando <span class="nv">DISPLAY</span><span class="o">=</span>:0.0 mplayer <span class="nt">-cache</span> 51200 <span class="nt">-framedrop</span> <span class="nt">-ao</span> sdl <span class="nt">-vo</span> xv - &amp; <span class="p">;;</span>
+    nowatch <span class="p">)</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Start recording tv without watching it..."</span>
+                  <span class="nb">cat</span> /tmp/tv.fifo | <span class="nb">tee</span> <span class="nt">-a</span> <span class="s2">"</span><span class="k">${</span><span class="nv">2</span><span class="p">%.avi</span><span class="k">}</span><span class="s2">.avi"</span> &amp; <span class="p">;;</span>
+    onlywatch <span class="p">)</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Start watching tv without recording it..."</span>
+                    <span class="c"># Note: "tee -a -" will not work here</span>
+                    <span class="nb">cat</span> /tmp/tv.fifo | <span class="nb">tee</span> | <span class="nb">sudo</span> <span class="nt">-u</span> orlando <span class="nv">DISPLAY</span><span class="o">=</span>:0.0 mplayer <span class="nt">-cache</span> 51200 <span class="nt">-framedrop</span> <span class="nt">-ao</span> sdl <span class="nt">-vo</span> xv - &amp; <span class="p">;;</span>
+    <span class="k">*</span> <span class="p">)</span> <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Please specify the recording and watching mode: watch|nowatch|onlywatch"</span>
+            <span class="nb">exit </span>0<span class="p">;</span>
+    <span class="k">esac</span>
+
+    <span class="c"># Start mencoder to feed the video stream into FIFO</span>
+    <span class="nb">echo</span> <span class="s2">"</span><span class="nv">$state_prefix</span><span class="s2"> Now start mencoder to capture tv..."</span>
+    mencoder tv:// <span class="nt">-tv</span> <span class="nv">driver</span><span class="o">=</span>v4l2:device<span class="o">=</span>/dev/video0:norm<span class="o">=</span>PAL:alsa:adevice<span class="o">=</span>hw.2,0:amode<span class="o">=</span>1:audiorate<span class="o">=</span>48000:forceaudio:volume<span class="o">=</span>100:immediatemode<span class="o">=</span>0:normid<span class="o">=</span>8:input<span class="o">=</span>1:buffersize<span class="o">=</span>1024:width<span class="o">=</span>768:height<span class="o">=</span>576:outfmt<span class="o">=</span>i420 <span class="nt">-oac</span> mp3lame <span class="nt">-lameopts</span> fast:preset<span class="o">=</span>standard <span class="nt">-ovc</span> lavc <span class="nt">-lavcopts</span> <span class="nv">vcodec</span><span class="o">=</span>mpeg4:vhq:vbitrate<span class="o">=</span>1800 <span class="nt">-o</span> /tmp/tv.fifo
+<span class="k">else
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$warning_prefix</span><span class="s2"> Operating system or host name is not supported!"</span>
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<p>该脚本程序中，mencoder的参数较为复杂，这里对其解释如下：</p>
+
+<ul>
+  <li>driver=v4l2：使用video for linux驱动；</li>
+  <li>device=/dev/video0：视频卡设备节点。只有当驱动安装正确后，才会出现该节点；</li>
+  <li>norm=PAL：指定模拟电视制式，中国为PAL；</li>
+  <li>alsa：从ALSA捕获音频；</li>
+  <li>adevice=hw.2,0：指定音频设备。当使用OSS音频系统时，adevice的值为/dev/xxx，当使用ALSA音频系统时，则为形如hw:2,0的硬件ID。需注意的是，由于命令行不能出现冒号，应将hw:2,0中的冒号改为逗号；</li>
+  <li>amode=1：指定声音模式。0为单声道，1为立体声；</li>
+  <li>audiorate=48000：输入声音采样率；</li>
+  <li>forceaudio：强制采集音频，即便v4l库未发现有音频源；</li>
+  <li>volume=100：指定视频采集卡上混频器的音量；</li>
+  <li>immediatemode=0：0表示同时采集与缓存音频与视频流（mencoder的默认值），1表示只采集视频流，而音频流则会通过回环线路由电视卡送至声卡（mplayer的默认值）。由于我使用的是mencoder，所以设为0；</li>
+  <li>normid=8：采集卡的电视标准编号；</li>
+  <li>buffersize=1024：采集缓冲区的大小，单位为MB</li>
+  <li>width=768:height=576：输出视频像素宽度与高度；</li>
+  <li>outfmt=i420：输出视频数据格式；</li>
+  <li>-oac mp3lame：指定音频编码器为mp3lame；</li>
+  <li>-lameopts fast:preset=standard：指定音频编码器的选项；</li>
+  <li>-ovc lavc：指定视频编码器为libavcodec；</li>
+  <li>-lavcopts vcodec=mpeg4:vhq:vbitrate=1800：指定视频编码器选项。</li>
+</ul>
+
+<p>需要说明的是，由rtv.sh录制的avi文件没有索引，所以直接用mplayer播放无法快进与快退。为此，可以用下面的脚本程序自动生成索引后再播放（其中，参数$1为avi视频文件名）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+mplayer <span class="nt">-forceidx</span> <span class="nt">-saveidx</span> <span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="p">%avi</span><span class="k">}</span><span class="s2">idx"</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<p>若想回放已经录制过且生成了索引的视频，则可以使用下面的脚本程序（其中，参数$1为avi视频文件名）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+mplayer <span class="nt">-loadidx</span> <span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="p">%avi</span><span class="k">}</span><span class="s2">idx"</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<p>到这里，用于播放与录制电视节目的脚本程序rtv.sh就介绍完了。下面再来介绍用于停止播放或录制的脚本程序stop_rtv.sh。这个就比较简单了，无非就是杀死相应的进程而已。源代码如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="c"># Define a function for returning a process id</span>
+<span class="k">function </span>get_pid_by_name<span class="o">()</span>
+<span class="o">{</span>
+    <span class="nb">local </span>process_str
+
+    <span class="nb">echo</span> <span class="s2">"Searching process </span><span class="nv">$1</span><span class="s2">..."</span>
+    <span class="nv">process_str</span><span class="o">=</span><span class="sb">`</span>ps aux | <span class="nb">grep</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> | <span class="nb">tr</span> <span class="nt">--squeeze-repeats</span> <span class="s1">'[:blank:]+'</span> <span class="s1">'\t'</span> | <span class="nb">cut</span> <span class="nt">-f</span> 2<span class="sb">`</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$process_str</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+        <span class="c"># The process for grep appears in the second field</span>
+        <span class="nv">process_str</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$process_str</span> | <span class="nb">cut</span> <span class="nt">-s</span> <span class="nt">-d</span> <span class="s1">' '</span> <span class="nt">-f</span> 1<span class="sb">`</span>
+        <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$process_str</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then 
+            </span><span class="nv">temp_pid</span><span class="o">=</span><span class="nv">$process_str</span>
+            <span class="nb">echo</span> <span class="s2">"The process id is </span><span class="nv">$temp_pid</span><span class="s2">!"</span>
+        <span class="k">else
+            </span><span class="nb">echo</span> <span class="s2">"The process </span><span class="nv">$1</span><span class="s2"> cannot be found, perfect!"</span>
+        <span class="k">fi
+    else
+        </span><span class="nb">echo</span> <span class="s2">"The process </span><span class="nv">$1</span><span class="s2"> cannot be found, perfect!"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Declare pid as integers</span>
+<span class="nb">declare</span> <span class="nt">-i</span> <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">mplayer_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">mencoder_pid</span><span class="o">=</span><span class="nt">-1</span> <span class="nv">tee_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+<span class="c"># Kill mencoder process</span>
+get_pid_by_name mencoder
+<span class="nv">mencoder_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+<span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+<span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$mencoder_pid</span><span class="o">!=-</span><span class="m">1</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then</span> 
+   <span class="c"># The SIGINT has no effect on mencoder processes while SIGKILL will cause loss of /dev/video0 node</span>
+   <span class="nb">kill</span> <span class="nt">-2</span> <span class="nv">$mencoder_pid</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"mencoder has been killed!"</span>
+<span class="k">else
+   </span><span class="nb">echo</span> <span class="s2">"mencoder process does not exist!"</span>
+<span class="k">fi</span>
+
+<span class="c"># Kill tee process</span>
+get_pid_by_name <span class="nb">tee
+</span><span class="nv">tee_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+<span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+<span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$tee_pid</span><span class="o">!=-</span><span class="m">1</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then 
+   </span><span class="nb">kill</span> <span class="nt">-2</span> <span class="nv">$tee_pid</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"tee has been killed!"</span>
+<span class="k">else
+   </span><span class="nb">echo</span> <span class="s2">"tee process does not exist!"</span>
+<span class="k">fi</span>
+
+<span class="c"># Kill mplayer process if not in nowatch mode</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">!=</span> <span class="s2">"nowatch"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then 
+   </span>get_pid_by_name mplayer
+   <span class="nv">mplayer_pid</span><span class="o">=</span><span class="nv">$temp_pid</span>
+   <span class="nv">temp_pid</span><span class="o">=</span><span class="nt">-1</span>
+
+   <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$mplayer_pid</span><span class="o">!=-</span><span class="m">1</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then</span> 
+      <span class="c"># Note: mplayer is started by using sudo, therefore when killing it, sudo should also be used</span>
+      <span class="nb">sudo</span> <span class="nt">-u</span> orlando <span class="nb">kill</span> <span class="nt">-2</span> <span class="nv">$mplayer_pid</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"mplayer has been killed!"</span>
+   <span class="k">else
+      </span><span class="nb">echo</span> <span class="s2">"mplayer process does not exist!"</span>
+   <span class="k">fi
+fi
+
+</span><span class="nb">echo</span> <span class="s2">"TV recording and playing have been stopped!"</span>
+</code></pre></div></div>
+
+<p>有了rtv.sh与stop_rtv.sh两个脚本，再将其与at命令结合，则可以实现定时录制与播放节目了。例如：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ at 20:00 today
+warning: commands will be executed using /bin/sh 
+at&gt; rtv watch 我爱发明
+at&gt; &lt;EOT&gt;                        # Input Ctrl+D
+job 21 at Wed Feb    5 20:00:00 2014
+$ at 21:00 today
+warning: commands will be executed using /bin/sh 
+at&gt; stop_rtv watch
+at&gt; &lt;EOT&gt;                        # Input Ctrl+D
+job 22 at Wed Feb    5 21:00:00 2014
+</code></pre></div></div>
+
+<p>由于晚上播出的电视节目大部分在第二天白天会重播，因此在自己上班的同时，这些节目便可以按计划一个不落地录下来。同时，原本需要晚上熬夜看的节目也可以保存起来等到第二天再看。</p>
+
+<p>还有一个问题就是，电视卡是插在台式机上的，所以只能在这台电脑上观看电视节目。那么自己在厨房做饭的时候怎么看电视呢？比如晚上7点的新闻联播？由于自己有iPhone，实现这个功能就不难了。首先，在电脑上运行rtv.sh程序（rtv.sh nowatch filename.avi），将电视节目录到文件中。然后，将文件所在的目录共享到 Samba服务器上。最后，用iPhone上的视频播放器OPlayer访问该服务器并在线播放即可。看到的节目会稍微有一点延迟，不过也没有什么太大的关系。下图就是iPhone上看到的电视节目截图：</p>
+
+<p><img src="/figures/202121090601868.png" alt="" /></p>
+
+<p>Backlinks: <a href="/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html">《我在GNU/Linux下使用的桌面环境工具组合》</a></p>
+
+  </div><a class="u-url" href="/computer/2015/06/20/watch-tv-programs-with-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

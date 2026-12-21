@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>将Cygwin Emacs设为Windows explorer默认打开程序 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="将Cygwin Emacs设为Windows explorer默认打开程序" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="由于我在平日的学习与工作中会经常用到Cygwin中的Emacs，很自然地想到应该将emacsclient作为指定文件类型在Windows explorer中的默认打开程序。这样，便可以直接双击文件后在Emacs中编辑，从而省去了在Cygwin命令行下手动输入路径与文件名的麻烦，亦可以用方便快捷的Windows explorer替代Emacs Dired mode。要实现这样的功能，需要解决两个问题：" />
+<meta property="og:description" content="由于我在平日的学习与工作中会经常用到Cygwin中的Emacs，很自然地想到应该将emacsclient作为指定文件类型在Windows explorer中的默认打开程序。这样，便可以直接双击文件后在Emacs中编辑，从而省去了在Cygwin命令行下手动输入路径与文件名的麻烦，亦可以用方便快捷的Windows explorer替代Emacs Dired mode。要实现这样的功能，需要解决两个问题：" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2016/02/14/set-cygwin-emacs-as-windows-explorer-default-opener.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2016/02/14/set-cygwin-emacs-as-windows-explorer-default-opener.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2016-02-14T19:34:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="将Cygwin Emacs设为Windows explorer默认打开程序" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2016-02-14T19:34:00+08:00","datePublished":"2016-02-14T19:34:00+08:00","description":"由于我在平日的学习与工作中会经常用到Cygwin中的Emacs，很自然地想到应该将emacsclient作为指定文件类型在Windows explorer中的默认打开程序。这样，便可以直接双击文件后在Emacs中编辑，从而省去了在Cygwin命令行下手动输入路径与文件名的麻烦，亦可以用方便快捷的Windows explorer替代Emacs Dired mode。要实现这样的功能，需要解决两个问题：","headline":"将Cygwin Emacs设为Windows explorer默认打开程序","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2016/02/14/set-cygwin-emacs-as-windows-explorer-default-opener.html"},"url":"https://jihuan-tian.github.io/computer/2016/02/14/set-cygwin-emacs-as-windows-explorer-default-opener.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">将Cygwin Emacs设为Windows explorer默认打开程序</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2016-02-14T19:34:00+08:00" itemprop="datePublished">
+        Sun, Feb 14, W06, 2016 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/emacs">emacs</a>
+          
+            <a href="/tags/cygwin">cygwin</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>由于我在平日的学习与工作中会经常用到Cygwin中的Emacs，很自然地想到应该将emacsclient作为指定文件类型在Windows explorer中的默认打开程序。这样，便可以直接双击文件后在Emacs中编辑，从而省去了在Cygwin命令行下手动输入路径与文件名的麻烦，亦可以用方便快捷的Windows explorer替代Emacs Dired mode。要实现这样的功能，需要解决两个问题：</p>
+
+<ol>
+  <li>从Windows文件路径格式到Cygwin路径格式的转换。</li>
+  <li>对于XP操作系统，中文文件名为GBK编码，而Cygwin使用的是UTF-8编码。为此需要对（包含中文的）文件路径进行编码转换。</li>
+</ol>
+
+<p>我的解决办法是：创建一个Windows批处理文件emacsclient.bat，将指定文件类型的默认打开程序与之关联。该批处理文件获取在Windows explorer中被双击的文件路径名，用UTF-8编码存入临时文件。然后，从该文件中提取出路径字符串，将其作为emacsclient的参数调用执行。该批处理文件emacsclient.bat的内容如下：</p>
+
+<div class="language-bat highlighter-rouge"><div class="highlight"><pre class="highlight"><code>@echo <span class="na">off</span>
+<span class="nb">touch</span> <span class="s2">"/cygdrive/c/.emacsclient_gbk.tmp"</span>
+<span class="kd">cygpath</span> <span class="err">%</span><span class="m">1</span> <span class="o">&gt;</span> <span class="kd">C</span>:\.emacsclient_gbk.tmp
+<span class="kd">iconv</span> <span class="na">-f </span><span class="kd">GBK</span> <span class="na">-t </span><span class="kd">UTF</span><span class="o">-</span><span class="m">8</span> <span class="na">-o </span><span class="s2">"/cygdrive/c/.emacsclient_utf8.tmp"</span> <span class="s2">"/cygdrive/c/.emacsclient_gbk.tmp"</span>
+<span class="k">for</span> <span class="na">/f </span><span class="s2">"usebackq delims=:"</span> <span class="vm">%%f</span> <span class="k">in</span> <span class="o">(</span><span class="s2">"C:\.emacsclient_utf8.tmp"</span><span class="o">)</span> <span class="k">do</span> <span class="kd">emacsclient</span><span class="na">-w</span><span class="m">32</span>.exe <span class="s2">"</span><span class="vm">%%f</span><span class="s2">"</span>
+@echo <span class="na">on</span>
+</code></pre></div></div>
+
+<p>其中，</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">touch</span> <span class="s2">"/cygdrive/c/.emacsclient_gbk.tmp"</span>
+</code></pre></div></div>
+
+<p>调用Cygwin的touch命令生成临时文件.emacsclient_gbk.tmp，用于存放GBK编码的待打开文件路径名。需要注意，由于touch是Cygwin命令，作为其参数的临时文件路径名应采用Cygwin格式。 然后，调用cygpath命令，将待打开文件路径名（以%1参数传入emacsclient.bat）作为标准输出重定向到C:.emacsclient_gbk.tmp。需要注意，由于此时的标准输出重定向是在Windows批处理文件中做的，所以临时文件.emacsclient_gbk.tmp的路径应采用Windows格式。值得一提的是，在首次调用emacsclient.bat前，临时文件.emacsclient_gbk.tmp尚未生成，而Windows批处理命令并不支持标准输出重定向到一个不存在的文件。所以，在这之前调用touch命令生成该临时文件是必须的。 再调用iconv命令进行编码转换，将UTF-8编码的路径名存入.emacsclient_utf8.tmp文件。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>iconv <span class="nt">-f</span> GBK <span class="nt">-t</span> UTF-8 <span class="nt">-o</span> <span class="s2">"/cygdrive/c/.emacsclient_utf8.tmp"</span> <span class="s2">"/cygdrive/c/.emacsclient_gbk.tmp"</span>
+</code></pre></div></div>
+
+<p>最后，从.emacsclient_utf8.tmp文件中提取出文件路径名，交由emacsclient-w32程序打开。</p>
+
+
+  </div><a class="u-url" href="/computer/2016/02/14/set-cygwin-emacs-as-windows-explorer-default-opener.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

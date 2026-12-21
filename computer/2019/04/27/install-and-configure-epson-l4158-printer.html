@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Epson L4158打印机安装与配置 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Epson L4158打印机安装与配置" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="上周购买了一台打印、扫描、复印三合一的Epson L4158喷墨打印机，主要用于打印数学纸版笔记套图、长笛乐谱、常用软件的cheatsheet（例如，GNU/Linux命令、GNU Emacs快捷键、Org mode快捷键、LaTeX排版指令等等）。选择该款打印机主要是因其方便的加墨功能，从而不需要再去搞比较麻烦的联供系统。如下图所示，直接将标配的墨水瓶倒立插在注墨口即可。墨水加满后自动停止，而不会有任何液体溢出。" />
+<meta property="og:description" content="上周购买了一台打印、扫描、复印三合一的Epson L4158喷墨打印机，主要用于打印数学纸版笔记套图、长笛乐谱、常用软件的cheatsheet（例如，GNU/Linux命令、GNU Emacs快捷键、Org mode快捷键、LaTeX排版指令等等）。选择该款打印机主要是因其方便的加墨功能，从而不需要再去搞比较麻烦的联供系统。如下图所示，直接将标配的墨水瓶倒立插在注墨口即可。墨水加满后自动停止，而不会有任何液体溢出。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2019/04/27/install-and-configure-epson-l4158-printer.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2019/04/27/install-and-configure-epson-l4158-printer.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-04-27T14:38:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Epson L4158打印机安装与配置" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-04-27T14:38:00+08:00","datePublished":"2019-04-27T14:38:00+08:00","description":"上周购买了一台打印、扫描、复印三合一的Epson L4158喷墨打印机，主要用于打印数学纸版笔记套图、长笛乐谱、常用软件的cheatsheet（例如，GNU/Linux命令、GNU Emacs快捷键、Org mode快捷键、LaTeX排版指令等等）。选择该款打印机主要是因其方便的加墨功能，从而不需要再去搞比较麻烦的联供系统。如下图所示，直接将标配的墨水瓶倒立插在注墨口即可。墨水加满后自动停止，而不会有任何液体溢出。","headline":"Epson L4158打印机安装与配置","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2019/04/27/install-and-configure-epson-l4158-printer.html"},"url":"https://jihuan-tian.github.io/computer/2019/04/27/install-and-configure-epson-l4158-printer.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Epson L4158打印机安装与配置</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-04-27T14:38:00+08:00" itemprop="datePublished">
+        Sat, Apr 27, W16, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/printing">printing</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>上周购买了一台打印、扫描、复印三合一的Epson L4158喷墨打印机，主要用于打印数学纸版笔记套图、长笛乐谱、常用软件的cheatsheet（例如，GNU/Linux命令、GNU Emacs快捷键、Org mode快捷键、LaTeX排版指令等等）。选择该款打印机主要是因其方便的加墨功能，从而不需要再去搞比较麻烦的联供系统。如下图所示，直接将标配的墨水瓶倒立插在注墨口即可。墨水加满后自动停止，而不会有任何液体溢出。</p>
+
+<p><img src="/figures/101087-20190427143209807-193002201.png" alt="" /></p>
+
+<p>另一方面，该打印机支持连接无线路由器，电脑与移动设备均可以通过添加网络打印机的方式来使用。此外，该款打印机对于GNU/Linux提供了基本功能的支持，这也是我考虑入手的必要条件之一 。Linux用户可以在<a href="http://download.ebz.epson.net/dsc/search/01/search/">这里</a>搜索“L4158”，下载打印机和扫描仪的驱动与工具应用。我使用的系统是Debian Stretch，直接有相应的deb安装包可供下载。它们包括：</p>
+
+<ul>
+  <li>
+    <p>扫描仪套装（imagescan-bundle-debian-9-3.55.0.x64.deb.tar.gz）：解压后，直接以sudo运行install.sh，即可自动安装如下软件包：</p>
+
+    <ul>
+      <li>扫描仪驱动（imagescan_3.55.0-1epson4debian9_amd64.deb）</li>
+      <li>扫描仪网络扫描插件（imagescan-plugin-networkscan_1.1.2-1epson4debian9_amd64.deb）</li>
+      <li>扫描仪OCR文字识别引擎插件（imagescan-plugin-ocr-engine_1.0.1-1epson4debian9_amd64.deb）</li>
+    </ul>
+  </li>
+  <li>
+    <p>打印机驱动（epson-inkjet-printer-escpr-1.6.38-1lsb3.2.tar.gz）与工具应用（epson-printer-utility_1.0.2-1lsb3.2_amd64.deb）。</p>
+  </li>
+</ul>
+
+<p>为了使打印机连接到家中的Wifi，相关设置目前只能在Mac OS X或者Windows下进行。以Mac OS X为例，先到<a href="http://www.epson.com.cn/Apps/tech_support/GuideDriveContent.aspx?ColumnId=31592&amp;ArticleId=42184">这里</a>下载Epson L4158 Web Installer。尤其要注意的是必须在断开电脑与打印机之间USB线缆的情况下运行该程序，并首先选择以Wifi方式连接打印机。否则，安装程序便会提示找不到打印机，从而无法完成Wifi设置（我一开始就是在这个地方卡住，浪费了不少时间）。之后，安装程序提示插入USB线缆，开始自动进行Wifi设置。在这个过程中，它会获取家里无线网络的SSID、认证方式与密码信息来配置打印机。所以，用于配置打印机的电脑需要事先接入家中无线网络 。最后，当打印机上的第一个Wifi指示灯亮起时，则表明配置成功。为了让打印机每次启动后都能够获得固定的IP地址，可在路由器的管理界面中将一个固定地址与打印机网卡的MAC地址绑定。</p>
+
+<p>打印机配置好后，就可以在Debian系统下运行Printer Settings，通过自动搜索添加打印机后即可正常使用。打印效果如下图所示还是很不错的。然而，运行Epson提供的工具imagescan，却提示找不到扫描仪。不过，想必L4158的扫描质量不会比iPhone上的扫描全能王更好，所以没有这个功能对我来说也不碍事。</p>
+
+<p><img src="/figures/101087-20190427143509365-1746600169.png" alt="" /></p>
+
+<p>移动设备iPhone与iPad则需要安装Epson iPrint应用（如下图所示），然后便可以直接打印或扫描照片和文档了。</p>
+
+<p><img src="/figures/101087-20190427143622247-521193791.png" alt="" /></p>
+
+
+  </div><a class="u-url" href="/computer/2019/04/27/install-and-configure-epson-l4158-printer.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>GNU/Linux下Freeplane的界面渲染问题 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="GNU/Linux下Freeplane的界面渲染问题" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="如下图所示，思维导图软件Freeplane在GNU/Linux下默认的界面渲染效果是很差的，即便将Preferences → Appearance → Antialias设置为Antialias all亦如此" />
+<meta property="og:description" content="如下图所示，思维导图软件Freeplane在GNU/Linux下默认的界面渲染效果是很差的，即便将Preferences → Appearance → Antialias设置为Antialias all亦如此" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2017/01/14/freeplane-ui-rendering-problem-on-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2017/01/14/freeplane-ui-rendering-problem-on-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2017-01-14T08:46:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="GNU/Linux下Freeplane的界面渲染问题" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2017-01-14T08:46:00+08:00","datePublished":"2017-01-14T08:46:00+08:00","description":"如下图所示，思维导图软件Freeplane在GNU/Linux下默认的界面渲染效果是很差的，即便将Preferences → Appearance → Antialias设置为Antialias all亦如此","headline":"GNU/Linux下Freeplane的界面渲染问题","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2017/01/14/freeplane-ui-rendering-problem-on-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2017/01/14/freeplane-ui-rendering-problem-on-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">GNU/Linux下Freeplane的界面渲染问题</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2017-01-14T08:46:00+08:00" itemprop="datePublished">
+        Sat, Jan 14, W02, 2017 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/freeplane">freeplane</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>如下图所示，思维导图软件Freeplane在GNU/Linux下默认的界面渲染效果是很差的，即便将Preferences → Appearance → Antialias设置为Antialias all亦如此</p>
+
+<p><img src="data:image/png;base64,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" alt="" /></p>
+
+<p>查了一下，发现是Java的反锯齿效果没有打开的缘故。为此，需要在~/.bashrc对<strong>_JAVA_OPTIONS</strong>环境变量予以设置：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">export </span><span class="nv">_JAVA_OPTIONS</span><span class="o">=</span><span class="s2">"-Dawt.useSystemAAFontSettings=on -Dswing.aatext=true -Dsun.java2d.xrender=true </span><span class="nv">$_JAVA_OPTIONS</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<p>然后在命令行执行source ~/.bashrc，重启Freeplane，显示效果就完美了：</p>
+
+<p><img src="data:image/png;base64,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" alt="" /></p>
+
+
+  </div><a class="u-url" href="/computer/2017/01/14/freeplane-ui-rendering-problem-on-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>在GNU/Linux下设置与定时更换桌面壁纸 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="在GNU/Linux下设置与定时更换桌面壁纸" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="1 简介" />
+<meta property="og:description" content="1 简介" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-07-08T00:25:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="在GNU/Linux下设置与定时更换桌面壁纸" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2015-07-08T00:25:00+08:00","datePublished":"2015-07-08T00:25:00+08:00","description":"1 简介","headline":"在GNU/Linux下设置与定时更换桌面壁纸","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">在GNU/Linux下设置与定时更换桌面壁纸</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2015-07-08T00:25:00+08:00" itemprop="datePublished">
+        Wed, Jul 8, W27, 2015 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/linux">linux</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <h3 id="1-简介">1 简介</h3>
+
+<p>在电脑桌面设置一组可以定时更换的壁纸已经不是什么新奇的功能了。比如，Windows 7、KDE桌面环境都可以实现这样的效果。可是，自己目前使用的Debian系统并未安装KDE、GNOME这样的桌面环境，只是简单的X视窗系统与Sawfish窗口管理。因此，要想实现加载壁纸并定时更换的功能就需要另想办法了。经过一番思考与编程，我现在可以用如下一系列脚本程序来完成这个任务：</p>
+
+<ol>
+  <li><strong>get_img_size.sh</strong> ：调用 <strong>identify</strong> 命令显示图片信息并使用 <strong>gawk</strong> 命令从中提取出图片的尺寸。</li>
+  <li><strong>set_wallpaper.sh</strong> ：调用 <strong>xloadimage</strong> 程序，加载单张图片作为壁纸。其中，该脚本会调用 <strong>get_img_size.sh</strong> 以获取该图片的尺寸，并根据指定的屏幕大小与其所在位置，对该图片进行适当的缩放与平移，使其显示于屏幕中间，且保持原比例充满屏幕。</li>
+  <li><strong>set_multi_wallpapers.sh</strong> ：读入包含壁纸图片列表的配置文件，以指定的时间间隔来调用 <strong>set_wallpaper.sh</strong> ，从而逐个将这些图片加载为壁纸。</li>
+  <li><strong>gen_multi_wallpapers.sh</strong> ：根据指定的匹配模式，使用 <strong>find</strong> 命令列出匹配到的图片文件，并生成能被 <strong>set_multi_wallpapers.sh</strong> 使用的配置文件。</li>
+</ol>
+
+<p>下面对上述脚本进行具体说明。</p>
+
+<h3 id="2-加载单张图片作为壁纸-set_wallpapersh">2 加载单张图片作为壁纸： set_wallpaper.sh</h3>
+
+<p>将图片作为壁纸显示是通过 <strong>xloadimage</strong> 命令来实现的。通常，可以按如下的方式使用它：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>xloadimage <span class="nt">-fullscreen</span> <span class="nt">-onroot</span> <span class="nt">-border</span> black <span class="nt">-zoom</span> 100 <span class="nt">-rotate</span> 90 <span class="nt">-at</span> 0,0 image_file
+</code></pre></div></div>
+
+<p>其中， <strong>-fullscreen</strong> 与 <strong>-onroot</strong> 的使用就可以将图片作为壁纸显示而不是被放到一个窗口里。其余的命令行选项的含义都是不言自明的。 <strong>set_wallpaper.sh</strong> 脚本程序并不是简单地调用 <strong>xloadimage</strong> ，其还会根据图片的大小与屏幕尺寸计算出 <strong>-zoom</strong> 选项的值，从而自动缩放图片，使其恰好完整地填满屏幕。此外，若电脑连接有多个显示器，可以通过设置 <strong>set_wallpaper.sh</strong> 的 <strong>-x</strong> 与 <strong>-y</strong> 选项来指定待加载壁纸屏幕左上角的坐标，以及设置 <strong>-W</strong> 与 <strong>-H</strong> 选项来指定该屏幕的宽和高。最终，图片就会只在该屏幕上显示了。</p>
+
+<p><strong>set_wallpaper.sh</strong> 的源码如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"set_wallpaper.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> [OPTION] image_file
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+This script is used to load an image onto root screen as wallpaper.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+-r     Set the rotation angle of the image.
+-W     Screen width.
+-H     Screen height.
+-x     X position of the image to be loaded onto root screen.
+-y     Y position of the image to be loaded onto root screen.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> -r 0 -W 1920 -H 1080 -x 1280 -y 0 </span><span class="nv">$picture</span><span class="sh">/wallpapers/sunflower.jpg
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+        <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Default parameters</span>
+<span class="nb">declare</span> <span class="nt">-i</span> <span class="nv">rot_angle</span><span class="o">=</span>0 <span class="nv">screen_width</span><span class="o">=</span>1920 <span class="nv">screen_height</span><span class="o">=</span>1080 <span class="nv">screen_x</span><span class="o">=</span>0 <span class="nv">screen_y</span><span class="o">=</span>0 <span class="nv">zoom_factor</span><span class="o">=</span>100 <span class="nv">x_res</span><span class="o">=</span>0 <span class="nv">y_res</span><span class="o">=</span>0 <span class="nv">x_res_scaled</span><span class="o">=</span>0 <span class="nv">y_res_scaled</span><span class="o">=</span>0 <span class="nv">at_x</span><span class="o">=</span>0 <span class="nv">at_y</span><span class="o">=</span>0
+
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":r:W:H:x:y:h"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+        </span>r  <span class="p">)</span>  <span class="nv">rot_angle</span><span class="o">=</span><span class="nv">$OPTARG</span>
+              <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="o">((</span><span class="nv">$rot_angle</span> <span class="o">%</span> <span class="m">90</span><span class="o">)</span> <span class="o">!=</span> <span class="m">0</span><span class="o">)</span> <span class="o">||</span> <span class="o">((</span><span class="nv">$rot_angle</span> &lt; <span class="m">90</span><span class="o">)</span> <span class="o">&amp;&amp;</span> <span class="o">(</span><span class="nv">$rot_angle</span> <span class="o">!=</span> <span class="m">0</span><span class="k">))</span><span class="o">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+                  </span><span class="nb">echo</span> <span class="s2">"The rotation angle of the image should be 0 or multiple of 90 degrees!"</span>
+                  <span class="nb">exit </span>1
+              <span class="k">fi</span> <span class="p">;;</span>
+        W  <span class="p">)</span>  <span class="nv">screen_width</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        H  <span class="p">)</span>  <span class="nv">screen_height</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        x  <span class="p">)</span>  <span class="nv">screen_x</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        y  <span class="p">)</span>  <span class="nv">screen_y</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        h  <span class="p">)</span>  display_help
+            <span class="nb">exit </span>0 <span class="p">;;</span>
+        <span class="se">\?</span> <span class="p">)</span>  display_help
+            <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="s2">"Loading image </span><span class="nv">$1</span><span class="s2">"</span>
+    <span class="nv">resolution</span><span class="o">=</span><span class="sb">`</span>get_img_size.sh <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="sb">`</span>
+    <span class="nv">x_res</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$resolution</span> | gawk <span class="nt">-F</span> x <span class="s1">'{print $1}'</span><span class="sb">`</span>
+    <span class="nv">y_res</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="nv">$resolution</span> | gawk <span class="nt">-F</span> x <span class="s1">'{print $2}'</span><span class="sb">`</span>
+
+    <span class="c"># If the rotation angle is odd times of 90 degrees swap x and y</span>
+    <span class="c"># resolutions of the image</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="o">(</span><span class="nv">$rot_angle</span> <span class="o">/</span> <span class="m">90</span> <span class="o">%</span> <span class="m">2</span><span class="o">)</span> <span class="o">==</span> <span class="m">1</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nv">tmp_res</span><span class="o">=</span><span class="nv">$x_res</span>
+        <span class="nv">x_res</span><span class="o">=</span><span class="nv">$y_res</span>
+        <span class="nv">y_res</span><span class="o">=</span><span class="nv">$tmp_res</span>
+    <span class="k">fi
+    </span><span class="nb">echo</span> <span class="s2">"Image resolution is </span><span class="k">${</span><span class="nv">x_res</span><span class="k">}</span><span class="s2">x</span><span class="k">${</span><span class="nv">y_res</span><span class="k">}</span><span class="s2">"</span>
+
+    <span class="c"># Calculate the scaling factor of the image to fit to the screen</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="o">(</span><span class="nv">$x_res</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$y_res</span><span class="o">)</span> &lt; <span class="o">(</span><span class="nv">$screen_width</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$screen_height</span><span class="k">))</span><span class="o">)</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+        <span class="c"># Scale the height of the image</span>
+        <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$y_res</span> <span class="o">&gt;</span> <span class="nv">$screen_height</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+            </span><span class="nv">zoom_factor</span><span class="o">=</span><span class="k">$((</span><span class="nv">$screen_height</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$y_res</span><span class="k">))</span>
+        <span class="k">else
+            </span><span class="nv">zoom_factor</span><span class="o">=</span><span class="k">$((</span><span class="nv">$y_res</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$screen_height</span><span class="k">))</span>
+        <span class="k">fi
+        </span><span class="nb">echo</span> <span class="s2">"Scaling in the y direction!"</span>
+        <span class="nv">at_y</span><span class="o">=</span><span class="nv">$screen_y</span>
+        <span class="nv">at_x</span><span class="o">=</span><span class="k">$((</span><span class="o">(</span><span class="nv">$screen_width</span> <span class="o">-</span> <span class="nv">$x_res</span> <span class="o">*</span> <span class="nv">$zoom_factor</span> <span class="o">/</span> <span class="m">100</span><span class="o">)</span> <span class="o">/</span> <span class="m">2</span> <span class="o">+</span> <span class="nv">$screen_x</span><span class="k">))</span>
+    <span class="k">else</span>
+        <span class="c"># Scale the width of the image</span>
+        <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$x_res</span> <span class="o">&gt;</span> <span class="nv">$screen_width</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+            </span><span class="nv">zoom_factor</span><span class="o">=</span><span class="k">$((</span><span class="nv">$screen_width</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$x_res</span><span class="k">))</span>
+        <span class="k">else
+            </span><span class="nv">zoom_factor</span><span class="o">=</span><span class="k">$((</span><span class="nv">$x_res</span> <span class="o">*</span> <span class="m">100</span> <span class="o">/</span> <span class="nv">$screen_width</span><span class="k">))</span>
+        <span class="k">fi
+        </span><span class="nb">echo</span> <span class="s2">"Scaling in the x direction!"</span>
+        <span class="nv">at_x</span><span class="o">=</span><span class="nv">$screen_x</span>
+        <span class="nv">at_y</span><span class="o">=</span><span class="k">$((</span><span class="o">(</span><span class="nv">$screen_height</span> <span class="o">-</span> <span class="nv">$y_res</span> <span class="o">*</span> <span class="nv">$zoom_factor</span> <span class="o">/</span> <span class="m">100</span><span class="o">)</span> <span class="o">/</span> <span class="m">2</span> <span class="o">+</span> <span class="nv">$screen_y</span><span class="k">))</span>
+    <span class="k">fi
+    </span><span class="nb">echo</span> <span class="s2">"Zoom factor is </span><span class="nv">$zoom_factor</span><span class="s2">"</span>
+    <span class="nb">echo</span> <span class="s2">"Image location is </span><span class="nv">$at_x</span><span class="s2">,</span><span class="nv">$at_y</span><span class="s2">"</span>
+
+    <span class="nv">rot_opt</span><span class="o">=</span><span class="s2">""</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="k">$((</span><span class="nv">$rot_angle</span> <span class="o">!=</span> <span class="m">0</span><span class="k">))</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nv">rot_opt</span><span class="o">=</span><span class="s2">"-rotate </span><span class="nv">$rot_angle</span><span class="s2">"</span>
+    <span class="k">fi
+    </span>xloadimage <span class="nt">-fullscreen</span> <span class="nt">-onroot</span> <span class="nt">-border</span> black <span class="nt">-zoom</span> <span class="nv">$zoom_factor</span> <span class="nv">$rot_opt</span> <span class="nt">-at</span> <span class="nv">$at_x</span>,<span class="nv">$at_y</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span>
+<span class="k">else
+    </span><span class="nb">echo</span> <span class="s2">"Please provide an image!"</span>
+    <span class="nb">exit </span>1
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<p>其中，用于获取图片大小的脚本 <strong>get_img_size.sh</strong> 内容如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span>identify <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> | gawk <span class="s1">'{if(match($0, /([[:digit:]]+)x([[:digit:]]+)/, res) != 0) print res[0];}'</span>
+<span class="k">else
+    </span><span class="nb">echo</span> <span class="s2">"Please provide an image!"</span>
+    <span class="nb">exit </span>1
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<h3 id="3-定时加载多张壁纸-set_multi_wallpaperssh">3 定时加载多张壁纸： set_multi_wallpapers.sh</h3>
+
+<p>通过 <strong>-s</strong> 选项，可以指定配置文件，其由该脚本读入后以默认的时间间隔60秒或由 <strong>-t</strong> 选项指定的时间间隔来逐个显示列表中的图片。配置文件的格式如下：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code># Configuration file storing list of images to be loaded onto root screen as wallpapers.
+
+# Description of data columns (columns are separated by TAB):
+# Column 1: Absolute path to image
+# Column 2: Rotation angle applied to the image
+# Column 3: X position of the image to be loaded onto the root screen
+# Column 4: Y position of the image to be loaded onto the root screen
+
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/02 - wqQXJGJ.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/03 - jVKcv41.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/04 - wPpANVz.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/05 - yGQyrcX.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/07 - XaanvJe.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/08 - zl3dIFY.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/09 - VD7t2al.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/10 - GjUEn90.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/11 - qX58uOK.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/20 - 1QqFwJU.jpg        0       1280    0
+/home/orlando/Pictures/wallpapers/Windows 10 wallpapers/Diver.jpg       0       1280    0
+</code></pre></div></div>
+
+<p><strong>set_multi_wallpapers.sh</strong> 脚本内容如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"set_multi_wallpapers.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> [OPTION]
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+This script is used to display a set of images onto root screen as wallpapers.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+-s     Source file storing list of image paths and parameters. If this is not given, ~/.multi_wallpapers will be used.
+-t     Time interval between each image. If this is not given, default interval is 60 seconds.
+-W     Screen width.
+-H     Screen height.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh">            # Load images in ~/.multi_wallpapers as wallpapers with an interval of 60 seconds.
+</span><span class="nv">$script_name</span><span class="sh"> -s /path/to/image_list_file -t 5 # Specify image list file and time interval.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+        <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Default parameters</span>
+<span class="nv">image_source_file</span><span class="o">=</span><span class="s2">"/home/orlando/.multi_wallpapers"</span>
+<span class="nv">time_interval</span><span class="o">=</span>60
+<span class="nv">screen_width</span><span class="o">=</span>1920
+<span class="nv">screen_height</span><span class="o">=</span>1080
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":ht:s:W:H:"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+        </span>h  <span class="p">)</span>  display_help
+            <span class="nb">exit </span>0 <span class="p">;;</span>
+        s  <span class="p">)</span>  <span class="nv">image_source_file</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        t  <span class="p">)</span>  <span class="nv">time_interval</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        W  <span class="p">)</span>  <span class="nv">screen_width</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        H  <span class="p">)</span>  <span class="nv">screen_height</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        <span class="se">\?</span> <span class="p">)</span>  display_help
+            <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+<span class="nv">IFS</span><span class="o">=</span><span class="s1">$'</span><span class="se">\n</span><span class="s1">'</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$image_source_file</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    while</span> <span class="o">[</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">do
+        for </span>image_info <span class="k">in</span> <span class="sb">`</span><span class="nb">cat</span> <span class="s2">"</span><span class="nv">$image_source_file</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="s2">"^[^#].*"</span><span class="sb">`</span><span class="p">;</span> <span class="k">do
+            </span><span class="nv">image_name</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$image_info</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 1<span class="sb">`</span>
+            <span class="nv">rot_angle</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$image_info</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 2<span class="sb">`</span>
+            <span class="nv">x_pos</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$image_info</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 3<span class="sb">`</span>
+            <span class="nv">y_pos</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$image_info</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 4<span class="sb">`</span>
+
+            <span class="k">if</span> <span class="o">[</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$image_name</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+                </span>set_wallpaper.sh <span class="nt">-r</span> <span class="s2">"</span><span class="nv">$rot_angle</span><span class="s2">"</span> <span class="nt">-W</span> <span class="s2">"</span><span class="nv">$screen_width</span><span class="s2">"</span> <span class="nt">-H</span> <span class="s2">"</span><span class="nv">$screen_height</span><span class="s2">"</span> <span class="nt">-x</span> <span class="s2">"</span><span class="nv">$x_pos</span><span class="s2">"</span> <span class="nt">-y</span> <span class="s2">"</span><span class="nv">$y_pos</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$image_name</span><span class="s2">"</span>
+            <span class="k">else
+                </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Image </span><span class="nv">$image_name</span><span class="s2"> does not exist!"</span>
+            <span class="k">fi
+
+            </span><span class="nb">sleep</span> <span class="nv">$time_interval</span>
+        <span class="k">done
+    done
+else
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Configuration file </span><span class="nv">$image_source_file</span><span class="s2"> does not exist!"</span>
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<h3 id="4-生成多张壁纸配置文件-gen_multi_wallpaperssh">4 生成多张壁纸配置文件： gen_multi_wallpapers.sh</h3>
+
+<p>该脚本可以在指定的目录下（第一个参数），根据指定的正则表达式（第二个参数）来搜索出匹配的图片文件，然后将其按上述配置文件的格式显示出来。脚本内容如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"gen_multi_wallpapers.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> [OPTION] path_name regex_pattern
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+Generate configuration for a list of wallpaper images.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+-h     Display this help.
+-c     Display the comment for configuration file.
+-x     X position of the image to be loaded onto root screen.
+-y     Y position of the image to be loaded onto root screen.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> -x 1280 ./ "</span><span class="se">\\</span><span class="sh">(.*jpg</span><span class="se">\\</span><span class="sh">)</span><span class="se">\\</span><span class="sh">|</span><span class="se">\\</span><span class="sh">(.*JPG</span><span class="se">\\</span><span class="sh">)"
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+        <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Default parameters</span>
+<span class="nv">x_pos</span><span class="o">=</span>0
+<span class="nv">y_pos</span><span class="o">=</span>0
+<span class="nv">comment_string</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+# Configuration file storing list of images to be loaded onto root screen as wallpapers.
+
+# Description of data columns (columns are separated by TAB):
+# Column 1: Absolute path to image
+# Column 2: Rotation angle applied to the image
+# Column 3: X position of the image to be loaded onto the root screen
+# Column 4: Y position of the image to be loaded onto the root screen
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">is_display_comment</span><span class="o">=</span>0
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":chx:y:"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+        </span>x  <span class="p">)</span>  <span class="nv">x_pos</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        y  <span class="p">)</span>  <span class="nv">y_pos</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        c  <span class="p">)</span>  <span class="nv">is_display_comment</span><span class="o">=</span>1 <span class="p">;;</span>
+        h  <span class="p">)</span>  display_help
+            <span class="nb">exit </span>0 <span class="p">;;</span>
+        <span class="se">\?</span> <span class="p">)</span>  display_help
+            <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="o">]</span> <span class="o">&amp;&amp;</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$is_display_comment</span><span class="s2">"</span> <span class="o">=</span> 1 <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$comment_string</span><span class="se">\n</span><span class="s2">"</span>
+    <span class="k">fi
+
+    </span><span class="nv">gawk_cmd</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"gawk '{print </span><span class="se">\\</span><span class="nv">$0</span><span class="se">\"\\</span><span class="s2">t0</span><span class="se">\\</span><span class="s2">t</span><span class="nv">$x_pos</span><span class="se">\\</span><span class="s2">t</span><span class="nv">$y_pos</span><span class="se">\"</span><span class="s2">}'"</span><span class="sb">`</span>
+    find <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span> <span class="nt">-regex</span> <span class="s2">"</span><span class="nv">$2</span><span class="s2">"</span> <span class="nt">-print0</span> | xargs <span class="nt">-n</span> 1 <span class="nt">-0</span> fullpath.sh | <span class="nb">eval</span> <span class="s2">"</span><span class="nv">$gawk_cmd</span><span class="s2">"</span>
+<span class="k">else
+    </span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$error_prefix</span><span class="s2"> Please specify search path name and file name pattern!"</span>
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<p>可以看出，该脚本又用到了 <strong>fullpath.sh</strong> ，用于显示图片文件的绝对路径。 <strong>fullpath.sh</strong> 的内容如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nb">echo</span> <span class="si">$(</span><span class="nb">cd</span> <span class="si">$(</span><span class="nb">dirname</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="si">)</span> <span class="o">&amp;&amp;</span> <span class="nb">pwd</span> <span class="nt">-P</span><span class="si">)</span>/<span class="si">$(</span><span class="nb">basename</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="si">)</span>
+</code></pre></div></div>
+
+<h3 id="5-脚本的使用">5 脚本的使用</h3>
+
+<p>至此，一切都准备就续，可以按下面的步骤来实战了：</p>
+
+<p>首先，切换到包含自己喜欢图片的文件夹，执行下面的命令生成配置文件：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>gen_multi_wallpapers.sh <span class="nt">-c</span> <span class="nt">-x</span> 1280 ./ <span class="s2">"</span><span class="se">\\</span><span class="s2">(.*jpg</span><span class="se">\\</span><span class="s2">)</span><span class="se">\\</span><span class="s2">|</span><span class="se">\\</span><span class="s2">(.*JPG</span><span class="se">\\</span><span class="s2">)"</span> <span class="o">&gt;</span> ./.multi_wallpapers
+</code></pre></div></div>
+
+<p>接下来，将下面的命令加入到 <strong>~/.xinitrc</strong> 中：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>set_multi_wallpapers.sh <span class="nt">-s</span> ./.multi_wallpapers <span class="nt">-t</span> 300 &amp;
+</code></pre></div></div>
+
+<p>最后，重启X server即可生效。截了一个视频在<a href="http://pan.baidu.com/s/1i3CgnIl">这里</a>（不好意思，用的是微软最新发布的Windows 10壁纸）。</p>
+
+<p>Backlinks: <a href="/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html">《我在GNU/Linux下使用的桌面环境工具组合》</a></p>
+
+  </div><a class="u-url" href="/computer/2015/07/08/set-and-periodically-change-desktop-wallpaper-on-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

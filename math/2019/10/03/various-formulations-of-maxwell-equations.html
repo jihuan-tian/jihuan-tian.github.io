@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Various formulations of Maxwell equations | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Various formulations of Maxwell equations" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="This article summarizes the famous Maxwell equations in different forms, namely, time-dependent formulation, time-harmonic formulation and their corresponding \(\vect{A}-\varphi\) formulations." />
+<meta property="og:description" content="This article summarizes the famous Maxwell equations in different forms, namely, time-dependent formulation, time-harmonic formulation and their corresponding \(\vect{A}-\varphi\) formulations." />
+<link rel="canonical" href="https://jihuan-tian.github.io/math/2019/10/03/various-formulations-of-maxwell-equations.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/math/2019/10/03/various-formulations-of-maxwell-equations.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-10-03T16:36:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Various formulations of Maxwell equations" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-10-03T16:36:00+08:00","datePublished":"2019-10-03T16:36:00+08:00","description":"This article summarizes the famous Maxwell equations in different forms, namely, time-dependent formulation, time-harmonic formulation and their corresponding \\(\\vect{A}-\\varphi\\) formulations.","headline":"Various formulations of Maxwell equations","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/math/2019/10/03/various-formulations-of-maxwell-equations.html"},"url":"https://jihuan-tian.github.io/math/2019/10/03/various-formulations-of-maxwell-equations.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+    <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/SVG"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/noUndefined.js", "TeX/AMScd.js"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      skipTags: ["script","noscript","style","textarea","pre","code"],
+      processEscapes: true,
+      processEnvironments: true,
+      preview: "TeX"
+    },
+    TeX: {
+      Macros: {
+        intd: "\\,{\\rm d}",
+        diff: "{\\rm d}",
+        Diff: "{\\rm D}",
+        pdiff: "\\partial",
+        DD: ["\\frac{\\diff}{\\diff #2}\\left( #1 \\right)", 2],
+        Dd: ["\\frac{\\diff #1}{\\diff #2}", 2],
+        PD: ["\\frac{\\pdiff}{\\pdiff #2}\\left( #1 \\right)", 2],
+        Pd: ["\\frac{\\pdiff #1}{\\pdiff #2}", 2],
+        rme: "{\\rm e}",
+        rmi: "{\\rm i}",
+        rmj: "{\\rm j}",
+        vect: ["\\boldsymbol{#1}", 1],
+        phs: ["\\dot{#1}", 1],
+        phsvect: ["\\boldsymbol{\\dot{#1}}", 1],
+        dform: ["\\overset{\\rightharpoonup}{\\boldsymbol{#1}}", 1],
+        cochain: ["\\overset{\\rightharpoonup}{#1}", 1],
+        bigabs: ["\\bigg\\lvert#1\\bigg\\rvert", 1],
+        Abs: ["\\big\\lvert#1\\big\\rvert", 1],
+        abs: ["\\lvert#1\\rvert", 1],
+        bignorm: ["\\bigg\\lVert#1\\bigg\\rVert", 1],
+        Norm: ["\\big\\lVert#1\\big\\rVert", 1],
+        norm: ["\\lVert#1\\rVert", 1],
+        normvect: "\\vect{n}",
+        ouset: ["\\overset{#3}{\\underset{#2}{#1}}", 3],
+        cscript: ["\\;\\; #1", 1],
+        suchthat: "\\textit{S.T. }",
+        prefstar: "\\ast",
+        restrict: "\\big\\vert",
+        sgn: "{\\rm sgn}",
+        erf: "{\\rm erf}",
+        Bd: "{\\rm Bd}",
+        Int: "{\\rm Int}",
+        dim: "{\\rm dim}",
+        rank: "{\\rm rank}",
+        range: "{\\rm range}",
+        divergence: "{\\rm div}",
+        curl: "{\\rm curl}",
+        grad: "{\\rm grad}",
+        tr: "{\\rm tr}",
+        lhs: "{\\rm LHS}",
+        rhs: "{\\rm RHS}",
+        span: "{\\rm span}",
+        diag: "{\\rm diag}",
+        argmin: "{\\rm argmin}",
+        argmax: "{\\rm argmax}",
+        esssup: "{\\rm esssup}",
+        essinf: "{\\rm essinf}",
+        kernel: "{\\rm ker}",
+        image: "{\\rm Im}",
+        diam: "{\\rm diam}",
+        dist: "{\\rm dist}",
+        const: "{\\rm const}",
+        real: "{\\rm Re}",
+        imag: "{\\rm Imag}"
+      },
+      equationNumbers: { autoNumber: "AMS" }
+    }
+  });
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+
+  
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Various formulations of Maxwell equations</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-10-03T16:36:00+08:00" itemprop="datePublished">
+        Thu, Oct 3, W39, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/math">Math</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/maxwell-equations">maxwell-equations</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>This article summarizes the famous Maxwell equations in different forms, namely, time-dependent formulation, time-harmonic formulation and their corresponding \(\vect{A}-\varphi\) formulations.</p>
+
+<h2 id="time-dependent-maxwell-equations">Time-dependent Maxwell equations</h2>
+
+<p>Maxwell equations are usually presented in the following time-dependent form with both partial differential equations and constitutive laws.</p>
+
+<p>Partial differential equations:</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\vect{H} = \vect{J} = \vect{J}_c + \frac{\partial \vect{D}}{\partial t} \label{eq:ampere-time} \cr
+
+&amp; \text{Faraday's law: } \nabla\times\vect{E} = -\frac{\partial \vect{B}}{\partial t} \cr
+
+&amp; \text{Gauss’s law for $\vect{D}$: } \nabla \cdot \vect{D} = \rho \cr
+
+&amp; \text{Gauss’s law for $\vect{B}$: } \nabla \cdot \vect{B} = 0
+
+\end{align}\]
+
+<p>Constitutive equations:</p>
+
+\[\begin{align}
+
+\vect{D} &amp;= \varepsilon \vect{E} \cr
+
+\vect{B} &amp;= \mu \vect{H}
+
+\end{align}\]
+
+<p>It should be noted that the four partial differential equations are not independent of each other. And their inter-relationships are clarified below.</p>
+
+<p>(a) Apply divergence to Ampère’s law, the continuity of total current can be obtained.</p>
+
+\[\begin{equation}
+
+\nabla \cdot (\nabla \times \vect{H}) = \nabla \cdot \vect{J} = \nabla \cdot \left( \vect{J}_c + \frac{\partial\vect{D}}{\partial t} \right) = 0.
+
+\label{eq:total-current-continuity}
+
+\end{equation}\]
+
+<p>Then, if the charge conservation law is prescribed as</p>
+
+\[\begin{equation}
+
+\frac{\partial \rho}{\partial t} + \nabla \cdot \vect{J}_c = 0,
+
+\end{equation}\]
+
+<p>we have \(\frac{\partial \rho}{\partial t} = \frac{\partial}{\partial t} (\nabla \cdot \vect{D})\). If we further enforce the initial condition \(\rho \vert_{t=0} = \nabla \cdot \vect{D}\vert_{t=0}\), Gauss’s law for \(\vect{D}\) is obtained.</p>
+
+<p>On the other hand, if Gauss’s law is given first, by substituting \(\nabla \cdot \vect{D} = \rho\) into \eqref{eq:total-current-continuity}, the charge conservation law can be derived.</p>
+
+<p>For short, Ampère’s law implies the continuity of total current. The continuity of total current and charge conservation law as well as Gauss’s law for \(\vect{D}\) which is only prescribed at \(t=0\) lead to the Gauss’s law for \(\vect{D}\) at any time. Meanwhile, the charge conservation law can be derived from the continuity of total current and Gauss’s law for \(\vect{D}\) at any time.</p>
+
+<p>(b) Apply divergence to Faraday’s law, we have \(\nabla \cdot (\nabla \times \vect{E}) = -\frac{\partial}{\partial t}(\nabla \cdot \vect{B}) = 0\). If the initial condition \(\nabla \cdot \vect{B} \vert_{t=0} = 0\) is prescribed, i.e. there is no magnetic charge in the universe from the origin of time, then Gauss’s law for \(\vect{B}\) can be obtained.</p>
+
+<p>(c) If an additional impressed current \(\vect{J}_i\) is involved, the charge conservation law becomes</p>
+
+\[\begin{equation}
+
+\frac{\partial \rho}{\partial t} + \nabla \cdot (\vect{J}_c + \vect{J}_i) = \frac{\partial \rho}{\partial t} + \nabla \cdot (\sigma\vect{E}) + \nabla \cdot \vect{J}_i = 0.
+
+\end{equation}\]
+
+<p>In non-conducting domain \(\Omega_I\), the conductivity \(\sigma\) is zero and there should be no time-variation of free charge density. Therefore, we have \(\nabla \cdot \vect{J}_i = 0\), i.e. the impressed current should be divergence-free.</p>
+
+<h2 id="time-harmonic-maxwell-equations">Time-harmonic Maxwell equations</h2>
+
+<p>Partial differential equations:</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\phsvect{H} = \phsvect{J} = \phsvect{J}_c + \rmi\omega\phsvect{D} = (\sigma + \rmi\omega\varepsilon) \phsvect{E} \cr
+
+&amp; \text{Faraday's law: } \nabla\times\phsvect{E} = -\rmi\omega\phsvect{B} = -\rmi\omega\mu\phsvect{H} \cr
+
+&amp; \text{Gauss’s law for $\vect{D}$: } \nabla \cdot \phsvect{D} = \phs{\rho} \cr
+
+&amp; \text{Gauss’s law for $\vect{B}$: } \nabla \cdot \phsvect{B} = 0
+
+\end{align}\]
+
+<p>Constitutive equations:</p>
+
+\[\begin{align}
+
+\phsvect{D} &amp;= \varepsilon \phsvect{E} \cr
+
+\phsvect{B} &amp;= \mu \phsvect{H}
+
+\end{align}\]
+
+<p>(a) Substitute Ohm’s law into Ampère’s law and consider an additional impressed current \(\phsvect{J}_i\), we have</p>
+
+\[\begin{equation}
+
+\nabla \times \phsvect{H} = \sigma\phsvect{E} + \rmi\omega\varepsilon\phsvect{E} + \phsvect{J}_i = (\sigma + \rmi\omega\varepsilon)\phsvect{E} + \phsvect{J}_i.
+
+\label{eq:ampere-harmonic-full}
+
+\end{equation}\]
+
+<p>Notice that the complex-valued conductivity \(\sigma + \rmi\omega\varepsilon\) appears.</p>
+
+<p>(b) Apply divergence to Ampère’s law as in Equation \eqref{eq:ampere-harmonic-full}, we have</p>
+
+\[\begin{equation}
+
+\nabla \cdot \left[ (\sigma + \rmi\omega\varepsilon) \phsvect{E} \right] + \nabla \cdot \phsvect{J}_i = 0.
+
+\end{equation}\]
+
+<p>Because the impressed current \(\phsvect{J}_i\) is divergence-free, the continuity of total current, i.e. conduction current plus displacement current, is obtained.</p>
+
+\[\begin{equation}
+
+\nabla \cdot \left[ (\sigma + \rmi\omega\varepsilon) \phsvect{E} \right] = 0.
+
+\end{equation}\]
+
+<p>Specifically, in non-conducting domain \(\Omega_I\), the conduction current vanishes and we have the Laplace equation</p>
+
+\[\begin{equation}
+
+\nabla \cdot \left( \varepsilon \phsvect{E} \right) = 0.
+
+\end{equation}\]
+
+<p>(c) Apply divergence to Faraday’s law, there is then Gauss’s law for \(\vect{B}\),</p>
+
+\[\begin{equation}
+
+\nabla \cdot (\nabla \times \phsvect{H}) = \nabla \cdot (-\rmi\omega\phsvect{B}) = \nabla \cdot \phsvect{B} = 0.
+
+\end{equation}\]
+
+<p>(d) Summarize the above, we know that in conducting domain \(\Omega_c\), Ampère’s law leads to the continuity of total current, while in non-conducting domain \(\Omega_I\), it leads to Gauss’s law for \(\vect{D}\). On the other hand, Faraday’s law implies Gauss’s law for \(\vect{B}\).</p>
+
+<h2 id="eddy-current-approximation-of-time-harmonic-maxwell-equations">Eddy current approximation of time-harmonic Maxwell equations</h2>
+
+<p>Neglecting the displacement current \(\rmi\omega\varepsilon\phsvect{E}\), we obtain the eddy current approximation of time-harmonic Maxwell equations as follows.</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\phsvect{H} = \phsvect{J} = \sigma \phsvect{E} \cr
+
+&amp; \text{Faraday's law: } \nabla\times\phsvect{E} = -\rmi\omega\phsvect{B} = -\rmi\omega\mu\phsvect{H} \cr
+
+&amp; \text{Gauss’s law for $\vect{D}$: } \nabla \cdot \phsvect{D} = \phs{\rho} \cr
+
+&amp; \text{Gauss’s law for $\vect{B}$: } \nabla \cdot \phsvect{B} = 0
+
+\end{align}\]
+
+<p>(a) Because Ampère’s law does not include the displacement current term, Gauss’s law for \(\vect{D}\) cannot be definitely derived from Ampère’s law any more.</p>
+
+<p>(b) In conducting domain \(\Omega_c\), \(\sigma \neq 0\) and apply divergence to Ampère’s law. Hence</p>
+
+\[\begin{equation}
+
+\nabla \cdot (\nabla \times \phsvect{H}) = \nabla \cdot (\sigma \phsvect{E}) = 0.
+
+\end{equation}\]
+
+<p>This is the continuity of conduction current due to the absence of displacement current. If the impressed current \(\phsvect{J}_i\) appears in Ampère’s law, because it is divergence-free, the continuity of conduction current still holds.</p>
+
+<p>(c) In non-conducting domain \(\Omega_I\), \(\sigma = 0\) and Ampère’s law becomes \(\nabla \times \phsvect{H} = 0\) or \(\nabla \times \phsvect{H} = \phsvect{J}_i\), if the impressed current is present. Then apply divergence to it will only produce \(0 = 0\), which is degenerate. Therefore, Gauss’s law for \(\vect{D}\) cannot be derived from Ampère’s law anymore and must be explicitly enforced in \(\Omega_I\), i.e. \(\nabla \cdot \phsvect{D} = \nabla \cdot \left( \varepsilon \phsvect{E} \right) = 0\).</p>
+
+<p>(d) Summarize the above, the eddy current approximation of time-harmonic Maxwell equations is as follows.</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\phsvect{H} = \phsvect{J} = \sigma \phsvect{E} \cr
+
+&amp; \text{Faraday's law: } \nabla\times\phsvect{E} = -\rmi\omega\mu\phsvect{H} \cr
+
+&amp; \text{Gauss’s law for $\vect{D}$: } \nabla \cdot \phsvect{D} = 0 \; \text{in $\Omega_I$}
+
+\end{align}\]
+
+<h2 id="vecta-varphi-formulation-for-time-dependent-maxwell-equations">\(\vect{A}-\varphi\) formulation for time-dependent Maxwell equations</h2>
+
+<p>Let \(\vect{B} = \nabla \times \vect{A}\) and \(\vect{E} = -\nabla \varphi - \frac{\partial \vect{A}}{\partial t}\).</p>
+
+<p>(a) Substitute them into Ampère’s law in Equation \eqref{eq:ampere-time}, hence</p>
+
+\[\nabla \times \left( \frac{1}{\mu} \nabla \times \vect{A} \right) = \vect{J}_c + \frac{\partial}{\partial t} \left[ \varepsilon (-\nabla\varphi - \frac{\partial \vect{A}}{\partial t}) \right].\]
+
+<p>Reorder the terms, Ampère’s law becomes</p>
+
+\[\begin{equation}
+
+\nabla \times \left( \frac{1}{\mu} \nabla \times \vect{A} \right) + \varepsilon \nabla \frac{\partial \varphi}{\partial t} + \varepsilon \frac{\partial^2 \vect{A}}{\partial t^2} = \vect{J}_c.
+
+\label{eq:ampere-law-aphi}
+
+\end{equation}\]
+
+<p>(b) For Faraday’s law, due to the adopted \(\vect{A}-\varphi\) potentials,</p>
+
+\[\nabla \times \vect{E} = \nabla \times \left( -\nabla\varphi - \frac{\partial \vect{A}}{\partial t} \right) = -\nabla\times(\nabla\varphi) - \frac{\partial}{\partial t} \left( \nabla\times\vect{A} \right) = -\frac{\partial \vect{B}}{\partial t}.\]
+
+<p>Therefore, Faraday’s law is automatically satisfied through the selection of \(\vect{A}-\varphi\).</p>
+
+<p>(c) Gauss’s law for \(\vect{D}\):</p>
+
+\[\begin{align}
+
+\nabla \cdot \left[ \varepsilon \left( -\nabla\varphi - \frac{\partial \vect{A}}{\partial t} \right) \right] &amp;= \rho \cr
+
+-\nabla \cdot \left( \varepsilon \nabla \varphi \right) - \frac{\partial}{\partial t} \nabla\cdot\left( \varepsilon\vect{A} \right) &amp;= \rho \label{eq:gauss-law-for-d-aphi}.
+
+\end{align}\]
+
+<p>(d) Gauss’s law for \(\vect{B}\): \(\nabla\cdot\vect{B}=0\) is automatically satisfied by the selection of \(\vect{A}\) such that \(\vect{B}=\nabla\times\vect{A}\).</p>
+
+<p>(e) It should be noted that the above set of effective Maxwell equations, namely, Ampère’s law and Gauss’s law for \(\vect{D}\), does not uniquely solve \(\vect{A}-\varphi\). This can be further explained below.</p>
+
+<p>If we assume \((\vect{A},\varphi)\) is a solution to the equation system, then for any scalar field \(\psi\), we can define</p>
+
+\[\vect{A}'=\vect{A}+\nabla\psi, \;\varphi'=\varphi-\frac{\partial\psi}{\partial t}.\]
+
+<p>Substitute \((\vect{A}',\varphi')\) into Ampère’s law as in Equation \eqref{eq:ampere-law-aphi},</p>
+
+\[\begin{aligned}
+
+\nabla\times\left(\frac{1}{\mu}\nabla\times\vect{A}'\right) + \varepsilon\nabla\frac{\partial \varphi'}{\partial t} + \varepsilon\frac{\partial^2 \vect{A}'}{\partial t^2} &amp;= \vect{J}_c \cr
+
+\nabla\times\left[\frac{1}{\mu}\nabla\times\left(\vect{A}+\nabla\psi\right)\right] + \varepsilon\nabla\left[\frac{\partial}{\partial t}\left(\varphi-\frac{\partial \psi}{\partial t}\right)\right] + \varepsilon\frac{\partial^2}{\partial t^2}(\vect{A}+\nabla\psi) &amp;= \vect{J}_c \cr
+
+\nabla\times\left(\frac{1}{\mu}\nabla\times\vect{A}\right) + \varepsilon\nabla\frac{\partial \varphi}{\partial t} - \varepsilon\nabla\frac{\partial^2 \psi}{\partial t^2} + \varepsilon\frac{\partial^2 \vect{A}}{\partial t^2} + \varepsilon\frac{\partial^2}{\partial t^2}(\nabla\psi) &amp;= \vect{J}_c \cr
+
+\nabla\times\left(\frac{1}{\mu}\nabla\times\vect{A}\right) + \varepsilon\nabla\frac{\partial \varphi}{\partial t} + \varepsilon\frac{\partial^2\vect{A}}{\partial t^2} &amp;= \vect{J}_c
+
+\end{aligned}.\]
+
+<p>It can be seen that Ampère’s law filled with \((\vect{A},\varphi)\) is recovered.</p>
+
+<p>Substitute \((\vect{A}',\varphi')\) into Gauss’s law for \(\vect{D}\) as in Equation \eqref{eq:gauss-law-for-d-aphi},</p>
+
+\[\begin{aligned}
+
+-\nabla\cdot(\varepsilon\nabla\varphi') - \frac{\partial}{\partial t}\nabla\cdot(\varepsilon\vect{A}') &amp;= \rho \cr
+
+-\nabla\cdot\left[\varepsilon\nabla\left( \varphi - \frac{\partial\psi}{\partial t} \right)\right] - \frac{\partial}{\partial t}\nabla\cdot\left[\varepsilon(\vect{A}+\nabla\psi)\right] &amp;= \rho \cr
+
+-\nabla\cdot(\varepsilon\nabla\varphi) + \nabla\cdot\left[\varepsilon\nabla\left(\frac{\partial\psi}{\partial t}\right)\right] - \frac{\partial}{\partial t}\nabla\cdot(\varepsilon\vect{A}) - \frac{\partial}{\partial t}\nabla\cdot(\varepsilon\nabla\psi) &amp;= \rho \cr
+
+-\nabla\cdot(\varepsilon\nabla\varphi) - \frac{\partial}{\partial t}\nabla\cdot(\varepsilon\vect{A}) &amp;= \rho
+
+\end{aligned}.\]
+
+<p>Hence, the original Gauss’s law for \(\vect{D}\) filled with \((\vect{A},\varphi)\) is recovered. Summarize the above, \((\vect{A}',\varphi')\) is also a solution of the Maxwell equations.</p>
+
+<p>To uniquely determine the solution \((\vect{A},\varphi)\), Coulomb gauge should be appended to the system, which defines the divergence of \(\vect{A}\), i.e. \(\nabla\cdot(\varepsilon\vect{A})=0\). With Coulomb gauge adopted, Equation \eqref{eq:gauss-law-for-d-aphi} becomes</p>
+
+\[\begin{equation}
+
+-\nabla\cdot(\varepsilon\nabla\varphi) = \rho,
+
+\end{equation}\]
+
+<p>which is the classical Poisson equation for electric scalar potential.</p>
+
+<p>(f) Finally, \(\vect{A}-\varphi\) formulation for the time-dependent Maxwell equations is given below.</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\left(\frac{1}{\mu}\nabla\times\vect{A}\right) + \varepsilon\nabla\frac{\partial\varphi}{\partial t} + \varepsilon\frac{\partial^2\vect{A}}{\partial t^2} &amp;= \vect{J}_c \label{eq:ampere-law-aphi-final} \cr
+
+&amp; \text{Gauss's law for $\vect{D}$: } -\nabla\cdot(\varepsilon\nabla\varphi) = \rho \label{eq:gauss-law-for-d-aphi-final} \cr
+
+&amp; \text{Coulomb gauge: } \nabla\cdot(\varepsilon\vect{A}) = 0. \label{eq:coulomb-gauge-aphi-final}
+
+\end{align}\]
+
+<h2 id="vecta-varphi-formulation-for-time-harmonic-maxwell-equations">\(\vect{A}-\varphi\) formulation for time-harmonic Maxwell equations</h2>
+
+<p>The system of equations can be directly derived from Equation \eqref{eq:ampere-law-aphi-final}, \eqref{eq:gauss-law-for-d-aphi-final} and \eqref{eq:coulomb-gauge-aphi-final}.</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\left(\frac{1}{\mu}\nabla\times\phsvect{A}\right) + \rmi\omega\varepsilon\nabla\phs{\varphi} - \varepsilon\omega^2\phsvect{A} &amp;= \phsvect{J}_c \label{eq:ampere-law-aphi-harmo} \cr
+
+&amp; \text{Gauss's law for $\vect{D}$: } -\nabla\cdot(\varepsilon\nabla\phs{\varphi}) = \phs{\rho} \label{eq:gauss-law-for-d-aphi-harmo} \cr
+
+&amp; \text{Coulomb gauge: } \nabla\cdot(\varepsilon\phsvect{A}) = 0. \label{eq:coulomb-gauge-aphi-harmo}
+
+\end{align}\]
+
+<p>(a) Similar to the discussion in section 1(a), here we also have the fact that Ampère’s law and Gauss’s law lead to the charge conservation law with only the difference that Coulomb gauge needs to be substituted into the system. Apply divergence to Ampère’s law, we have</p>
+
+\[\nabla\cdot\left[ \nabla\times\left(\frac{1}{\mu}\nabla\times\phsvect{A}\right) \right] +  \rmi\omega\nabla\cdot(\varepsilon\nabla\phs{\varphi}) - \omega^2\nabla\cdot(\varepsilon\phsvect{A}) = \nabla\cdot\phsvect{J}_c,\]
+
+<p>where the first and third terms on the left hand side are zero. Then charge conservation law is obtained:</p>
+
+\[\begin{equation}
+
+\text{Charge conservation law: } \rmi\omega\phs{\rho} + \nabla\cdot\phsvect{J}_c = 0.
+
+\label{eq:charge-conservation-harmo}
+
+\end{equation}\]
+
+<p>This suggests us that the charge density can be actually represented by the conduction current density \(\phsvect{J}_c\) as long as \(\omega&gt;0\), whereas \(\phsvect{J}_c\) itself can be further represented by electric field \(\phsvect{E}\) due to Ohm’s law as below.</p>
+
+\[\begin{equation}
+
+\phsvect{J}_c = \sigma\phsvect{E} = \sigma(-\nabla\phs{\varphi}-\rmi\omega\phsvect{A}) = -\sigma\nabla\phs{\varphi} - \rmi\sigma\omega\phsvect{A}.
+
+\label{eq:current-density-aphi}
+
+\end{equation}\]
+
+<p>Hence, \(\phs{\rho}\) can be eliminated from the system with its final representation in \(\phsvect{A}-\phs{\varphi}\),</p>
+
+\[\begin{equation}
+
+\phs{\rho} = \frac{\rmi}{\omega}\nabla\cdot(-\sigma\nabla\phs{\varphi}-\rmi\sigma\omega\phsvect{A}).
+
+\label{eq:charge-density-aphi}
+
+\end{equation}\]
+
+<p>Substitute Equation \eqref{eq:current-density-aphi} into Equation \eqref{eq:ampere-law-aphi-harmo} and Equation \eqref{eq:charge-density-aphi} into Equation \eqref{eq:gauss-law-for-d-aphi-harmo}, we have</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\left(\frac{1}{\mu}\nabla\times\phsvect{A}\right) + (\sigma+\rmi\omega\varepsilon)\nabla\phs{\varphi} + \rmi\omega(\sigma+\rmi\omega\varepsilon)\phsvect{A} = 0 \label{eq:ampere-law-aphi-harmo-final} \cr
+
+&amp; \text{Gauss's law for $\vect{D}$: } \rmi\omega\nabla\cdot(\varepsilon\nabla\phs{\varphi}) = -\nabla\cdot(\sigma\nabla\phs{\varphi} + \rmi\sigma\omega\phsvect{A}) \label{eq:gauss-law-for-d-aphi-harmo-final} \cr
+
+&amp; \text{Coulomb gauge: } \nabla\cdot(\varepsilon\phsvect{A}) = 0. \label{eq:coulomb-gauge-aphi-harmo-final}
+
+\end{align}\]
+
+<p>(b) According to section 2(b), for the time-harmonic case, Ampère’s law implies the continuity of total current in conducting domain \(\Omega_c\) and Gauss’s law for \(\vect{D}\) in non-conducting domain \(\Omega_I\). Therefore, this property may also be applicable here for the time-harmonic \(\vect{A}-\varphi\) formulation. Apply divergence to Equation \eqref{eq:ampere-law-aphi-harmo-final} and also use the Coulomb gauge in Equation \eqref{eq:coulomb-gauge-aphi-harmo-final}, we have</p>
+
+\[\begin{aligned}
+
+&amp; \nabla\cdot\left[ (\sigma+\rmi\omega\varepsilon) \nabla\phs{\varphi} \right] + \rmi\omega\nabla\cdot\left[ (\sigma+\rmi\omega\varepsilon)\phsvect{A} \right] = 0 \cr
+
+&amp; \rmi\omega\nabla\cdot(\varepsilon\nabla\phs{\varphi}) = -\nabla\cdot(\sigma\nabla\phs{\varphi}) - \nabla\cdot(\rmi\sigma\omega\phsvect{A}) + \omega^2\nabla\cdot(\varepsilon\phsvect{A}) \cr
+
+&amp; \rmi\omega\nabla\cdot(\varepsilon\nabla\phs{\varphi}) = -\nabla\cdot(\sigma\nabla\phs{\varphi} + \rmi\sigma\omega\phsvect{A}),
+
+\end{aligned}\]
+
+<p>which is just Equation \eqref{eq:gauss-law-for-d-aphi-harmo-final}. Therefore, Ampère’s law implies Gauss’s law for \(\vect{D}\) under the precondition \(\omega&gt;0\). When \(\omega=0\), Gauss’s law for \(\vect{D}\) should be explicitly enforced.</p>
+
+<p>(c) Summarize the above, the \(\vect{A}-\varphi\) formulation for time-harmonic Maxwell equations is given as below.</p>
+
+<p>When \(\omega&gt;0\),</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\left(\frac{1}{\mu}\nabla\times\phsvect{A}\right) + (\sigma+\rmi\omega\varepsilon)\nabla\phs{\varphi} + \rmi\omega(\sigma+\rmi\omega\varepsilon)\phsvect{A} = 0 \cr
+
+&amp; \text{Coulomb gauge: } \nabla\cdot(\varepsilon\phsvect{A}) = 0.
+
+\end{align}\]
+
+<p>When \(\omega=0\),</p>
+
+\[\begin{align}
+
+&amp; \text{Ampère's law: } \nabla\times\left(\frac{1}{\mu}\nabla\times\phsvect{A}\right) + \sigma\nabla\phs{\varphi} = 0 \cr
+
+&amp; \text{Gauss's law in $\Omega_I$ with $\phs{\rho}=0$: } -\nabla\cdot(\varepsilon\nabla\phs{\varphi}) = 0 \cr
+
+&amp; \text{Gauss's law in $\Omega_c$: } -\nabla\cdot(\sigma\nabla\phs{\varphi}) = 0 \cr
+
+&amp; \text{Coulomb gauge: } \nabla\cdot(\varepsilon\phsvect{A}) = 0.
+
+\end{align}\]
+
+
+  </div><a class="u-url" href="/math/2019/10/03/various-formulations-of-maxwell-equations.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Emacs中的拼写检查 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Emacs中的拼写检查" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="无论是在Emacs中写英文日记（diary）、Org mode笔记，还是撰写程序的注释和文档，拼写检查都是一项提高工作效率、保证成果品质的必不可缺的工具。拼写检查对于常见的文字处理软件（如Word、LibreOffice）来说并不是什么稀罕的功能，但是对于Emacs这个纯粹的文本编辑器来说，实现起来就显得有些繁琐、笨拙。具体说来，Emacs本身并不具备任何拼写检查的能力，它是通过ispell模块调用外部的aspell命令来达成的。以此为基础，为了能够进一步实现一边输入一边检查的效果，Emacs又需要通过flyspell minor mode调用ispell来实现。不管怎样，拼写检查的功能总归是在Emacs中能用的——当然了，这既有助于无所不能的Emacs作为一个神器的美好形象，也完全符合UNIX的小而精、多个工具协同配合的设计思想。接下来，本文将具体介绍一下Emacs中的拼写检查功能与使用方法。" />
+<meta property="og:description" content="无论是在Emacs中写英文日记（diary）、Org mode笔记，还是撰写程序的注释和文档，拼写检查都是一项提高工作效率、保证成果品质的必不可缺的工具。拼写检查对于常见的文字处理软件（如Word、LibreOffice）来说并不是什么稀罕的功能，但是对于Emacs这个纯粹的文本编辑器来说，实现起来就显得有些繁琐、笨拙。具体说来，Emacs本身并不具备任何拼写检查的能力，它是通过ispell模块调用外部的aspell命令来达成的。以此为基础，为了能够进一步实现一边输入一边检查的效果，Emacs又需要通过flyspell minor mode调用ispell来实现。不管怎样，拼写检查的功能总归是在Emacs中能用的——当然了，这既有助于无所不能的Emacs作为一个神器的美好形象，也完全符合UNIX的小而精、多个工具协同配合的设计思想。接下来，本文将具体介绍一下Emacs中的拼写检查功能与使用方法。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2019/04/01/spell-checking-in-emacs.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2019/04/01/spell-checking-in-emacs.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-04-01T06:47:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Emacs中的拼写检查" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-04-01T06:47:00+08:00","datePublished":"2019-04-01T06:47:00+08:00","description":"无论是在Emacs中写英文日记（diary）、Org mode笔记，还是撰写程序的注释和文档，拼写检查都是一项提高工作效率、保证成果品质的必不可缺的工具。拼写检查对于常见的文字处理软件（如Word、LibreOffice）来说并不是什么稀罕的功能，但是对于Emacs这个纯粹的文本编辑器来说，实现起来就显得有些繁琐、笨拙。具体说来，Emacs本身并不具备任何拼写检查的能力，它是通过ispell模块调用外部的aspell命令来达成的。以此为基础，为了能够进一步实现一边输入一边检查的效果，Emacs又需要通过flyspell minor mode调用ispell来实现。不管怎样，拼写检查的功能总归是在Emacs中能用的——当然了，这既有助于无所不能的Emacs作为一个神器的美好形象，也完全符合UNIX的小而精、多个工具协同配合的设计思想。接下来，本文将具体介绍一下Emacs中的拼写检查功能与使用方法。","headline":"Emacs中的拼写检查","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2019/04/01/spell-checking-in-emacs.html"},"url":"https://jihuan-tian.github.io/computer/2019/04/01/spell-checking-in-emacs.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Emacs中的拼写检查</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-04-01T06:47:00+08:00" itemprop="datePublished">
+        Mon, Apr 1, W13, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/emacs">emacs</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>无论是在Emacs中写英文日记（diary）、Org mode笔记，还是撰写程序的注释和文档，拼写检查都是一项提高工作效率、保证成果品质的必不可缺的工具。拼写检查对于常见的文字处理软件（如Word、LibreOffice）来说并不是什么稀罕的功能，但是对于Emacs这个纯粹的文本编辑器来说，实现起来就显得有些繁琐、笨拙。具体说来，Emacs本身并不具备任何拼写检查的能力，它是通过ispell模块调用外部的aspell命令来达成的。以此为基础，为了能够进一步实现一边输入一边检查的效果，Emacs又需要通过flyspell minor mode调用ispell来实现。不管怎样，拼写检查的功能总归是在Emacs中能用的——当然了，这既有助于无所不能的Emacs作为一个神器的美好形象，也完全符合UNIX的小而精、多个工具协同配合的设计思想。接下来，本文将具体介绍一下Emacs中的拼写检查功能与使用方法。</p>
+
+<p>首先说一下aspell。根据其<a href="http://aspell.net/">官方网站</a>的说法，它是一个自由、开源的拼写检查工具，最终是要用来替代以前的ispell命令。相较于ispell，aspell具有如下的优势：</p>
+
+<ul>
+  <li>能够直接检查UTF8编码的文档而无需专门的词典。</li>
+  <li>可以同时使用多个词典。</li>
+  <li>当有多个aspell进程时，能够智能地分别处理相应的用户自定义词典。</li>
+</ul>
+
+<p>由于apsell被Emacs ispell调用（当然，Emacs ispell也可以被设置为调用其他拼写检查工具，如ispell），所以需要事先配置好aspell的默认语言。例如，我需要对英文做拼写检查，就在<code class="language-plaintext highlighter-rouge">~/.aspell.conf</code>文件中加入下面一行即可：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> lang en
+</code></pre></div></div>
+
+<p>aspell工作时会用到两类词典：</p>
+
+<ul>
+  <li>标准词典：它们需要通过<code class="language-plaintext highlighter-rouge">apt</code>命令安装诸如aspell-en、aspell-de、aspell-fr这样的包。已经在系统中安装的标准词典可以通过如下命令列出：</li>
+</ul>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> $ aspell dicts
+ en
+ en-variant_0
+ en-variant_1
+ en-variant_2
+ en-w_accents
+ en-wo_accents
+ ...
+</code></pre></div></div>
+
+<ul>
+  <li>用户自定义词典：它们是诸如<code class="language-plaintext highlighter-rouge">~/.aspell.LANG.pws</code>这样的文本文件。如果默认语言设置为英文，则该文件为<code class="language-plaintext highlighter-rouge">~/.aspell.en.pws</code>。</li>
+</ul>
+
+<p>接下来，需要在Emacs的启动配置文件<code class="language-plaintext highlighter-rouge">~/.emacs</code>中指定Emacs ispell需要调用的外部拼写检查器为aspell：</p>
+
+<div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="p">(</span><span class="nv">setq-default</span> <span class="nv">ispell-program-name</span> <span class="s">"aspell"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>然后，就可以使用Emacs ispell提供的如下功能，对Emacs中的当前光标处、缓冲区、区域进行单词拼写检查和错误单词的更改了：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">M-$</code>：执行<code class="language-plaintext highlighter-rouge">ispell-word</code>命令，弹出临时缓冲区，显示光标当前所在位置处错误单词的备选修改列表。如下图所示：
+<img src="/figures/101087-20190401065819767-1235256245.png" alt="" /></li>
+  <li><code class="language-plaintext highlighter-rouge">M-TAB, C-M-i</code> ：执行<code class="language-plaintext highlighter-rouge">ispell-complete-word</code>命令，对光标当前所在位置处的单词进行补全。</li>
+  <li><code class="language-plaintext highlighter-rouge">M-x ispell-buffer</code>：对当前缓冲区进行拼写检查。</li>
+  <li><code class="language-plaintext highlighter-rouge">M-x ispell-region</code>：对当前活跃区域进行拼写检查。</li>
+  <li><code class="language-plaintext highlighter-rouge">M-x ispell-change-dictionary &lt;RET&gt; DICT &lt;RET&gt;</code>：重新启动后台的aspell进程，将拼写检查词典设为指定的DICT。</li>
+</ul>
+
+<p>有了Emacs ispell提供的基本功能后，flyspell minor mode进一步提供了即时拼写检查功能。这包括：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">M-x flyspell-mode</code>：打开即时拼写检查功能。随后，错误输入的单词会被高亮。如下图所示：
+<img src="/figures/101087-20190401065124958-2123305649.png" alt="" /></li>
+  <li><code class="language-plaintext highlighter-rouge">M-x flyspell-prog-mode</code>：在编程环境下，我们只需要对注释段和字符串进行拼写检查。这对于撰写高质量的注释和文档非常有用。将<code class="language-plaintext highlighter-rouge">flyspell-prog-mode</code>函数添加到相应编程环境的mode hook中，则可以激活该功能。例如，</li>
+</ul>
+
+<div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="p">(</span><span class="nv">add-hook</span> <span class="ss">'c++-mode-hook</span> <span class="p">(</span><span class="k">lambda</span> <span class="p">()</span> <span class="p">(</span><span class="nv">flyspell-prog-mode</span><span class="p">)))</span>
+</code></pre></div></div>
+
+<ul>
+  <li>在拼错的单词上点击鼠标中键，则会调用<code class="language-plaintext highlighter-rouge">flyspell-correct-word</code>函数，弹出正确的单词列表菜单以供选择。如下图所示：
+<img src="/figures/101087-20190401065339378-1945925587.png" alt="" /></li>
+  <li><code class="language-plaintext highlighter-rouge">C-.</code>：执行<code class="language-plaintext highlighter-rouge">flyspell-auto-correct-word</code>函数，自动修改光标处的单词。</li>
+  <li><code class="language-plaintext highlighter-rouge">C-,</code>：令光标跳至下一个错误单词。</li>
+</ul>
+
+<p>对于以上介绍的Emacs ispell、flyspell，Emacs定义了一系列变量用于指定需要使用的词典，具体如下：</p>
+
+<ul>
+  <li>
+    <p>标准词典配置</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">ispell-local-dictionary</code>：其默认值为<code class="language-plaintext highlighter-rouge">nil</code>。该变量的值被前面讲到的<code class="language-plaintext highlighter-rouge">ispell-change-dictionary</code>交互命令改写，只对当前的缓冲区有效。所以，它用于设置临时性的拼写检查词典。</li>
+      <li><code class="language-plaintext highlighter-rouge">ispell-dictionary</code>：这是Emacs ispell对于aspell命令所用标准词典的全局设置，亦即默认的拼写检查词典。</li>
+      <li><code class="language-plaintext highlighter-rouge">flyspell-default-dictionary</code>：该变量用于指定使用flyspell minor mode时的aspell标准词典，其默认值为<code class="language-plaintext highlighter-rouge">nil</code>。</li>
+      <li>当以上变量均为<code class="language-plaintext highlighter-rouge">nil</code>时，则使用拼写检查器aspell自己默认的标准词典。</li>
+    </ul>
+  </li>
+  <li>
+    <p>用户自定义词典配置</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">ispell-personal-dictionary</code>：用于指定用户自定义的词典文件，默认值为<code class="language-plaintext highlighter-rouge">nil</code>。</li>
+      <li>当<code class="language-plaintext highlighter-rouge">ispell-personal-dictionary</code>为<code class="language-plaintext highlighter-rouge">nil</code>时，使用aspell默认的用户自定义词典，即<code class="language-plaintext highlighter-rouge">~/.aspell.LANG.pws</code>。</li>
+    </ul>
+  </li>
+  <li>
+    <p>单词补全词典配置</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">ispell-complete-word-dict</code>：用于指定单词自动补全时所用的词典，默认值为<code class="language-plaintext highlighter-rouge">nil</code>。</li>
+      <li><code class="language-plaintext highlighter-rouge">ispell-alternate-dictionary</code>：当<code class="language-plaintext highlighter-rouge">ispell-complete-word-dict</code>为<code class="language-plaintext highlighter-rouge">nil</code>时，该变量的值用于指定单词补全词典。其默认值为<code class="language-plaintext highlighter-rouge">/usr/share/dict/words</code>。</li>
+    </ul>
+  </li>
+  <li>
+    <p>现有词典列表</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">ispell-local-dictionary-alist</code>：该变量存储了一组本地或自定义词典的信息。默认值为<code class="language-plaintext highlighter-rouge">nil</code>。</li>
+      <li><code class="language-plaintext highlighter-rouge">ispell-dictionary-alist</code>: 该变量存储了一组系统已安装的aspell标准词典信息，一般为非空。</li>
+    </ul>
+  </li>
+</ul>
+
+<p>由于Emacs的拼写检查功能是通过多工具配合、逐层开发出来的，所以上述介绍的词典配置变量是层级搜索式的，非常繁琐。但在实际使用的时候，如果我们只对一种常用的语言（如英语）做拼写检查并大体上使用系统默认设置，那么就只需要在<code class="language-plaintext highlighter-rouge">~/.emacs</code>中设定<code class="language-plaintext highlighter-rouge">ispell-dictionary</code>的值就足够了。例如，</p>
+
+<div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code> <span class="p">(</span><span class="k">setq</span> <span class="nv">ispell-dictionary</span> <span class="s">"en"</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>至此，本文关于Emacs中拼写检查功能的配置与使用已经介绍完了。感兴趣的读者不妨在自己的电脑上体验一下在Emacs中用标准、正确的英文抒写自己思想的感觉。</p>
+
+
+  </div><a class="u-url" href="/computer/2019/04/01/spell-checking-in-emacs.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

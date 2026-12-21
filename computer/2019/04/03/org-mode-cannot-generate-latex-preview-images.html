@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Org mode无法生成LaTeX公式预览图片 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Org mode无法生成LaTeX公式预览图片" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="最近需要在Cygwin平台下的Emacs Org mode中生成LaTeX数学公式的预览图片，从而得到图文并貌的笔记与任务管理文档。但当我执行org-toggle-latex-fragment命令后却出现了如下错误：" />
+<meta property="og:description" content="最近需要在Cygwin平台下的Emacs Org mode中生成LaTeX数学公式的预览图片，从而得到图文并貌的笔记与任务管理文档。但当我执行org-toggle-latex-fragment命令后却出现了如下错误：" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-04-03T20:31:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Org mode无法生成LaTeX公式预览图片" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-04-03T20:31:00+08:00","datePublished":"2019-04-03T20:31:00+08:00","description":"最近需要在Cygwin平台下的Emacs Org mode中生成LaTeX数学公式的预览图片，从而得到图文并貌的笔记与任务管理文档。但当我执行org-toggle-latex-fragment命令后却出现了如下错误：","headline":"Org mode无法生成LaTeX公式预览图片","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html"},"url":"https://jihuan-tian.github.io/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Org mode无法生成LaTeX公式预览图片</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-04-03T20:31:00+08:00" itemprop="datePublished">
+        Wed, Apr 3, W13, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/emacs">emacs</a>
+          
+            <a href="/tags/cygwin">cygwin</a>
+          
+            <a href="/tags/org-mode">org-mode</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>最近需要在Cygwin平台下的Emacs Org mode中生成LaTeX数学公式的预览图片，从而得到图文并貌的笔记与任务管理文档。但当我执行<code class="language-plaintext highlighter-rouge">org-toggle-latex-fragment</code>命令后却出现了如下错误：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> org-compile-file: File "/tmp/orgtex5473MjV.dvi" wasn’t produced. Please adjust ’dvipng’ part of ‘org-preview-latex-process-alist’.
+</code></pre></div></div>
+
+<p>根据提示判断，应该是变量<code class="language-plaintext highlighter-rouge">org-preview-latex-process-alist</code>中<code class="language-plaintext highlighter-rouge">dvipng</code>部分的配置出了问题。于是按<code class="language-plaintext highlighter-rouge">C-h v</code>查看该变量的值，并参照man手册核对了<code class="language-plaintext highlighter-rouge">dvipng</code>的命令行参数，并未发现什么明显的异常。之后，<a href="http://cncc.bingj.com/cache.aspx?q=org-compile-file%3a+File+%22%2ftmp%2f.dvi%22+wasn%e2%80%99t+produced.++Please+adjust+%e2%80%98dvipng%e2%80%99+part+of+%e2%80%98org&amp;d=5056904953467488&amp;mkt=zh-CN&amp;setlang=en-US&amp;w=Vz7d9nRAROj7nSyW7JgoXrnEzJOvPBwW">在网上搜索</a>看到有人说是未安装<code class="language-plaintext highlighter-rouge">texlive-latex-extra</code>包的问题。然后，便转到<code class="language-plaintext highlighter-rouge">/tmp</code>目录下查看LaTeX编译日志文件<code class="language-plaintext highlighter-rouge">orgtex5473MjV.log</code>里是否有找不到相关宏包的提示。可奇怪的是，该文件根本不见踪影。这就说明很可能连<code class="language-plaintext highlighter-rouge">latex</code>命令的启动都未成功，以至于根本没有进入到实质的编译阶段。接下来，我便手动创建了一个简单的tex文件用<code class="language-plaintext highlighter-rouge">latex</code>编译，结果直接报出下面的错误：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> Running `LaTeX' on `test' with ``pdflatex  -file-line-error   -interaction=nonstopmode "\input" test.tex''
+ C:/cygwin64/bin/pdftex.exe: error while loading shared libraries: ?: cannot open shared object file: No such file or directory
+ ​
+ TeX Output exited abnormally with code 127 at Wed Apr  2 20:58:49
+</code></pre></div></div>
+
+<p>错误信息中的<code class="language-plaintext highlighter-rouge">error while loading shared libraries</code>给出了明显的提示，那就是缺少了某些动态链接库。然后通过上网搜索，得知可以使用<code class="language-plaintext highlighter-rouge">cygcheck</code>命令检查可执行文件对于动态链接库的依赖关系。将其用于<code class="language-plaintext highlighter-rouge">latex.exe</code>则得到如下信息：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> $ cygcheck latex.exe
+ Found: C:\cygwin64\bin\latex.exe
+ Found: D:\texlive\2016\bin\win32\latex.exe
+ Found: C:\cygwin64\bin\latex.exe
+ C:\cygwin64\bin\latex.exe
+   C:\cygwin64\bin\cygkpathsea-6.dll
+     C:\cygwin64\bin\cygwin1.dll
+       C:\Windows\system32\KERNEL32.dll
+         C:\Windows\system32\API-MS-Win-Core-RtlSupport-L1-1-0.dll
+         C:\Windows\system32\ntdll.dll
+         C:\Windows\system32\KERNELBASE.dll
+         C:\Windows\system32\API-MS-Win-Core-ProcessThreads-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Heap-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Memory-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Handle-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Synch-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-File-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-IO-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-ThreadPool-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-LibraryLoader-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-NamedPipe-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Misc-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-SysInfo-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Localization-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-ProcessEnvironment-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-String-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Debug-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-ErrorHandling-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Fibers-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Util-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Core-Profile-L1-1-0.dll
+         C:\Windows\system32\API-MS-Win-Security-Base-L1-1-0.dll
+   C:\cygwin64\bin\cygpng16-16.dll
+     C:\cygwin64\bin\cygz.dll
+   C:\cygwin64\bin\cygpoppler-49.dll
+     C:\cygwin64\bin\cygcurl-4.dll
+       C:\cygwin64\bin\cyggssapi_krb5-2.dll
+         C:\cygwin64\bin\cygk5crypto-3.dll
+           C:\cygwin64\bin\cygkrb5support-0.dll
+             C:\cygwin64\bin\cygintl-8.dll
+               C:\cygwin64\bin\cygiconv-2.dll
+         C:\cygwin64\bin\cygkrb5-3.dll
+           C:\cygwin64\bin\cygcom_err-2.dll
+             C:\cygwin64\bin\cyggcc_s-seh-1.dll
+       C:\cygwin64\bin\cygidn2-0.dll
+         C:\cygwin64\bin\cygunistring-2.dll
+       C:\cygwin64\bin\cyglber-2-4-2.dll
+       C:\cygwin64\bin\cygldap-2-4-2.dll
+         C:\cygwin64\bin\cygsasl2-3.dll
+       C:\cygwin64\bin\cygnghttp2-14.dll
+       C:\cygwin64\bin\cygpsl-5.dll
+       C:\cygwin64\bin\cygssh2-1.dll
+     C:\cygwin64\bin\cygfontconfig-1.dll
+       C:\cygwin64\bin\cygexpat-1.dll
+       C:\cygwin64\bin\cygfreetype-6.dll
+         C:\cygwin64\bin\cygbz2-1.dll
+     C:\cygwin64\bin\cygjpeg-8.dll
+     C:\cygwin64\bin\cyglcms2-2.dll
+     C:\cygwin64\bin\cygtiff-6.dll
+       C:\cygwin64\bin\cygjbig-2.dll
+       C:\cygwin64\bin\cyglzma-5.dll
+     C:\cygwin64\bin\cygstdc++-6.dll
+ cygcheck: track_down: could not find cygcrypto-1.0.0.dll
+ ​
+ cygcheck: track_down: could not find cygcrypto-1.0.0.dll
+ ​
+ cygcheck: track_down: could not find cygssl-1.0.0.dll
+ ​
+ cygcheck: track_down: could not find cygcrypto-1.0.0.dll
+ ​
+ cygcheck: track_down: could not find cygssl-1.0.0.dll
+</code></pre></div></div>
+
+<p>可以看出，当前的Cygwin系统缺少了cygcrypto-1.0.0.dll与cygssl-1.0.0.dll两个文件，而且在目录<code class="language-plaintext highlighter-rouge">/bin</code>下也确实没有这两个文件：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> $ ls /bin | grep "\(cygcrypto\)\|\(cygssl\)"
+ cygcrypto-1.1.dll*
+ cygssl-1.1.dll*
+ cygssl3.dll*
+</code></pre></div></div>
+
+<p>至此，Emacs Org mode无法生成LaTeX公式预览图片的原因真相大白：并非Org mode或dvipng本身的问题，而是由于Cygwin缺少动态链接库导致的。要想解决这个问题，就需要找到它们。我们使用<code class="language-plaintext highlighter-rouge">cygcheck</code>的<code class="language-plaintext highlighter-rouge">-p</code>选项，可以查询与动态链接库相关的软件包：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> $ cygcheck --help
+ -p, --package-query  search for REGEXP in the entire cygwin.com package
+                        repository (requires internet connectivity)
+                        
+ $ cygcheck -p cygssl-1.0.0.dll
+ Found 6 matches for cygssl-1.0.0
+ libopenssl100-1.0.2p-1 - libopenssl100: A general purpose cryptography toolkit with TLS implementation (runtime)
+ libopenssl100-1.0.2r-1 - libopenssl100: A general purpose cryptography toolkit with TLS implementation (runtime)
+ libssl1.0-1.0.2r-2 - libssl1.0: A general purpose cryptography toolkit with TLS implementation (runtime)
+ openssl-debuginfo-1.0.2p-1 - openssl-debuginfo: Debug info for openssl
+ openssl-debuginfo-1.0.2r-1 - openssl-debuginfo: Debug info for openssl
+ openssl10-debuginfo-1.0.2r-2 - openssl10-debuginfo: Debug info for openssl10
+ ​
+ $ cygcheck -p cygcrypto-1.0.0.dll
+ libopenssl100-1.0.2p-1 - libopenssl100: A general purpose cryptography toolkit with TLS implementation (runtime)
+ libopenssl100-1.0.2r-1 - libopenssl100: A general purpose cryptography toolkit with TLS implementation (runtime)
+ libssl1.0-1.0.2r-2 - libssl1.0: A general purpose cryptography toolkit with TLS implementation (runtime)
+ openssl-debuginfo-1.0.2p-1 - openssl-debuginfo: Debug info for openssl
+ openssl-debuginfo-1.0.2r-1 - openssl-debuginfo: Debug info for openssl
+ openssl10-debuginfo-1.0.2r-2 - openssl10-debuginfo: Debug info for openssl10
+</code></pre></div></div>
+
+<p>可以看出，这两个库均与openssl软件包有关。幸好，我之前从镜象服务器下载的缓存文件里有libopenssl100-1.0.2r-1.tar.xz，其中正好包含了上述两个动态链接库。将它们拷贝到<code class="language-plaintext highlighter-rouge">C:\cygwin64\bin</code>下，一切就恢复正常了。</p>
+
+<p>从以上问题解决的过程中我学到了如下两条经验：</p>
+
+<ol>
+  <li>软件给出的错误信息并不一定反映问题的真相，而有可能是由另一个潜在的或者更深层次的问题导致的。这个时候不能拘泥于表象，要设计新的测试环境来予以探索、验证。</li>
+  <li>当遇到了异常与错误，需要使用合适的工具来搜集线索、定位问题的源头以至最终将其解决。</li>
+</ol>
+
+
+  </div><a class="u-url" href="/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

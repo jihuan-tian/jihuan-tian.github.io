@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>One point compactification | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="One point compactification" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Theorem (One point compactification) Any locally compact space \(X\) can be embedded in another compact space \(Y\), which just has one more point than \(X\), such that the relative topology of \(X\) with respect to \(Y\) is the same as the original topology of \(X\). The space \(Y\) thus constructed is called one point compactification of \(X\)." />
+<meta property="og:description" content="Theorem (One point compactification) Any locally compact space \(X\) can be embedded in another compact space \(Y\), which just has one more point than \(X\), such that the relative topology of \(X\) with respect to \(Y\) is the same as the original topology of \(X\). The space \(Y\) thus constructed is called one point compactification of \(X\)." />
+<link rel="canonical" href="https://jihuan-tian.github.io/math/2018/04/22/one-point-compactification.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/math/2018/04/22/one-point-compactification.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-04-22T21:49:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="One point compactification" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2018-04-22T21:49:00+08:00","datePublished":"2018-04-22T21:49:00+08:00","description":"Theorem (One point compactification) Any locally compact space \\(X\\) can be embedded in another compact space \\(Y\\), which just has one more point than \\(X\\), such that the relative topology of \\(X\\) with respect to \\(Y\\) is the same as the original topology of \\(X\\). The space \\(Y\\) thus constructed is called one point compactification of \\(X\\).","headline":"One point compactification","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/math/2018/04/22/one-point-compactification.html"},"url":"https://jihuan-tian.github.io/math/2018/04/22/one-point-compactification.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+    <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/SVG"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/noUndefined.js", "TeX/AMScd.js"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      skipTags: ["script","noscript","style","textarea","pre","code"],
+      processEscapes: true,
+      processEnvironments: true,
+      preview: "TeX"
+    },
+    TeX: {
+      Macros: {
+        intd: "\\,{\\rm d}",
+        diff: "{\\rm d}",
+        Diff: "{\\rm D}",
+        pdiff: "\\partial",
+        DD: ["\\frac{\\diff}{\\diff #2}\\left( #1 \\right)", 2],
+        Dd: ["\\frac{\\diff #1}{\\diff #2}", 2],
+        PD: ["\\frac{\\pdiff}{\\pdiff #2}\\left( #1 \\right)", 2],
+        Pd: ["\\frac{\\pdiff #1}{\\pdiff #2}", 2],
+        rme: "{\\rm e}",
+        rmi: "{\\rm i}",
+        rmj: "{\\rm j}",
+        vect: ["\\boldsymbol{#1}", 1],
+        phs: ["\\dot{#1}", 1],
+        phsvect: ["\\boldsymbol{\\dot{#1}}", 1],
+        dform: ["\\overset{\\rightharpoonup}{\\boldsymbol{#1}}", 1],
+        cochain: ["\\overset{\\rightharpoonup}{#1}", 1],
+        bigabs: ["\\bigg\\lvert#1\\bigg\\rvert", 1],
+        Abs: ["\\big\\lvert#1\\big\\rvert", 1],
+        abs: ["\\lvert#1\\rvert", 1],
+        bignorm: ["\\bigg\\lVert#1\\bigg\\rVert", 1],
+        Norm: ["\\big\\lVert#1\\big\\rVert", 1],
+        norm: ["\\lVert#1\\rVert", 1],
+        normvect: "\\vect{n}",
+        ouset: ["\\overset{#3}{\\underset{#2}{#1}}", 3],
+        cscript: ["\\;\\; #1", 1],
+        suchthat: "\\textit{S.T. }",
+        prefstar: "\\ast",
+        restrict: "\\big\\vert",
+        sgn: "{\\rm sgn}",
+        erf: "{\\rm erf}",
+        Bd: "{\\rm Bd}",
+        Int: "{\\rm Int}",
+        dim: "{\\rm dim}",
+        rank: "{\\rm rank}",
+        range: "{\\rm range}",
+        divergence: "{\\rm div}",
+        curl: "{\\rm curl}",
+        grad: "{\\rm grad}",
+        tr: "{\\rm tr}",
+        lhs: "{\\rm LHS}",
+        rhs: "{\\rm RHS}",
+        span: "{\\rm span}",
+        diag: "{\\rm diag}",
+        argmin: "{\\rm argmin}",
+        argmax: "{\\rm argmax}",
+        esssup: "{\\rm esssup}",
+        essinf: "{\\rm essinf}",
+        kernel: "{\\rm ker}",
+        image: "{\\rm Im}",
+        diam: "{\\rm diam}",
+        dist: "{\\rm dist}",
+        const: "{\\rm const}",
+        real: "{\\rm Re}",
+        imag: "{\\rm Imag}"
+      },
+      equationNumbers: { autoNumber: "AMS" }
+    }
+  });
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+
+  
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">One point compactification</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2018-04-22T21:49:00+08:00" itemprop="datePublished">
+        Sun, Apr 22, W16, 2018 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/math">Math</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/functional-analysis">functional-analysis</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p><strong>Theorem</strong> (One point compactification) Any locally compact space \(X\) can be embedded in another compact space \(Y\), which just has one more point than \(X\), such that the relative topology of \(X\) with respect to \(Y\) is the same as the original topology of \(X\). The space \(Y\) thus constructed is called one point compactification of \(X\).</p>
+
+<p><strong>Proof</strong> The key step of the proof is to construct the topology of \(Y\) by adopting the open sets from \(X\) whose complements are compact in \(X\).</p>
+
+<h4 id="construction-of-the-topology-mathcalt_y-for-y">Construction of the topology \(\mathcal{T}_Y\) for \(Y\)</h4>
+
+<p>Let \(\{U_i\}_{i \in I}\) be a collection of open sets in \(X\) such that \(X - U_i\) is compact in \(X\) for all \(i \in I\). Figuratively speaking, these open sets are the spaces \(X\) punctured with holes having bounded dimension. We also note that because the space \(X\) is locally compact, hence for all \(x \in X\), there is a compact neighborhood containing \(x\). This ensures the above selected collection of open sets is not empty.</p>
+
+<p>Let \(Y\) be the space by appending one point \(y_0\) to \(X\). Hence, \(Y = X \cup \{y_0\}\). Let \(\mathcal{T}_Y\) be the topology of \(Y\) which is defined via the following two rules.</p>
+
+<p>For all \(V \in \mathcal{T}_Y\),</p>
+
+<ol>
+  <li>if \(V\) does not contain \(y_0\), \(V\) is an open set of \(X\) in \(X\)’s original topology \(\mathcal{T}_X\).</li>
+  <li>if \(V\) contains \(y_0\), then \(V \cap X \in \{U_i\}_{i \in I}\), where \(X - U_i\) is compact in \(X\).</li>
+</ol>
+
+<h4 id="prove-mathcalt_y-is-a-topology-of-y">Prove \(\mathcal{T}_Y\) is a topology of \(Y\)</h4>
+
+<p>We’ll then prove that such constructed \(\mathcal{T}_Y\) really defines a topology for \(Y\).</p>
+
+<ul>
+  <li>The empty set \(\Phi\) does not contain \(y_0\) and it belongs to \(\mathcal{T}_X\), so \(\Phi \in \mathcal{T}_Y\) according to rule 1.</li>
+  <li>The whole space \(Y\) contains the point \(y_0\) and \(Y \cap X = X\). Because \(X^{c} = \Phi\), which is compact in \(X\) as a trivial case, \(Y\) belongs to \(\mathcal{T}_Y\).</li>
+  <li>
+    <p>We should check that: a) the union of any number of sets in \(\mathcal{T}_Y\) belongs to \(\mathcal{T}_Y\); b) the intersection of any finite number of sets in \(\mathcal{T}_Y\) belongs to \(\mathcal{T}_Y\).</p>
+
+    <ul>
+      <li>If the selected sets from \(\mathcal{T}_Y\) all satisfy rule 1, i.e., they are selected from \(X\)’s original topology \(\mathcal{T}_X\), it is obvious that the union and finite intersection of these sets are still open in \(X\). Because they do not contain \(y_0\), they satisfy rule 1.</li>
+      <li>If the selected sets from \(\mathcal{T}_Y\) all satisfy rule 2, they all contain point \(y_0\). Let such selected collection of sets be \(\{V_j\}_{j \in J}\). Let \(\{U_j\}_{j \in J}\) be the associated open sets such that \(U_j = V_j \cap X\) for all \(j \in J\). Then we have</li>
+    </ul>
+  </li>
+</ul>
+
+\[\left( \left( \bigcup_{j \in J} V_j \right) \cap X \right) ^c = \left( \bigcup_{i \in J} U_j \right)^c = \bigcap_{j \in J} U_j^c.\]
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Because all $$U_j^c$$ are compact and hence closed in $$X$$, their intersection is also closed. Because a closed subset of a compact set is still compact, the intersection of all $$U_j^c$$ is compact. Thus, rule 2 is satisfied.
+
+Similarly, the intersection of a finite number of sets selected from $$\mathcal{T}_Y$$ satisfying rule 2 can be proved to belong to $$\mathcal{T}_Y$$.   - If there are two subgroups in the selected sets from $$\mathcal{T}_Y$$, such that the sets in one subgroup satisfy rule 1 and those in the other subgroup satisfy rule 2, the union or intersection of all the selected sets can also be divided into two groups corresponding to the two rules. Then we only need to verify:
+
+$$\forall V_1, V_2 \in \mathcal{T}_Y$$, where $$V_1$$ satisfies rule 1 and $$V_2$$ satisfies rule 2, then both $$V_1 \cup V_2$$ and $$V_1 \cap V_2$$ are in $$\mathcal{T}_Y$$.
+
+For the union of $$V_1$$ and $$V_2$$, it contains $$y_0$$. Then we check if the complement of $$(V_1 \cup V_2) \cap X$$ is compact in $$X$$.
+</code></pre></div></div>
+
+\[\left( V_1 \cup V_2 \right) \cap X =  (V_1 \cap X) \cup (V_2 \cap X) = V_1 \cup U_2.\]
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Then
+</code></pre></div></div>
+
+\[(V_1 \cup U_2)^c = V_1^c \cap U_2^c,\]
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>which is a closed subset of the compact set $$U_2^c$$. Therefore, the complement of $$(V_1 \cup V_2) \cap X$$ is compact.
+
+For the intersection of $$V_1$$ and $$V_2$$, it does not contain $$y_0$$. We have
+</code></pre></div></div>
+
+\[V_1 \cap V_2 = V_1 \cap U_2.\]
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Because both $$V_1$$ and $$U_2$$ are open sets in $$X$$, their intersection is an open set in X, so is $$V_1 \cap V_2$$.
+</code></pre></div></div>
+
+<p>Summarizing the above, we’ve proved \(\mathcal{T}_Y\) is really a topology for \(Y\). It is also obvious to see from the above proof that the relative topology of \(X\) with respect to \(Y\) is the same as its original topology.</p>
+
+<h4 id="prove-y-is-compact">Prove \(Y\) is compact</h4>
+
+<p>Let \(\{V_i\}_{i \in I}\) be an open covering of \(Y\). Then \(\{ V_i \cap X \}_{i \in I}\) is an open covering of \(X\). Meanwhile, there exists an index \(i_0 \in I\) such that \(y_0 \in V_{i_0}\). Let \(U_{i_0} = V_{i_0} \cap X\), so \(U_{i_0}^c\) is compact in \(X\). Because \(\{ V_i \cap X \}_{i \in I}\) covers \(U_{i_0}^c\), there exists a finite subcovering</p>
+
+\[U_{i_0}^c \subset \bigcup_{k=1}^n \{ V_{i_k} \cap X \}.\]
+
+<p>Because \(V_{i_0}\) contains both \(y_0\) and \(U_{i_0}\), the collection \(\{ V_{i_k}\}_{k=1}^n\) appended with \(V_{i_0}\) forms an finite subcovering of \(Y\). Hence \(Y\) is compact.</p>
+
+<h4 id="examples-of-one-point-compactification">Examples of one point compactification</h4>
+
+<ol>
+  <li>The real line \(\mathbb{R}\) is not compact. By adding an infinity point \(\infty\), the real line can be transformed to a circle with \(\infty\) as the <em>paste</em> point.</li>
+  <li>The plane \(\mathbb{R}^2\) is not compact. By adding an infinity point \(\infty\), the plane can be transformed to a sphere with \(\infty\) as the <em>paste</em> point.</li>
+</ol>
+
+
+  </div><a class="u-url" href="/math/2018/04/22/one-point-compactification.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

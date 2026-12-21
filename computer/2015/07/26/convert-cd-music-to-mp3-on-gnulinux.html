@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>在GNU/Linux下将CD音乐转为mp3 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="在GNU/Linux下将CD音乐转为mp3" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="以前我欣赏古典音乐都是听的CD，因而珍藏了不少光盘以及下载到电脑上的ape与flac格式的音乐文件。随着手机硬件性能（如电池续航能力、处理器速度、音质、存储容量等）和软件功能（音乐播放器对于曲目的管理）的提升，便需要考虑如何将这些资源转换成高质量的mp3文件放到手机上聆听。本文介绍如何基于GNU/Linux下的Audacity、k3b、easytag软件，以及自己写的Bash脚本程序来实现此功能。" />
+<meta property="og:description" content="以前我欣赏古典音乐都是听的CD，因而珍藏了不少光盘以及下载到电脑上的ape与flac格式的音乐文件。随着手机硬件性能（如电池续航能力、处理器速度、音质、存储容量等）和软件功能（音乐播放器对于曲目的管理）的提升，便需要考虑如何将这些资源转换成高质量的mp3文件放到手机上聆听。本文介绍如何基于GNU/Linux下的Audacity、k3b、easytag软件，以及自己写的Bash脚本程序来实现此功能。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2015/07/26/convert-cd-music-to-mp3-on-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2015/07/26/convert-cd-music-to-mp3-on-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2015-07-26T17:51:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="在GNU/Linux下将CD音乐转为mp3" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2015-07-26T17:51:00+08:00","datePublished":"2015-07-26T17:51:00+08:00","description":"以前我欣赏古典音乐都是听的CD，因而珍藏了不少光盘以及下载到电脑上的ape与flac格式的音乐文件。随着手机硬件性能（如电池续航能力、处理器速度、音质、存储容量等）和软件功能（音乐播放器对于曲目的管理）的提升，便需要考虑如何将这些资源转换成高质量的mp3文件放到手机上聆听。本文介绍如何基于GNU/Linux下的Audacity、k3b、easytag软件，以及自己写的Bash脚本程序来实现此功能。","headline":"在GNU/Linux下将CD音乐转为mp3","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2015/07/26/convert-cd-music-to-mp3-on-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2015/07/26/convert-cd-music-to-mp3-on-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">在GNU/Linux下将CD音乐转为mp3</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2015-07-26T17:51:00+08:00" itemprop="datePublished">
+        Sun, Jul 26, W29, 2015 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/linux">linux</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>以前我欣赏古典音乐都是听的CD，因而珍藏了不少光盘以及下载到电脑上的ape与flac格式的音乐文件。随着手机硬件性能（如电池续航能力、处理器速度、音质、存储容量等）和软件功能（音乐播放器对于曲目的管理）的提升，便需要考虑如何将这些资源转换成高质量的mp3文件放到手机上聆听。本文介绍如何基于GNU/Linux下的Audacity、k3b、easytag软件，以及自己写的Bash脚本程序来实现此功能。</p>
+
+<h3 id="从光盘抓取音乐并转为mp3">从光盘抓取音乐并转为mp3</h3>
+
+<p>k3b是KDE环境下默认的光盘刻录与抓取软件。其界面如下图所示。</p>
+
+<p><img src="/figures/261653347485430.png" alt="" /></p>
+
+<p>选择菜单Tools中的Rip Audio CD，我们可用它直接从CD光盘上抓取出wav文件。接下来，打开Audacity音乐编辑软件，将抓取的多个wav文件导入（而非打开）为多个音轨。再选择菜单Files中的Export Multiple，将导出格式选为mp3，导出选项中的采样频率设为320 kbps，然后点击导出即可完成转换。如下图所示。</p>
+
+<p><img src="/figures/261702474204019.png" alt="" /></p>
+
+<p>最后，打开easytag软件，填写mp3文件的曲目信息（ID3 Tag）。注意，点击信息文本框旁边的小圆点，可以一次性地将设置应用到所有选中的文件。如下图所示。</p>
+
+<p><img src="/figures/261708426541828.png" alt="" /></p>
+
+<h3 id="将ape或flac文件转为mp3文件">将ape或flac文件转为mp3文件</h3>
+
+<p>一般下载的CD Rip文件是ape或flac格式的，具有无损音质。可若直接将其拷到手机上，一是某些软件可能不支持这两种格式，二是它们所占用的存储空间太大了，三是由于它们也不包含类似于mp3文件的ID3 tag信息，从而无法被音乐播放软件自动根据专辑名或作曲家名而自动分类管理。因此，有必要将ape和flac文件按曲目拆分并转换为mp3格式，填写曲目信息后再导入手机。</p>
+
+<p>可以看出，这里首先需要解决的是ape与flac文件的曲目拆分问题。一般来说，与它们一同下载的还会有个扩展名为cue的文件。此文件保存了CD的曲目信息，包括音乐风格（GENRE）、制作年份（DATE）、表演者（PERFORMER）、专辑/CD名称（TITLE）、ape或flac文件的名称（FILE），以及每个音轨（TRACK）的标题（TITLE）、表演者（PERFORMER）和开始时间（INDEX 01）。如下所示：</p>
+
+<blockquote>
+  <p>REM GENRE Classical
+REM DATE 1991
+REM DISCID 9B0E701C
+REM COMMENT “ExactAudioCopy v0.95b4”
+PERFORMER “Wächter, Sutherland, Schwarzkopf, Taddei, Alva, Sciutti, Frick”
+TITLE “Don Giovanni - Giulini 1/3”
+FILE “CDImage.ape” WAVE
+  TRACK 01 AUDIO
+    TITLE “Sinfonia”
+    PERFORMER “Wächter, Sutherland, Schwarzkopf, Taddei, Alva, Sciutti, Frick”
+    INDEX 01 00:00:00
+  TRACK 02 AUDIO
+    TITLE “Notte e giorno faticar”
+    PERFORMER “Wächter, Sutherland, Schwarzkopf, Taddei, Alva, Sciutti, Frick”
+    INDEX 01 06:18:07
+  TRACK 03 AUDIO
+    TITLE “Non sperar, se non m’uccidi”
+    PERFORMER “Wächter, Sutherland, Schwarzkopf, Taddei, Alva, Sciutti, Frick”
+    INDEX 01 07:58:31</p>
+</blockquote>
+
+<p>需要说明的是，某个音轨的信息中可能同时含有INDEX 00与INDEX 01，那么该曲目实际的开始时间是由INDEX 01来指定的。INDEX 01的值比INDEX 00要大一些，目的是为了跳过该曲目前端的空白部分。由INDEX 01指定的时间分为三部分：分钟:秒:1/75秒。</p>
+
+<p>在搞清楚cue文件的格式后，我们再来看音乐编辑软件Audacity所拥有的一个功能：我们可以通过导入包含各音轨信息的标签（label）文件，再选择Export Multiple，则可以将整个的ape或flac文件作拆分并转换为mp3文件。该标签文件的格式如下：</p>
+
+<blockquote>
+  <p>0.000000    0.000000    Sinfonia
+378.093333    378.093333    Notte e giorno faticar
+478.413333    478.413333    Non sperar, se non m’uccidi</p>
+</blockquote>
+
+<p>其中，每一行代表一个曲目。每一行中的第一列与第二列的内容相同，都是该音轨的开始时间，单位是秒。第三列则是该曲目的标题。</p>
+
+<p>从cue到label文件的转换可以在<a href="http://grimblefritz.com/audacity/cue2lbl.php">这里</a>在线完成，但毕竟不太方便。所以，我写了一个脚本程序cue2lbl.sh，来实现同样的功能。源代码如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+
+<span class="nv">script_name</span><span class="o">=</span><span class="s2">"cue2lbl.sh"</span>
+<span class="nv">script_usage</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> [OPTIONS] cue_file
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_function</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+Convert a cue CD index file to Audacity label file.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_doc</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+Script documentation.
+-h     Display this help.
+-o     Specify output lable file.
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">script_examples</span><span class="o">=</span><span class="si">$(</span><span class="nb">cat</span> <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+</span><span class="nv">$script_name</span><span class="sh"> -o music.txt music.cue
+</span><span class="no">EOF
+</span><span class="si">)</span>
+<span class="nv">state_prefix</span><span class="o">=</span><span class="s2">"==="</span>
+<span class="nv">warning_prefix</span><span class="o">=</span><span class="s2">"***"</span>
+<span class="nv">error_prefix</span><span class="o">=</span><span class="s2">"!!!"</span>
+
+<span class="k">function </span>display_help<span class="o">()</span> <span class="o">{</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_usage</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"Usage: </span><span class="nv">$script_usage</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_function</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_doc</span><span class="s2">"</span> <span class="o">]</span> <span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="nv">$script_doc</span><span class="s2">"</span>
+    <span class="k">fi
+
+    if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">Examples"</span>
+        <span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$script_examples</span><span class="s2">"</span>
+    <span class="k">fi</span>
+<span class="o">}</span>
+
+<span class="c"># Output label file</span>
+<span class="nv">lbl_file</span><span class="o">=</span><span class="s2">""</span>
+
+<span class="c"># Process command options</span>
+<span class="k">while </span><span class="nb">getopts</span> <span class="s2">":ho:"</span> opt<span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$opt</span> <span class="k">in
+        </span>h  <span class="p">)</span>  display_help
+            <span class="nb">exit </span>0 <span class="p">;;</span>
+        o  <span class="p">)</span>  <span class="nv">lbl_file</span><span class="o">=</span><span class="nv">$OPTARG</span> <span class="p">;;</span>
+        <span class="se">\?</span> <span class="p">)</span>  display_help
+            <span class="nb">exit </span>1 <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done
+</span><span class="nb">shift</span> <span class="k">$((</span><span class="nv">$OPTIND</span> <span class="o">-</span> <span class="m">1</span><span class="k">))</span>
+
+<span class="c"># Start execute the command</span>
+<span class="k">if</span> <span class="o">[</span> <span class="nt">-z</span> <span class="s2">"</span><span class="nv">$lbl_file</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nv">lbl_file</span><span class="o">=</span><span class="s2">"</span><span class="k">${</span><span class="nv">1</span><span class="p">%cue</span><span class="k">}</span><span class="s2">txt"</span>
+<span class="k">fi</span>
+
+<span class="c"># Label file first time writing</span>
+<span class="nv">lbl_file_1st_write</span><span class="o">=</span>1
+
+<span class="c"># Searched state: 0 for start; 1 for track; 2 for title; 3 for index.</span>
+<span class="nv">searched_state</span><span class="o">=</span>0
+
+<span class="nb">declare</span> <span class="nt">-i</span> <span class="nv">track_time_minute</span><span class="o">=</span>0 <span class="nv">track_time_second</span><span class="o">=</span>0
+
+<span class="nv">IFS</span><span class="o">=</span><span class="s1">$'</span><span class="se">\n</span><span class="s1">'</span>
+<span class="k">for </span>line <span class="k">in</span> <span class="sb">`</span><span class="nb">grep</span> <span class="nt">-i</span> <span class="s2">"</span><span class="se">\(</span><span class="s2">INDEX</span><span class="se">\)\|\(</span><span class="s2">TITLE</span><span class="se">\)\|\(</span><span class="s2">TRACK</span><span class="se">\)</span><span class="s2">"</span> <span class="s2">"</span><span class="nv">$1</span><span class="s2">"</span><span class="sb">`</span><span class="p">;</span> <span class="k">do
+    case</span> <span class="nv">$searched_state</span> <span class="k">in
+        </span>0 <span class="p">)</span>
+            <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-i</span> TRACK<span class="sb">`</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+                </span><span class="nv">searched_state</span><span class="o">=</span>1
+            <span class="k">fi</span> <span class="p">;;</span>
+        1 <span class="p">)</span>
+            <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-i</span> <span class="s2">"TITLE"</span><span class="sb">`</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+                <span class="c"># Remove blanks at the beginning and end of a line</span>
+                <span class="nv">line</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/rmblank.awk<span class="sb">`</span>
+                <span class="c"># Get title</span>
+                <span class="nv">track_title</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/cue2lbl_get_title.awk<span class="sb">`</span>
+                <span class="nv">track_title</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$track_title</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/rmblank.awk | <span class="nb">tr</span> <span class="nt">-d</span> <span class="se">\"</span><span class="sb">`</span>
+                <span class="nv">searched_state</span><span class="o">=</span>2
+            <span class="k">fi</span> <span class="p">;;</span>
+        2 <span class="p">)</span>
+            <span class="k">if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-i</span> <span class="s2">"INDEX"</span><span class="sb">`</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+                <span class="c"># Remove blanks at the beginning and end of a line</span>
+                <span class="nv">line</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/rmblank.awk<span class="sb">`</span>
+                <span class="c"># Get track index</span>
+                <span class="nv">line</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/cue2lbl_get_index.awk<span class="sb">`</span>
+                <span class="nv">track_index</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/rmblank.awk | <span class="nb">cut</span> <span class="nt">-f</span> 1 <span class="nt">-d</span> <span class="s2">" "</span> | <span class="nb">tr</span> <span class="nt">-d</span> <span class="s2">" "</span><span class="sb">`</span>
+                <span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$track_index</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"01"</span> <span class="o">]</span> <span class="o">||</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$track_index</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"1"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+                    <span class="c"># Get track time</span>
+                    <span class="nv">track_time</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | gawk <span class="nt">-f</span> /usr/local/bin/scripts/rmblank.awk | <span class="nb">cut</span> <span class="nt">-f</span> 2 <span class="nt">-d</span> <span class="s2">" "</span> | <span class="nb">tr</span> <span class="nt">-d</span> <span class="s2">" "</span><span class="sb">`</span>
+                    <span class="nv">track_time_minute</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$track_time</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 1 <span class="nt">-d</span> <span class="s2">":"</span> | gawk <span class="s1">'{if (match($0, "^0+$") != 0) {print "0";} else {gsub("^0+", ""); print}}'</span><span class="sb">`</span>
+                    <span class="nv">track_time_second</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$track_time</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 2 <span class="nt">-d</span> <span class="s2">":"</span> | gawk <span class="s1">'{if (match($0, "^0+$") != 0) {print "0";} else {gsub("^0+", ""); print}}'</span><span class="sb">`</span>
+                    <span class="nv">track_time_sub_second</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$track_time</span><span class="s2">"</span> | <span class="nb">cut</span> <span class="nt">-f</span> 3 <span class="nt">-d</span> <span class="s2">":"</span> | gawk <span class="s1">'{if (match($0, "^0+$") != 0) {print "0";} else {gsub("^0+", ""); print}}'</span><span class="sb">`</span>
+                    <span class="nv">track_time_total_seconds</span><span class="o">=</span><span class="k">$((</span><span class="nv">$track_time_minute</span> <span class="o">*</span> <span class="m">60</span> <span class="o">+</span> <span class="nv">$track_time_second</span><span class="k">))</span>
+                    <span class="nv">track_time_sub_second</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"scale=6; </span><span class="nv">$track_time_sub_second</span><span class="s2"> / 75"</span> | bc<span class="sb">`</span>
+                    <span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$track_time_sub_second</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"0"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+                        </span><span class="nv">track_time_sub_second</span><span class="o">=</span><span class="s2">".000000"</span>
+                    <span class="k">fi
+                    </span><span class="nv">track_time_total_seconds</span><span class="o">=</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$track_time_total_seconds$track_time_sub_second</span><span class="s2">"</span><span class="sb">`</span>
+                <span class="k">fi
+            fi
+
+            if</span> <span class="o">[</span> <span class="nt">-n</span> <span class="s2">"</span><span class="sb">`</span><span class="nb">echo</span> <span class="s2">"</span><span class="nv">$line</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-i</span> <span class="s2">"TRACK"</span><span class="sb">`</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then</span>
+                <span class="c"># Print collected track information</span>
+                <span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$lbl_file_1st_write</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"1"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+                    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_title</span><span class="s2">"</span> <span class="o">&gt;</span> <span class="s2">"</span><span class="nv">$lbl_file</span><span class="s2">"</span>
+                    <span class="nv">lbl_file_1st_write</span><span class="o">=</span>0
+                <span class="k">else
+                    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_title</span><span class="s2">"</span> <span class="o">&gt;&gt;</span> <span class="s2">"</span><span class="nv">$lbl_file</span><span class="s2">"</span>
+                <span class="k">fi
+
+                </span><span class="nv">searched_state</span><span class="o">=</span>1
+            <span class="k">fi</span> <span class="p">;;</span>
+    <span class="k">esac</span>
+<span class="k">done</span>
+
+<span class="c"># Print the last collected track information</span>
+<span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$lbl_file_1st_write</span><span class="s2">"</span> <span class="o">=</span> <span class="s2">"1"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_title</span><span class="s2">"</span> <span class="o">&gt;</span> <span class="s2">"</span><span class="nv">$lbl_file</span><span class="s2">"</span>
+<span class="k">else
+    </span><span class="nb">echo</span> <span class="nt">-e</span> <span class="s2">"</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_time_total_seconds</span><span class="se">\t</span><span class="nv">$track_title</span><span class="s2">"</span> <span class="o">&gt;&gt;</span> <span class="s2">"</span><span class="nv">$lbl_file</span><span class="s2">"</span>
+<span class="k">fi</span>
+</code></pre></div></div>
+
+<p>为了完成字符串的匹配，该脚本程序中用到了几个gawk程序，分别如下：</p>
+
+<ol>
+  <li>移除行首与行尾的空白字符：</li>
+</ol>
+
+<div class="language-awk highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+    <span class="nb">gsub</span><span class="p">(</span><span class="s2">"(^[[:blank:]]+)|([[:blank:]]+$)"</span><span class="p">,</span> <span class="s2">""</span><span class="p">);</span>
+    <span class="k">print</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ol>
+  <li>删除INDEX：</li>
+</ol>
+
+<div class="language-awk highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">/^</span><span class="p">(</span><span class="nx">INDEX</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="nb">index</span><span class="p">)</span><span class="o">/</span> <span class="p">{</span><span class="k">print</span> <span class="nx">gensub</span><span class="p">(</span><span class="s2">"^(INDEX)|(index)[[:blank:]]+"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">);}</span>
+</code></pre></div></div>
+
+<ol>
+  <li>删除TITLE：</li>
+</ol>
+
+<div class="language-awk highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="o">/^</span><span class="p">(</span><span class="nx">TITLE</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="nx">title</span><span class="p">)</span><span class="o">/</span> <span class="p">{</span><span class="k">print</span> <span class="nx">gensub</span><span class="p">(</span><span class="s2">"^(TITLE)|(title)[[:blank:]]+"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">);}</span>
+</code></pre></div></div>
+
+<p>至此，有了label文件，便可用Audacity将ape和flac转换生成多个mp3文件了。</p>
+
+<h3 id="将mp3文件导入手机">将mp3文件导入手机</h3>
+
+<p>目前我的手机上使用的是“酷我音乐”播放器，可以直接通过Wifi由电脑向手机传歌。如下图所示，打开“酷我音乐”后，点击页面底部的“电脑-手机传歌”：</p>
+
+<p><img src="/figures/261748014514202.png" alt="" /><img src="/figures/261748420927485.png" alt="" /></p>
+
+<p>然后在电脑上打开浏览器，输入提示的地址，添加文件即可。</p>
+
+
+  </div><a class="u-url" href="/computer/2015/07/26/convert-cd-music-to-mp3-on-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

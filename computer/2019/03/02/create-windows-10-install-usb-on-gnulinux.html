@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>在GNU/Linux下制作Windows 10安装U盘 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="在GNU/Linux下制作Windows 10安装U盘" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="今年春节回家期间，我需要将家里的一台安装了Debian Stretch的ZaReason笔记本电脑更换为Windows 10系统，好让爸妈从老台式机上的XP系统升级到新的平台上来。回家前，小仙女已在微软官网帮我买好了正版软件，我也利用微软提供的Media Creation Tool创建了安装U盘。然而，等拿回家后安装的时候才发现，安装密码无效。联系客服后得知，我购买的是Windows 10家庭版，而安装U盘的版本则是家庭中文版。前者支持多种界面语言，而后者仅支持中文。由于Media Creation Tool不能在XP上运行，可家里除了安装XP系统的台式机就是我的Linux笔记本，并且微软客服也仅提供傻瓜式的初级指导而对于Linux平台用户不予考虑，因此只能自己从Linux上制作Windows 10的安装U盘了。" />
+<meta property="og:description" content="今年春节回家期间，我需要将家里的一台安装了Debian Stretch的ZaReason笔记本电脑更换为Windows 10系统，好让爸妈从老台式机上的XP系统升级到新的平台上来。回家前，小仙女已在微软官网帮我买好了正版软件，我也利用微软提供的Media Creation Tool创建了安装U盘。然而，等拿回家后安装的时候才发现，安装密码无效。联系客服后得知，我购买的是Windows 10家庭版，而安装U盘的版本则是家庭中文版。前者支持多种界面语言，而后者仅支持中文。由于Media Creation Tool不能在XP上运行，可家里除了安装XP系统的台式机就是我的Linux笔记本，并且微软客服也仅提供傻瓜式的初级指导而对于Linux平台用户不予考虑，因此只能自己从Linux上制作Windows 10的安装U盘了。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-03-02T15:27:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="在GNU/Linux下制作Windows 10安装U盘" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-03-02T15:27:00+08:00","datePublished":"2019-03-02T15:27:00+08:00","description":"今年春节回家期间，我需要将家里的一台安装了Debian Stretch的ZaReason笔记本电脑更换为Windows 10系统，好让爸妈从老台式机上的XP系统升级到新的平台上来。回家前，小仙女已在微软官网帮我买好了正版软件，我也利用微软提供的Media Creation Tool创建了安装U盘。然而，等拿回家后安装的时候才发现，安装密码无效。联系客服后得知，我购买的是Windows 10家庭版，而安装U盘的版本则是家庭中文版。前者支持多种界面语言，而后者仅支持中文。由于Media Creation Tool不能在XP上运行，可家里除了安装XP系统的台式机就是我的Linux笔记本，并且微软客服也仅提供傻瓜式的初级指导而对于Linux平台用户不予考虑，因此只能自己从Linux上制作Windows 10的安装U盘了。","headline":"在GNU/Linux下制作Windows 10安装U盘","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html"},"url":"https://jihuan-tian.github.io/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">在GNU/Linux下制作Windows 10安装U盘</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-03-02T15:27:00+08:00" itemprop="datePublished">
+        Sat, Mar 2, W08, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/linux">linux</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>今年春节回家期间，我需要将家里的一台安装了Debian Stretch的<a href="/computer/2015/06/27/experience-with-zareason-ultralap-440-gnulinux-ultrabook.html">ZaReason笔记本电脑</a>更换为Windows 10系统，好让爸妈从老台式机上的XP系统升级到新的平台上来。回家前，小仙女已在微软官网帮我买好了正版软件，我也利用微软提供的Media Creation Tool创建了安装U盘。然而，等拿回家后安装的时候才发现，安装密码无效。联系客服后得知，我购买的是Windows 10家庭版，而安装U盘的版本则是家庭中文版。前者支持多种界面语言，而后者仅支持中文。由于Media Creation Tool不能在XP上运行，可家里除了安装XP系统的台式机就是我的Linux笔记本，并且微软客服也仅提供傻瓜式的初级指导而对于Linux平台用户不予考虑，因此只能自己从Linux上制作Windows 10的安装U盘了。</p>
+
+<p>经过搜索，<a href="http://www.cnblogs.com/sting2me/p/4215983.html">有些文章</a>介绍了如何使用<code class="language-plaintext highlighter-rouge">dd</code>命令将操作系统的iso镜像文件直接拷贝到U盘分区。也有<a href="http://www.cnblogs.com/the-capricornus/p/5502297.html">文章</a>提到，需要手动编写<code class="language-plaintext highlighter-rouge">grub.cfg</code>文件，才能够实现从U盘引导系统。但这些方法都比较麻烦，而且我之前也没有经过测试，不知道究竟能否成功。最后在<a href="https://www.cyberciti.biz/faq/create-a-bootable-windows-10-usb-in-linux/">这里</a>发现，Linux下有一个图形界面工具<code class="language-plaintext highlighter-rouge">WoeUSB</code>用来做这个事情，而不需要手动运行那些底层的命令。因此，我便参考该文的介绍按步就班，成功地安装了新系统。具体步骤如下。</p>
+
+<ol>
+  <li>使用<code class="language-plaintext highlighter-rouge">apt-get</code>安装<code class="language-plaintext highlighter-rouge">WoeUSB</code>依赖的软件包：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>apt-get <span class="nb">install </span>devscripts equivs gdebi-core
+</code></pre></div></div>
+
+<p>其中，</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">devscripts</code>包含了一堆方便维护与管理Debian软件包的脚本。</li>
+  <li><code class="language-plaintext highlighter-rouge">equivs</code>用于创建最小Debian软件包，即只包含软件包依赖关系信息而没有实际的软件。</li>
+  <li><code class="language-plaintext highlighter-rouge">gdebi-core</code>用于对本地deb软件包解决依赖性问题并自动安装相关的包。
+    <ol>
+      <li>使用<code class="language-plaintext highlighter-rouge">git</code>下载<code class="language-plaintext highlighter-rouge">WoeUSB</code>：</li>
+    </ol>
+  </li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/slacka/WoeUSB.git
+</code></pre></div></div>
+
+<ol>
+  <li>进入下载的<code class="language-plaintext highlighter-rouge">WoeUSB</code>文件夹并执行<code class="language-plaintext highlighter-rouge">setup-development-environment.bash</code>：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>WoeUSB
+./setup-development-environment.bash
+</code></pre></div></div>
+
+<ol>
+  <li>使用<code class="language-plaintext highlighter-rouge">mk-build-deps</code>命令创建描述依赖关系的deb包：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>mk-build-deps
+</code></pre></div></div>
+
+<p>执行后，会在当前目录下生成<code class="language-plaintext highlighter-rouge">woeusb-build-deps_3.2.12_all.deb</code>。</p>
+<ol>
+  <li>使用<code class="language-plaintext highlighter-rouge">gdebi</code>命令安装<code class="language-plaintext highlighter-rouge">woeusb-build-deps_3.2.12_all.deb</code>：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>gdebi woeusb-build-deps_3.2.12_all.deb
+</code></pre></div></div>
+
+<p>安装的过程中会自动下载依赖的软件包<code class="language-plaintext highlighter-rouge">libwxbase3.0-dev</code>、<code class="language-plaintext highlighter-rouge">libwxgtk3.0-dev</code>、<code class="language-plaintext highlighter-rouge">wx-common</code>、<code class="language-plaintext highlighter-rouge">wx3.0-headers</code>。</p>
+<ol>
+  <li>执行命令<code class="language-plaintext highlighter-rouge">dpkg-buildpackage</code>生成<code class="language-plaintext highlighter-rouge">WoeUSB</code>的Debian二进制包：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>dpkg-buildpackage <span class="nt">-uc</span> <span class="nt">-b</span>
+</code></pre></div></div>
+
+<p>运行过程中，会对源码进行编译。其中，</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">-uc</code>选项表示不对<code class="language-plaintext highlighter-rouge">.buildinfo</code>与<code class="language-plaintext highlighter-rouge">.changes</code>文件作签名。</li>
+  <li><code class="language-plaintext highlighter-rouge">-b</code>选项表示进行二进制编译。</li>
+</ul>
+
+<p>运行结束后，会在上一层目录生成如下文件：</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">woeusb_3.2.12_amd64.buildinfo</code></li>
+  <li><code class="language-plaintext highlighter-rouge">woeusb_3.2.12_amd64.changes</code></li>
+  <li><code class="language-plaintext highlighter-rouge">woeusb_3.2.12_amd64.deb</code></li>
+  <li><code class="language-plaintext highlighter-rouge">woeusb-dbgsym_3.2.12_amd64.deb</code>
+    <ol>
+      <li>使用<code class="language-plaintext highlighter-rouge">gdebi</code>命令安装上述两个deb包：</li>
+    </ol>
+  </li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">sudo </span>gdebi woeusb_3.2.12_amd64.deb woeusb-dbgsym_3.2.12_amd64.deb
+</code></pre></div></div>
+
+<p>至此，<code class="language-plaintext highlighter-rouge">WoeUSB</code>软件已经编译成功并安装完毕。</p>
+<ol>
+  <li>
+    <p>插入容量至少为8GB的空白U盘，启动<code class="language-plaintext highlighter-rouge">woeusbgui</code>。如下图所示，在打开的窗口中选择已下载好的Windows 10镜象文件，并选中与U盘对应的目标设备。之后点击“Install”，等待直至启动盘制作完成。</p>
+
+    <p><img src="/figures/101087-20190302152533928-1290515742.png" alt="" /></p>
+  </li>
+  <li>
+    <p>从U盘启动，安装Windows 10，大功告成。</p>
+
+    <p><img src="/figures/101087-20190302152635298-698300819.png" alt="" /></p>
+  </li>
+</ol>
+
+<p>##</p>
+
+
+  </div><a class="u-url" href="/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

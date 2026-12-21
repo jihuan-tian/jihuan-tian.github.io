@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Temperature and fan speed monitoring on Linux | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Temperature and fan speed monitoring on Linux" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="To monitor CPU and motherboard temperature as well as fan speed on Linux, we should install the package lm-sensors. After installation, run sensors-detect in sudo mode to find available sensors in the computer and check whether related kernel modules have been loaded for them." />
+<meta property="og:description" content="To monitor CPU and motherboard temperature as well as fan speed on Linux, we should install the package lm-sensors. After installation, run sensors-detect in sudo mode to find available sensors in the computer and check whether related kernel modules have been loaded for them." />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2021-11-24T16:02:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Temperature and fan speed monitoring on Linux" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2021-11-24T16:02:00+08:00","datePublished":"2021-11-24T16:02:00+08:00","description":"To monitor CPU and motherboard temperature as well as fan speed on Linux, we should install the package lm-sensors. After installation, run sensors-detect in sudo mode to find available sensors in the computer and check whether related kernel modules have been loaded for them.","headline":"Temperature and fan speed monitoring on Linux","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html"},"url":"https://jihuan-tian.github.io/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Temperature and fan speed monitoring on Linux</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2021-11-24T16:02:00+08:00" itemprop="datePublished">
+        Wed, Nov 24, W47, 2021 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/monitoring">monitoring</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>To monitor CPU and motherboard temperature as well as fan speed on Linux, we should install the package <code class="language-plaintext highlighter-rouge">lm-sensors</code>. After installation, run <code class="language-plaintext highlighter-rouge">sensors-detect</code> in <code class="language-plaintext highlighter-rouge">sudo</code> mode to find available sensors in the computer and check whether related kernel modules have been loaded for them.</p>
+
+<p>On my computer, after running <code class="language-plaintext highlighter-rouge">sensors-detect</code>, the following message appears.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Now follows a summary of the probes I have just done.
+Just press ENTER to continue: 
+Driver `it87':
+* ISA bus, address 0x290
+Chip `ITE IT8728F Super IO Sensors' (confidence: 9)
+Driver `coretemp':
+* Chip `Intel digital thermal sensor' (confidence: 9)
+To load everything that is needed, add this to /etc/modules:
+#----cut here----
+# Chip drivers
+coretemp
+it87
+#----cut here----
+If you have some drivers built into your kernel, the list above will
+contain too many modules. Skip the appropriate ones!
+</code></pre></div></div>
+
+<p>It can be seen that there are two types of sensors having been found:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">ITE IT8728F Super IO Sensors</code> for temperature monitoring, fan speed monitoring and control</li>
+  <li><code class="language-plaintext highlighter-rouge">Intel digital thermal sensor</code> for CPU temperature monitoring</li>
+</ul>
+
+<p>For <code class="language-plaintext highlighter-rouge">ITE8728</code>, its introduction is as below, according to <a href="http://www.datasheetcafe.com/it8728-datasheet-ite/">here</a>.</p>
+
+<blockquote>
+  <p>The IT8728 is a highly integrated Super I/O using the LowPin Count Interface. It provides the most commonly used legacy Super I/O functionality plus the latest Environment Control initiatives, including H/W Monitor and Fan Speed Controller. The device’s LPC interface complies with Intel “LPC Interface Specification Rev. 1.1”. The IT8728F is ACPI &amp; LANDesk compliant.
+The IT8728F features an enhanced hardware monitor providing three thermal inputs from remote thermal resistors, or thermal diode or diode-connected transistor (2N3904/2N3906). The device employs ITE’s innovative intelligent automatic Fan ON/OFF &amp; speed control functions (SmartGuardian)to protect the system while reducing the system noise and power consumption.The Fan Speed Controller can control up to five fan speeds through five separate 256 steps of Pulse Width Modulation (PWM) output pins and monitor up to five FANs’ Tachometer inputs.</p>
+</blockquote>
+
+<p>Then we use <code class="language-plaintext highlighter-rouge">lsmod</code> to check if the kernel modules <code class="language-plaintext highlighter-rouge">coretemp</code> and<code class="language-plaintext highlighter-rouge"> it87</code> have been loaded. If not, append them to the file <code class="language-plaintext highlighter-rouge">/etc/modules</code>.</p>
+
+<p>Finally, by executing the command <code class="language-plaintext highlighter-rouge">sensors</code>, we get the monitoring status. For <code class="language-plaintext highlighter-rouge">ITE8728</code>, three temperature sensors register 45 °C, 24 °C, 33 °C respectively and the CPU fan speed is 946 rpm. For Intel CPU, it returns the temperature 43 °C for the package as well as 41 °C, 41 °C, 42 °C and 43 °C for the four cores. In addition, the NVIDIA graphics card Geforce GT210 (with the Nouveau driver) has a temperature of 85 °C, while the fan speed cannot be read out.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>it8728-isa-0290
+Adapter: ISA adapter
+in0: +1.04 V (min = +0.00 V, max = +3.06 V)
+in1: +2.05 V (min = +0.00 V, max = +3.06 V)
+in2: +2.95 V (min = +0.00 V, max = +3.06 V)
+in3: +2.88 V (min = +0.00 V, max = +3.06 V)
+in4: +0.04 V (min = +0.00 V, max = +3.06 V)
+in5: +1.01 V (min = +0.00 V, max = +3.06 V)
+in6: +1.54 V (min = +0.00 V, max = +3.06 V)
+3VSB: +3.38 V (min = +0.00 V, max = +6.12 V)
+Vbat: +3.22 V
+fan1: 946 RPM (min = 10 RPM)
+fan2: 0 RPM (min = 0 RPM)
+fan3: 0 RPM (min = 0 RPM)
+fan4: 0 RPM (min = 0 RPM)
+temp1: +45.0°C (low = +127.0°C, high = +127.0°C) sensor = thermistor
+temp2: +24.0°C (low = +127.0°C, high = +127.0°C) sensor = thermistor
+temp3: +33.0°C (low = +127.0°C, high = +127.0°C) sensor = Intel PECI
+intrusion0: ALARM
+nouveau-pci-0100
+Adapter: PCI adapter
+GPU core: +0.90 V (min = +0.85 V, max = +1.05 V)
+fan1: 0 RPM
+temp1: +85.0°C (high = +95.0°C, hyst = +3.0°C)
+(crit = +105.0°C, hyst = +5.0°C)
+(emerg = +135.0°C, hyst = +5.0°C)
+coretemp-isa-0000
+Adapter: ISA adapter
+Package id 0: +43.0°C (high = +74.0°C, crit = +94.0°C)
+Core 0: +41.0°C (high = +74.0°C, crit = +94.0°C)
+Core 1: +41.0°C (high = +74.0°C, crit = +94.0°C)
+Core 2: +42.0°C (high = +74.0°C, crit = +94.0°C)
+Core 3: +43.0°C (high = +74.0°C, crit = +94.0°C)
+</code></pre></div></div>
+
+
+  </div><a class="u-url" href="/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

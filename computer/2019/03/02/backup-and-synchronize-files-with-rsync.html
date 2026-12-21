@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>使用rsync备份与同步文件 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="使用rsync备份与同步文件" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="在数字化时代的今天，随着个人拥有的数据量急剧增加，对其中的重要数据进行备份以保证其安全性、正确性变得越来越重要。同时，由于在公司、实验室、家里、外出等不同环境下往往使用不同的电脑设备（如台式机、笔记本）与存储介质（如移动硬盘、U盘），在多台电脑以及存储介质之间保持数据的同步和一致也成为越来越频繁且麻烦的操作，以至于靠人工辩别与手动操作变得不再可能。因此，能够有一款工具软件能够自动、高效、稳定地完成上述数据备份和同步操作就变得极其必要。以往，我曾使用过Total Commander自带的同步功能以及微软推出的小工具SyncToy，虽然图形化的操作很容易上手，但是性能差强人意。当数据量达到1TB以上时，就会出现程序卡死的情况。因此，它们无法满足我目前的需求。而GNU/Linux下著名的rsync命令以其高性能、可靠性、灵活性，则完全可以胜任这样的工作，而且即使数据量再大也毫无问题。在同步的过程中，rsync通过比较文件内容，仅传输差异部分，因而速度很快。同时，rsync在传输文件时始终都做md5校验，所以非常可靠安全，使用者不用担心文件内容出错的问题。再者，rsync既可以通过不同的外设接口将数据同步至连接到本机的移动存储设备上，也可以经由网络以SSH的方式与其他电脑进行数据交换，因而同步方式非常灵活。接下来，本文对rsync的常用命令行参数与过滤器予以简要介绍。更细节的问题则可以参考使用手册。" />
+<meta property="og:description" content="在数字化时代的今天，随着个人拥有的数据量急剧增加，对其中的重要数据进行备份以保证其安全性、正确性变得越来越重要。同时，由于在公司、实验室、家里、外出等不同环境下往往使用不同的电脑设备（如台式机、笔记本）与存储介质（如移动硬盘、U盘），在多台电脑以及存储介质之间保持数据的同步和一致也成为越来越频繁且麻烦的操作，以至于靠人工辩别与手动操作变得不再可能。因此，能够有一款工具软件能够自动、高效、稳定地完成上述数据备份和同步操作就变得极其必要。以往，我曾使用过Total Commander自带的同步功能以及微软推出的小工具SyncToy，虽然图形化的操作很容易上手，但是性能差强人意。当数据量达到1TB以上时，就会出现程序卡死的情况。因此，它们无法满足我目前的需求。而GNU/Linux下著名的rsync命令以其高性能、可靠性、灵活性，则完全可以胜任这样的工作，而且即使数据量再大也毫无问题。在同步的过程中，rsync通过比较文件内容，仅传输差异部分，因而速度很快。同时，rsync在传输文件时始终都做md5校验，所以非常可靠安全，使用者不用担心文件内容出错的问题。再者，rsync既可以通过不同的外设接口将数据同步至连接到本机的移动存储设备上，也可以经由网络以SSH的方式与其他电脑进行数据交换，因而同步方式非常灵活。接下来，本文对rsync的常用命令行参数与过滤器予以简要介绍。更细节的问题则可以参考使用手册。" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2019-03-02T16:45:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="使用rsync备份与同步文件" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2019-03-02T16:45:00+08:00","datePublished":"2019-03-02T16:45:00+08:00","description":"在数字化时代的今天，随着个人拥有的数据量急剧增加，对其中的重要数据进行备份以保证其安全性、正确性变得越来越重要。同时，由于在公司、实验室、家里、外出等不同环境下往往使用不同的电脑设备（如台式机、笔记本）与存储介质（如移动硬盘、U盘），在多台电脑以及存储介质之间保持数据的同步和一致也成为越来越频繁且麻烦的操作，以至于靠人工辩别与手动操作变得不再可能。因此，能够有一款工具软件能够自动、高效、稳定地完成上述数据备份和同步操作就变得极其必要。以往，我曾使用过Total Commander自带的同步功能以及微软推出的小工具SyncToy，虽然图形化的操作很容易上手，但是性能差强人意。当数据量达到1TB以上时，就会出现程序卡死的情况。因此，它们无法满足我目前的需求。而GNU/Linux下著名的rsync命令以其高性能、可靠性、灵活性，则完全可以胜任这样的工作，而且即使数据量再大也毫无问题。在同步的过程中，rsync通过比较文件内容，仅传输差异部分，因而速度很快。同时，rsync在传输文件时始终都做md5校验，所以非常可靠安全，使用者不用担心文件内容出错的问题。再者，rsync既可以通过不同的外设接口将数据同步至连接到本机的移动存储设备上，也可以经由网络以SSH的方式与其他电脑进行数据交换，因而同步方式非常灵活。接下来，本文对rsync的常用命令行参数与过滤器予以简要介绍。更细节的问题则可以参考使用手册。","headline":"使用rsync备份与同步文件","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html"},"url":"https://jihuan-tian.github.io/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">使用rsync备份与同步文件</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2019-03-02T16:45:00+08:00" itemprop="datePublished">
+        Sat, Mar 2, W08, 2019 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/rsync">rsync</a>
+          
+            <a href="/tags/command">command</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <p>在数字化时代的今天，随着个人拥有的数据量急剧增加，对其中的重要数据进行备份以保证其安全性、正确性变得越来越重要。同时，由于在公司、实验室、家里、外出等不同环境下往往使用不同的电脑设备（如台式机、笔记本）与存储介质（如移动硬盘、U盘），在多台电脑以及存储介质之间保持数据的同步和一致也成为越来越频繁且麻烦的操作，以至于靠人工辩别与手动操作变得不再可能。因此，能够有一款工具软件能够自动、高效、稳定地完成上述数据备份和同步操作就变得极其必要。以往，我曾使用过Total Commander自带的同步功能以及微软推出的小工具SyncToy，虽然图形化的操作很容易上手，但是性能差强人意。当数据量达到1TB以上时，就会出现程序卡死的情况。因此，它们无法满足我目前的需求。而GNU/Linux下著名的<code class="language-plaintext highlighter-rouge">rsync</code>命令以其高性能、可靠性、灵活性，则完全可以胜任这样的工作，而且即使数据量再大也毫无问题。在同步的过程中，<code class="language-plaintext highlighter-rouge">rsync</code>通过比较文件内容，仅传输差异部分，因而速度很快。同时，<code class="language-plaintext highlighter-rouge">rsync</code>在传输文件时始终都做md5校验，所以非常可靠安全，使用者不用担心文件内容出错的问题。再者，<code class="language-plaintext highlighter-rouge">rsync</code>既可以通过不同的外设接口将数据同步至连接到本机的移动存储设备上，也可以经由网络以SSH的方式与其他电脑进行数据交换，因而同步方式非常灵活。接下来，本文对<code class="language-plaintext highlighter-rouge">rsync</code>的常用命令行参数与过滤器予以简要介绍。更细节的问题则可以参考使用手册。</p>
+
+<h2 id="常用命令行参数">常用命令行参数</h2>
+
+<ul>
+  <li>-r, –recursive: 递归同步目录。</li>
+  <li>-t, –times: 保留文件修改时间。</li>
+  <li>-l, –links: 拷贝符号链接。默认情况下，rsync对符号链接不作任何处理。要想拷贝它们，就需要此选项。同时，由于被同步的整个文件树在不同电脑上所在的绝对路径会有不同，所以建议基于相对路径创建软符号链接。这样一来，只要保证目录树本身的结构不变，软符号链接在不同的电脑上均有效。</li>
+  <li>-v, –verbose: 在执行备份、同步的过程中显示详细信息。</li>
+  <li>-z, –compress: 传输文件的过程中压缩数据。当通过网络在两台电脑间直接同步数据时，最好将该选项加上。</li>
+  <li>-u, –update: 跳过在目的端较新的文件。这样一来，该文件就不会被来源端的同名文件覆盖。或者当来源端没有该文件时，该文件亦不会被删除。这对于在两台或者多台电脑上分别创建了一些新文件然后需要将其统一合并的情况非常有用。</li>
+  <li>–delete: 删除存在于目的端但不在来源端的文件。该选项可与-u, –update一起使用。</li>
+  <li>-i, –itemize-change: 输出文件改动汇总报告。</li>
+  <li>–exclude: 定义一条文件排除规则。命令行上可以出现多个该选项。</li>
+  <li>–exclude-from=FILE:指定从配置文件FILE读取排除规则。</li>
+  <li>–include: 定义一条文件包含规则。命令行上可以出现多个该选项。</li>
+  <li>–include-from=FILE:指定从配置文件FILE读取包含规则。</li>
+  <li>-n, –dry-run: 只输出将要进行的具体的同步操作而不实际执行。</li>
+</ul>
+
+<h2 id="过滤器">过滤器</h2>
+
+<p>可以在配置文件中或者直接在命令行上定义一组文件名匹配过滤规则，用于包含和排除需要同步的文件。对于每一个待同步的文件，第一个被匹配的规则生效。如果没有遇到任何匹配，则该文件被默认包含在同步操作中。</p>
+
+<h3 id="过滤器规则格式">过滤器规则格式</h3>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>RULE [PATTERN_OR_FILENAME]
+RULE,MODIFIERS [PATTERN_OR_FILENAME]
+</code></pre></div></div>
+
+<h3 id="过滤器规则前缀">过滤器规则前缀</h3>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>exclude, - specifies an exclude pattern.
+include, + specifies an include pattern.
+merge, . specifies a merge-file to read for more rules.
+dir-merge, : specifies a per-directory merge-file.
+hide, H specifies a pattern for hiding files from the transfer.
+show, S files that match the pattern are not hidden.
+protect, P specifies a pattern for protecting files from deletion.
+risk, R files that match the pattern are not protected.
+clear, ! clears the current include/exclude list (takes no arg)
+</code></pre></div></div>
+
+<h3 id="在配置文件中指定过滤器">在配置文件中指定过滤器</h3>
+
+<ul>
+  <li>空白行被忽略。</li>
+  <li><code class="language-plaintext highlighter-rouge">#</code>用于注释行。</li>
+  <li>每一行为一条规则。</li>
+</ul>
+
+<p>之后在rsync命令行上使用–exclude-from或–include-from选项，加载配置文件。</p>
+
+<h3 id="在命令行指定过滤器">在命令行指定过滤器</h3>
+
+<ul>
+  <li>每一个<code class="language-plaintext highlighter-rouge">--include</code>或<code class="language-plaintext highlighter-rouge">--exclude</code>选项只能定义一条规则，但是可以定义多个。</li>
+  <li>只支持include、exclude和clear三种规则。</li>
+</ul>
+
+<h3 id="模式匹配">模式匹配</h3>
+
+<ul>
+  <li>模式不包含任何前缀：可以匹配被遍历文件树的任何位置。</li>
+  <li>模式以<code class="language-plaintext highlighter-rouge">/</code>开头：从待传输文件树的根目录开始匹配。</li>
+  <li>模式以<code class="language-plaintext highlighter-rouge">/</code>结尾：仅匹配文件夹，而不匹配普通文件、符号链接或设备文件。</li>
+  <li>
+    <p>模式可以包含<code class="language-plaintext highlighter-rouge">*</code>、<code class="language-plaintext highlighter-rouge">?</code>、<code class="language-plaintext highlighter-rouge">[</code>通配符。</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">*</code>可以匹配除了<code class="language-plaintext highlighter-rouge">/</code>之外的任何路径名。</li>
+      <li><code class="language-plaintext highlighter-rouge">**</code>可以匹配任何路径名，包括<code class="language-plaintext highlighter-rouge">/</code>。</li>
+      <li><code class="language-plaintext highlighter-rouge">？</code>可以匹配除了<code class="language-plaintext highlighter-rouge">/</code>之外的任何单个字符。</li>
+      <li><code class="language-plaintext highlighter-rouge">[</code>用于定义字符集，如<code class="language-plaintext highlighter-rouge">[a-z]</code>。</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="修饰符">修饰符</h3>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">/</code>: 用于指定使用操作系统绝对路径匹配。</li>
+  <li><code class="language-plaintext highlighter-rouge">!</code>: 当模式不匹配时规则生效，即对原规则逻辑取反。</li>
+</ul>
+
+<h3 id="注意与说明">注意与说明</h3>
+
+<ul>
+  <li>如果父文件夹未被包括在同步文件列表内的话，其所包含的文件与子文件夹也不会被同步。</li>
+  <li>当模式字符串中用到了通配符时，若需要写出某个通配符所代表的原字符，便需要使用反斜线转义。如果在模式字符串中只用到通配符的原义字符，则无需反斜线转义。</li>
+</ul>
+
+
+  </div><a class="u-url" href="/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>

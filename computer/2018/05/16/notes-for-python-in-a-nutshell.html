@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Notes for “Python in a Nutshell” | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="Notes for “Python in a Nutshell”" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="Introduction to Python" />
+<meta property="og:description" content="Introduction to Python" />
+<link rel="canonical" href="https://jihuan-tian.github.io/computer/2018/05/16/notes-for-python-in-a-nutshell.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/computer/2018/05/16/notes-for-python-in-a-nutshell.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2018-05-16T10:26:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Notes for “Python in a Nutshell”" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2018-05-16T10:26:00+08:00","datePublished":"2018-05-16T10:26:00+08:00","description":"Introduction to Python","headline":"Notes for “Python in a Nutshell”","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/computer/2018/05/16/notes-for-python-in-a-nutshell.html"},"url":"https://jihuan-tian.github.io/computer/2018/05/16/notes-for-python-in-a-nutshell.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+    <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/SVG"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/noUndefined.js", "TeX/AMScd.js"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      skipTags: ["script","noscript","style","textarea","pre","code"],
+      processEscapes: true,
+      processEnvironments: true,
+      preview: "TeX"
+    },
+    TeX: {
+      Macros: {
+        intd: "\\,{\\rm d}",
+        diff: "{\\rm d}",
+        Diff: "{\\rm D}",
+        pdiff: "\\partial",
+        DD: ["\\frac{\\diff}{\\diff #2}\\left( #1 \\right)", 2],
+        Dd: ["\\frac{\\diff #1}{\\diff #2}", 2],
+        PD: ["\\frac{\\pdiff}{\\pdiff #2}\\left( #1 \\right)", 2],
+        Pd: ["\\frac{\\pdiff #1}{\\pdiff #2}", 2],
+        rme: "{\\rm e}",
+        rmi: "{\\rm i}",
+        rmj: "{\\rm j}",
+        vect: ["\\boldsymbol{#1}", 1],
+        phs: ["\\dot{#1}", 1],
+        phsvect: ["\\boldsymbol{\\dot{#1}}", 1],
+        dform: ["\\overset{\\rightharpoonup}{\\boldsymbol{#1}}", 1],
+        cochain: ["\\overset{\\rightharpoonup}{#1}", 1],
+        bigabs: ["\\bigg\\lvert#1\\bigg\\rvert", 1],
+        Abs: ["\\big\\lvert#1\\big\\rvert", 1],
+        abs: ["\\lvert#1\\rvert", 1],
+        bignorm: ["\\bigg\\lVert#1\\bigg\\rVert", 1],
+        Norm: ["\\big\\lVert#1\\big\\rVert", 1],
+        norm: ["\\lVert#1\\rVert", 1],
+        normvect: "\\vect{n}",
+        ouset: ["\\overset{#3}{\\underset{#2}{#1}}", 3],
+        cscript: ["\\;\\; #1", 1],
+        suchthat: "\\textit{S.T. }",
+        prefstar: "\\ast",
+        restrict: "\\big\\vert",
+        sgn: "{\\rm sgn}",
+        erf: "{\\rm erf}",
+        Bd: "{\\rm Bd}",
+        Int: "{\\rm Int}",
+        dim: "{\\rm dim}",
+        rank: "{\\rm rank}",
+        range: "{\\rm range}",
+        divergence: "{\\rm div}",
+        curl: "{\\rm curl}",
+        grad: "{\\rm grad}",
+        tr: "{\\rm tr}",
+        lhs: "{\\rm LHS}",
+        rhs: "{\\rm RHS}",
+        span: "{\\rm span}",
+        diag: "{\\rm diag}",
+        argmin: "{\\rm argmin}",
+        argmax: "{\\rm argmax}",
+        esssup: "{\\rm esssup}",
+        essinf: "{\\rm essinf}",
+        kernel: "{\\rm ker}",
+        image: "{\\rm Im}",
+        diam: "{\\rm diam}",
+        dist: "{\\rm dist}",
+        const: "{\\rm const}",
+        real: "{\\rm Re}",
+        imag: "{\\rm Imag}"
+      },
+      equationNumbers: { autoNumber: "AMS" }
+    }
+  });
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+
+  
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">Notes for &quot;Python in a Nutshell&quot;</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2018-05-16T10:26:00+08:00" itemprop="datePublished">
+        Wed, May 16, W20, 2018 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/computer">Computer</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/python">python</a>
+          
+        
+      </time></p>
+  </header>
+
+  <div class="post-content e-content" itemprop="articleBody">
+    <h1 id="introduction-to-python">Introduction to Python</h1>
+
+<ul>
+  <li>Wrap C/C++ libraries into Python via Cython and CFFI.</li>
+  <li>
+    <p>Python implementations for production quality:</p>
+
+    <ul>
+      <li>
+        <p>CPython (Classic Python)</p>
+
+        <ul>
+          <li>Implemented in C</li>
+          <li>Python Software Foundation License V2, compatible with GPL, proprietary, free, BSD/Apache/MIT.</li>
+        </ul>
+      </li>
+      <li>Jython: on JVM</li>
+      <li>IronPython: support for .NET</li>
+      <li>PyPy: generate native machine code “just in time” when running the program. Thus it has substantial advantages in speed and memory management.</li>
+      <li>Pyston</li>
+    </ul>
+  </li>
+  <li>
+    <p>IPython</p>
+
+    <ul>
+      <li>It enhances the standard CPython with more powerful and convenient interactive use.</li>
+      <li>Abbreviated function call syntax.</li>
+      <li>magics</li>
+      <li>shell escapes</li>
+      <li>Use ? to query object’s documentation.</li>
+      <li>IPython Notebook now renamed as the Jupyter Notebook.</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Anaconda distribution</strong></p>
+
+    <ul>
+      <li>It includes enormous number of preconfigured and tested modules.</li>
+      <li>It contains all the dependencies.</li>
+    </ul>
+  </li>
+  <li>Nuitka: a compiler which converts Python to C++.</li>
+</ul>
+
+<h1 id="the-python-language">The Python Language</h1>
+
+<h2 id="lexical-structure">Lexical structure</h2>
+
+<ul>
+  <li>Python statements don’t need ; to terminate.</li>
+  <li>line continuation symbol: **.</li>
+  <li>Blocks are defined via indentation. Use white space to indent instead of TAB.</li>
+  <li>
+    <p>Language structure</p>
+
+    <ul>
+      <li>
+        <p>Tokens</p>
+
+        <ul>
+          <li>Identifiers: specify the name of a variable, function, class, module etc.</li>
+          <li>Keywords</li>
+          <li>Operators</li>
+          <li>Delimiters</li>
+          <li>Literals</li>
+        </ul>
+      </li>
+      <li>
+        <p>Statements</p>
+
+        <ul>
+          <li>Simple statements</li>
+          <li>Compound statements (as a block)</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="data-types">Data types</h2>
+
+<ul>
+  <li>
+    <p>Numbers</p>
+
+    <ul>
+      <li>
+        <p>Integers</p>
+
+        <ul>
+          <li>Decimal literal (no prefix): <code class="language-plaintext highlighter-rouge">1, 2, 3</code></li>
+          <li>Binary literal (<em>0b</em> prefix): <code class="language-plaintext highlighter-rouge">0b01001</code></li>
+          <li>Octal literal (<em>0o</em> prefix): <code class="language-plaintext highlighter-rouge">0o13</code></li>
+          <li>Hexadecimal literal (<em>0x</em> prefix): <code class="language-plaintext highlighter-rouge">0x17</code></li>
+        </ul>
+      </li>
+      <li>Floating point numbers</li>
+      <li>Complex numbers: use \(j\) as the imaginary unit.</li>
+    </ul>
+  </li>
+  <li>
+    <p>Sequences</p>
+
+    <ul>
+      <li>
+        <p>Iterable concept (an abstract higher level than sequences)</p>
+
+        <ul>
+          <li>All sequence types in Python are iterables, which represent linear data structure as the concepts commonly used in C++ generic programming.</li>
+          <li>An iterable is bounded, due to the limited computer memory.</li>
+        </ul>
+      </li>
+      <li>Except string type, sequences in Python are neither simple arrays as in C, nor template-based containers which can include only one type of data as in C++. They are generic containers which can include any type of data.</li>
+      <li>
+        <p>Strings</p>
+
+        <ul>
+          <li>A string in Python is a sequence of byte objects.</li>
+          <li>A string is an immutable sequence.</li>
+          <li>Triple-quoted string: a whole paragraph of strings can be directly quoted without the need of a line-continuation symbol **. This is the so-called “here-document” in Bash.</li>
+          <li>
+            <p>Raw string</p>
+
+            <ul>
+              <li>Starts with <em>r</em> or <em>R</em>.</li>
+              <li>Escape characters are not interpreted.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>
+        <p>Tuples</p>
+
+        <ul>
+          <li>A tuple is an <strong>immutable ordered</strong> sequence of items.</li>
+          <li>Tuple literal with only one item needs a trailing comma.</li>
+          <li>Use parentheses to wrap a tuple literal.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">()</span>                    <span class="c1"># Empty tuple literal
+</span><span class="p">(</span><span class="mi">1</span><span class="p">,)</span>                  <span class="c1"># Singleton tuple literal
+</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="sh">'</span><span class="s">good</span><span class="sh">'</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>        <span class="c1"># Normal tuple literal
+</span><span class="nf">tuple</span><span class="p">()</span>               <span class="c1"># Create an empty tuple.
+</span><span class="nf">tuple</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>       <span class="c1"># Create a tuple from an iterable.
+</span><span class="nf">tuple</span><span class="p">(</span><span class="sh">'</span><span class="s">hello</span><span class="sh">'</span><span class="p">)</span>        <span class="c1"># Create a tuple from a string sequence, which is also an iterable.
+</span></code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Lists</p>
+
+    <ul>
+      <li>A list is a <strong>mutable ordered</strong> sequence of items.</li>
+      <li>A singleton list literal does <strong>not</strong> need a trailing comma.</li>
+      <li>Use brackets to wrap a list literal.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="sh">'</span><span class="s">a</span><span class="sh">'</span><span class="p">,</span> <span class="mi">5</span><span class="p">]</span>           <span class="c1"># Normal list literal
+</span><span class="p">[</span><span class="mi">100</span><span class="p">]</span>                 <span class="c1"># Singleton list literal
+</span><span class="p">[]</span>                    <span class="c1"># Empty list literal
+</span><span class="nf">list</span><span class="p">()</span>                <span class="c1"># Create an empty list.
+</span><span class="nf">list</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>        <span class="c1"># Create a list from an iterable.
+</span><span class="nf">list</span><span class="p">(</span><span class="sh">'</span><span class="s">hello</span><span class="sh">'</span><span class="p">)</span>         <span class="c1"># Create a list from a string sequence, which is also an iterable.
+</span></code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Sets</p>
+
+    <ul>
+      <li><strong>Unordered</strong> collections of <strong>unique</strong> items. This is consistent with the <strong>set</strong> concept in mathematics.</li>
+      <li>
+        <p>Two types of sets in Python</p>
+
+        <ul>
+          <li>
+            <p>set (non-frozen set)</p>
+
+            <ul>
+              <li>Mutable</li>
+              <li>Not hashable</li>
+              <li>frozenset can be an element of a set.</li>
+            </ul>
+          </li>
+          <li>
+            <p>frozenset</p>
+
+            <ul>
+              <li>Immutable</li>
+              <li>Hashable</li>
+              <li>frozenset can be an element of a frozenset.</li>
+            </ul>
+          </li>
+        </ul>
+      </li>
+      <li>Use braces to wrap a set literal.</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="mi">5</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="sh">'</span><span class="s">hello</span><span class="sh">'</span><span class="p">}</span>
+<span class="p">{</span><span class="mi">10</span><span class="p">}</span>
+<span class="c1"># {}: Empty set literal is invalid.
+</span><span class="nf">set</span><span class="p">()</span>                       <span class="c1"># Create an empty set from an iterable.
+</span><span class="nf">set</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>               <span class="c1"># Create a set from an iterable.
+</span><span class="nf">frozenset</span><span class="p">()</span>                 <span class="c1"># Create an empty frozenset from an iterable.
+</span><span class="nf">frozenset</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>         <span class="c1"># Create a frozenset from an iterable.
+</span></code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Dictionaries</p>
+
+    <ul>
+      <li>
+        <p>The concept of <strong>mapping</strong></p>
+
+        <ul>
+          <li>Key-value pair</li>
+          <li>Mutable</li>
+          <li>Unordered</li>
+        </ul>
+      </li>
+      <li>A collection of key/value pairs.</li>
+      <li>
+        <p>Keys in a dictionary</p>
+
+        <ul>
+          <li>Can be different types</li>
+          <li>Hashable (therefore, a frozenset can be the data structure for keys in a dictionary.)</li>
+        </ul>
+      </li>
+      <li>
+        <p>Values in a dictionary</p>
+
+        <ul>
+          <li>Can be different types</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">Mary</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">gender</span><span class="sh">'</span><span class="p">:</span><span class="mi">60</span><span class="p">}</span>    <span class="c1"># Normal dictionary literal
+</span><span class="p">{}</span>                              <span class="c1"># Empty dictionary literal
+</span><span class="nf">dict</span><span class="p">()</span>                          <span class="c1"># Empty dictionary
+</span><span class="nf">dict</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="sh">'</span><span class="s">Mary</span><span class="sh">'</span><span class="p">,</span> <span class="n">gender</span><span class="o">=</span><span class="mi">60</span><span class="p">)</span>
+<span class="nf">dict</span><span class="p">([(</span><span class="sh">'</span><span class="s">name</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">Mary</span><span class="sh">'</span><span class="p">),</span> <span class="p">(</span><span class="sh">'</span><span class="s">gender</span><span class="sh">'</span><span class="p">,</span> <span class="mi">60</span><span class="p">)])</span>    <span class="c1"># Dictionary constructed from a list of tuples.
+</span><span class="nb">dict</span><span class="p">.</span><span class="nf">fromkeys</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">value</span><span class="p">)</span>
+</code></pre></div></div>
+
+<ul>
+  <li>None: a null object.</li>
+  <li>
+    <p>Callables: functions</p>
+
+    <ul>
+      <li>Built-in functions</li>
+      <li>User-defined functions</li>
+      <li>Types: which can be considered as the constructor of a class.</li>
+      <li>Methods</li>
+    </ul>
+  </li>
+  <li>Boolean</li>
+</ul>
+
+<h2 id="sequence-operations">Sequence operations</h2>
+
+<h3 id="sequences-in-general">Sequences in general</h3>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">len</code>:to get the length of any container.</li>
+  <li><code class="language-plaintext highlighter-rouge">max</code></li>
+  <li><code class="language-plaintext highlighter-rouge">min</code></li>
+  <li><code class="language-plaintext highlighter-rouge">sum</code></li>
+  <li><code class="language-plaintext highlighter-rouge">+</code>: the operators for concatenation of two sequences.</li>
+  <li><code class="language-plaintext highlighter-rouge">S * n</code>: a sequence multiplied by an integer, then the result sequence is the concatenation of n copies of S.</li>
+  <li><code class="language-plaintext highlighter-rouge">x in S</code>: test if the element x is in the sequence S.</li>
+  <li>
+    <p>Sequence slicing</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">S[i:j]</code>: N.B. the element <code class="language-plaintext highlighter-rouge">S[j]</code> is excluded.</li>
+      <li><code class="language-plaintext highlighter-rouge">S[i:j:k]</code>: i is the starting index, j is the pass-the-end index, k is the stride.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="lists">Lists</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">x</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]</span>
+<span class="k">del</span> <span class="n">x</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span>                <span class="c1"># Delete the 2nd element from x.
+</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">3</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>             <span class="c1"># Delete the 3rd element from x.
+</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">:</span><span class="mi">2</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="sh">'</span><span class="s">a</span><span class="sh">'</span><span class="p">,</span><span class="sh">'</span><span class="s">b</span><span class="sh">'</span><span class="p">]</span>      <span class="c1"># Insert a list ['a', 'b'] before the 2nd element.
+</span></code></pre></div></div>
+
+<h2 id="set-operations">Set operations</h2>
+
+<ul>
+  <li>Test membership: <code class="language-plaintext highlighter-rouge">k in S</code></li>
+  <li>
+    <p>Set methods</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">S.copy()</code>: shallow copy of a set.</li>
+      <li>
+        <p>Common set operations</p>
+
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">S1.intersection(S2)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">S1.union(S2)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">S1.difference(S2)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">S1.symmetric_difference(S2)</code>: \(\{x \vert x \notin S1 \cap S2\}\)</li>
+          <li><code class="language-plaintext highlighter-rouge">S1.issubset(S2)</code></li>
+          <li><code class="language-plaintext highlighter-rouge">S1.issuperset(S2)</code></li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="dictionary-operations">Dictionary operations</h2>
+
+<ul>
+  <li>Test membership: <code class="language-plaintext highlighter-rouge">k in D</code></li>
+  <li>
+    <p>Indexing a dictionary</p>
+
+    <ul>
+      <li>Use key as the index</li>
+    </ul>
+  </li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">d</span> <span class="o">=</span> <span class="p">{</span><span class="sh">'</span><span class="s">1</span><span class="sh">'</span><span class="p">:</span> <span class="sh">'</span><span class="s">hello</span><span class="sh">'</span><span class="p">,</span> <span class="sh">'</span><span class="s">2</span><span class="sh">'</span><span class="p">:</span><span class="sh">'</span><span class="s">world</span><span class="sh">'</span><span class="p">}</span>
+<span class="n">d</span><span class="p">[</span><span class="sh">'</span><span class="s">1</span><span class="sh">'</span><span class="p">]</span>
+<span class="n">d</span><span class="p">[</span><span class="sh">'</span><span class="s">2</span><span class="sh">'</span><span class="p">]</span>
+</code></pre></div></div>
+
+<ul>
+  <li>
+    <p>Dictionary methods</p>
+
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">D.copy()</code>: shall copy of a dictionary.</li>
+      <li><code class="language-plaintext highlighter-rouge">D.get(k)</code>: get the value corresponding to the key k.</li>
+      <li><code class="language-plaintext highlighter-rouge">D.items()</code>: returns an iterable of type <code class="language-plaintext highlighter-rouge">dict_items</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">D.keys()</code>: returns an iterable of type <code class="language-plaintext highlighter-rouge">dict_keys</code>.</li>
+      <li><code class="language-plaintext highlighter-rouge">D.values()</code>: returns an iterable of type <code class="language-plaintext highlighter-rouge">dict_values</code>.</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="control-flow-statements">Control flow statements</h2>
+
+<h3 id="if-statement"><code class="language-plaintext highlighter-rouge">if</code> statement</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">if</span> <span class="n">predicate</span><span class="p">:</span>
+   <span class="n">statement</span>
+<span class="k">elif</span> <span class="n">predicate</span><span class="p">:</span>
+   <span class="n">statement</span>
+<span class="bp">...</span>
+<span class="k">else</span><span class="p">:</span>
+   <span class="n">statement</span>
+</code></pre></div></div>
+
+<h3 id="while-statement"><code class="language-plaintext highlighter-rouge">while</code> statement</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">while</span> <span class="n">expression</span><span class="p">:</span>
+   <span class="n">statement</span>
+   <span class="bp">...</span>
+</code></pre></div></div>
+
+<h3 id="for-statement"><code class="language-plaintext highlighter-rouge">for</code> statement</h3>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># General form.
+</span><span class="k">for</span> <span class="n">element</span> <span class="ow">in</span> <span class="n">iterable</span><span class="p">:</span>
+    <span class="n">statement</span>
+    <span class="bp">...</span>
+    
+<span class="c1"># Accept multiple values by unpacking the assignment.
+</span><span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">dict_items</span><span class="p">:</span>
+    <span class="n">statement</span>
+    <span class="bp">...</span>
+</code></pre></div></div>
+
+<h4 id="the-usage-of-iterator-in-a-for-loop">The usage of iterator in a for loop</h4>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># The equivalent formulation of the for loop using iterator.
+# iter returns the iteration before the first item in the linear data.
+</span><span class="n">current_iter</span> <span class="o">=</span> <span class="nf">iter</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
+<span class="k">while</span> <span class="bp">True</span><span class="p">:</span>
+    <span class="c1"># N.B. next first move the iterator to the next, then returns the object the iterator points to. When the iterator passes then end of the linear data, an exception StopIteration is raised.
+</span>    <span class="k">try</span><span class="p">:</span> <span class="n">current_object</span> <span class="o">=</span> <span class="nf">next</span><span class="p">(</span><span class="n">current_iter</span><span class="p">)</span>
+    <span class="k">except</span> <span class="nb">StopIteration</span><span class="p">:</span> <span class="k">break</span>
+    
+    <span class="nf">print</span><span class="p">(</span><span class="n">current_object</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h4 id="the-usage-of-range-in-a-for-loop">The usage of range in a for loop</h4>
+
+<p>range(start, stop, stride): the generated range does not include <strong>stop</strong>.</p>
+
+<p>In v3, <code class="language-plaintext highlighter-rouge">range</code> returns an object similar to <code class="language-plaintext highlighter-rouge">xrange</code> in v2. Therefore, to obtain a normal list, the <code class="language-plaintext highlighter-rouge">list</code> function should be called:</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># Generate a normal list from a range.
+</span><span class="nf">list</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+</code></pre></div></div>
+
+<h4 id="list-comprehension">List comprehension</h4>
+
+<p>It is used for generating a list by iterating through a list and performing some operations if some condition is satisfied.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">my_list</span> <span class="o">=</span> <span class="nf">list</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+<span class="nf">print</span><span class="p">([</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">my_list</span><span class="p">])</span>
+<span class="nf">print</span><span class="p">([</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">my_list</span> <span class="k">if</span> <span class="n">x</span> <span class="o">&gt;=</span> <span class="mi">5</span><span class="p">])</span>
+<span class="n">my_list_of_sublists</span> <span class="o">=</span> <span class="p">[</span><span class="nf">list</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">)),</span> <span class="nf">list</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">11</span><span class="p">)),</span> <span class="nf">list</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">16</span><span class="p">))]</span>
+<span class="nf">print</span><span class="p">([</span><span class="n">x</span> <span class="o">+</span> <span class="mi">1</span> <span class="k">for</span> <span class="n">sublist</span> <span class="ow">in</span> <span class="n">my_list_of_sublists</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">sublist</span><span class="p">])</span>
+</code></pre></div></div>
+
+<h4 id="set-comprehension">Set comprehension</h4>
+
+<p>Similar as the list comprehension, but use bracket to wrap the resulting set.</p>
+
+<h4 id="dictionary-comprehension">Dictionary comprehension</h4>
+
+<p>Similar as the set comprehension, but the returned element should be a pair.</p>
+
+<h2 id="functions">Functions</h2>
+
+<ul>
+  <li>Functions are objects in Python.</li>
+</ul>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">def</span> <span class="nf">function_name</span><span class="p">(</span><span class="n">parameters</span><span class="p">):</span>
+    <span class="n">function</span> <span class="n">body</span>
+    <span class="bp">...</span>
+</code></pre></div></div>
+
+<h3 id="parameters">Parameters</h3>
+
+<ul>
+  <li>The names of parameters exist in the function’s local namespace.</li>
+  <li>
+    <p>Types of parameters</p>
+
+    <ul>
+      <li>Positional parameters: mandatory parameters.</li>
+      <li>
+        <p>Named parameters: optional parameters.</p>
+
+        <ul>
+          <li>Declaration in the function signature: <code class="language-plaintext highlighter-rouge">identifier = expression</code></li>
+          <li>The default value assigned to a named parameter is only initialized <strong>once</strong> in a Python program.</li>
+          <li>If the default value assigned to a named parameter is a mutable, its value can be changed inside the function body.</li>
+        </ul>
+      </li>
+      <li>
+        <p>Special forms</p>
+
+        <ul>
+          <li><code class="language-plaintext highlighter-rouge">*args</code>: it is used to collect any extra positional arguments into a tuple.</li>
+          <li><code class="language-plaintext highlighter-rouge">**kwds</code>: it is used to collect any extras named arguments into a dictionary.</li>
+        </ul>
+      </li>
+      <li>
+        <p>Keyword-only parameters (V3)</p>
+
+        <ul>
+          <li>When the function is called, keyword-only parameters must appear in the form of “identifier = expression”, otherwise they should not appear.</li>
+          <li>They come between <code class="language-plaintext highlighter-rouge">*args</code> and <code class="language-plaintext highlighter-rouge">**kwds</code>. If there is no <code class="language-plaintext highlighter-rouge">*args</code>, a <code class="language-plaintext highlighter-rouge">*</code> should be used as a placeholder.</li>
+          <li>They can be specified in the parameter list with or without a default value. Then, the former is mandatory parameters and the latter is an optional parameters.</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="attributes-of-function-objects">Attributes of function objects</h3>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">__name__</code>: identifier stringed the function name.</li>
+  <li><code class="language-plaintext highlighter-rouge">__defaults__</code>: a tuple of the optional parameters, if there are any.</li>
+  <li><code class="language-plaintext highlighter-rouge">__doc__</code>: docstring of the function. Use triple-quotation for the docstring.</li>
+</ul>
+
+<h3 id="namespaces">Namespaces</h3>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">global</code>: it is used to declare a name to be used is in the global name space.</li>
+  <li><code class="language-plaintext highlighter-rouge">nonlocal</code> (v3 only): it is used to declare a name to be searched in the lexical scope.</li>
+  <li>Nested function can access values from outer local variables, which is known as a closure. In this way, a function can be dynamically constructed depending on some variables.</li>
+</ul>
+
+<h3 id="lambda-expressions">Lambda expressions</h3>
+
+<p>It is useful for creating a simple function on-the-fly.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">lambda</span> <span class="n">parameters</span><span class="p">:</span> <span class="n">expression</span>
+</code></pre></div></div>
+
+<h3 id="recursion">Recursion</h3>
+
+<p>Python dose not implement the tail-recursion as in List or Scheme.</p>
+
+
+  </div><a class="u-url" href="/computer/2018/05/16/notes-for-python-in-a-nutshell.html" hidden></a>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>
