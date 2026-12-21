@@ -1,0 +1,58 @@
+---
+layout: post
+title: 使用TP-LINK双频5G网卡WDN5200与自动加载驱动
+date: 2021-11-22 05:57
+categories: [computer]
+tags: [rtl8821cu,network]
+mathjax: false
+slug: tplink-wdn5200-dual-band-nic-and-autoload-driver
+---
+
+我购买了TP-LINK双频5G无线网卡[WDN5200](https://www.tp-link.com.cn/product_741.html)，需要在Linux系统上为其安装驱动[rtl8821cu](https://github.com/brektrou/rtl8821CU)。下载源码完成编译后，驱动模块8821cu.ko默认的安装位置为：
+
+```text
+/lib/modules/4.19.0-12-amd64/kernel/drivers/net/wireless/8821cu.ko 
+```
+
+当然，最好还是将其放在如下的目录中：
+
+```text
+/lib/modules/4.19.0-12-amd64/kernel/drivers/net/wireless/realtek/rtl8821cu/
+```
+
+接下来，可按如下步骤使用该网卡。
+
+1. 插入USB无线网卡。
+2. 在命令行终端执行`lsusb`命令，在其输出的信息中找到与网卡对应的vendor ID与product ID。
+
+   
+
+```text
+$ lsusb | grep -i realtek
+Bus 004 Device 009: ID 0bda:c811 Realtek Semiconductor Corp.
+```
+
+3. 由于插入USB无线网卡后，Linux系统默认会将其识别为外部存储设备，所以需要在`sudo`模式下执行`usb_modeswitch`，将USB无线网卡弹出（eject）。之后，就可以正常使用无线网卡了。
+
+   
+
+```bash
+$ sudo usb_modeswitch -KW -v 0bda -p c811
+```
+
+   `usb_modeswitch`的参数含义为：
+
+   - `-K`：Apply the standard SCSI sequence of "Allow Medium Removal" and "Eject".
+   - `-W`：Print all settings before running and show libusb debug messages
+   - `-v`：vendor ID
+   - `-p`：product ID
+4. 上述手动弹出USB的操作可以通过加入`usb_modeswitch`规则而实现自动化。打开文件`/lib/udev/rules.d/40-usb_modeswitch.rules`。在其最后一行`LABEL="modeswitch_rules_end"`之前加入如下内容即可。
+
+   
+
+```conf
+# Realtek rtl8821cu wifi USB.
+ATTR{idVendor}=="0bda", ATTR{idProduct}=="c811", RUN+="usb_modeswitch -K -v 0bda -p c811"
+```
+
+{{ "2021-11-22-使用TP-LINK双频5G网卡WDN5200与自动加载驱动" | backlink }}
