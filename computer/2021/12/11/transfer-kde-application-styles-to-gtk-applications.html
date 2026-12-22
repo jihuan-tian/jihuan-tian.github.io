@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Due to the pluralism embodied in Linux software design and user proclivity, window styles for applications developed with different GUI frameworks are controlled and exhibited separately. Therefore, in my KDE environment, the look-and-feel configuration of the workspace theme is only effective for KDE applications such as Dolfin, Konsole, etc.</p>
 
 <p>To make it applicable to GTK applications, we need to further open the configuration dialogue in <code class="language-plaintext highlighter-rouge">System settings → Appearance → Application Style → GNOME Application Style (GTK)</code>, and set the GTK application styles to be the same as KDE, for example, workspace theme, default font, toolbar style, cursor theme and icon theme. Then, the display styles for all opened windows will be consistent.</p>
@@ -89,6 +95,7 @@
 
 
   </div><a class="u-url" href="/computer/2021/12/11/transfer-kde-application-styles-to-gtk-applications.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

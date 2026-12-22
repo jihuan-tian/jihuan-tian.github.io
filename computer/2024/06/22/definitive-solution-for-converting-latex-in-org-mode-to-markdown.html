@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Finally, I switch to <code class="language-plaintext highlighter-rouge">make4ht</code> for converting LaTeX in Org mode to markdown.</p>
 
 <p>Previously, when I wanted to publish some Org contents including LaTeX math equations to either GitHub Jekyll blog (equations are rendered by MathJax and the kramdown grammar is used) or GitLab web page (equations are rendered by KaTeX), I followed this procedure:</p>
@@ -140,6 +146,7 @@ make4ht -f html5-css &lt;tex-file.tex&gt; "mathjax,fn-in"
 
 
   </div><a class="u-url" href="/computer/2024/06/22/definitive-solution-for-converting-latex-in-org-mode-to-markdown.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>近期需要将数学笔记打印出来复习，才发现Linux KDE环境下的默认PDF软件Okular根本无法将我在GoodNotes B5大小的页面写下的内容自适应地放大到A4纸上，只能以页面的原始尺寸打印。然后，用Firefox浏览器打开PDF文件，结果只能使用人为指定的缩放比例打印，而没有自适应纸张的功能。于是，便想到用纯命令行试试看。搜索了一下，发现<a href="https://www.cups.org/doc/options.html">这里</a>总结出的常用打印命令比较全面，且经过测试后，完全能够满足我的需求。例如，缩放页面以自适应纸张且只打印奇数页的命令如下：</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>lpr <span class="nt">-o</span> page-set<span class="o">=</span>odd <span class="nt">-o</span> portrait <span class="nt">-o</span> fit-to-page <span class="nt">-o</span> <span class="nv">media</span><span class="o">=</span>A4 file-name
@@ -195,6 +201,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/12/05/print-files-from-the-linux-command-line.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

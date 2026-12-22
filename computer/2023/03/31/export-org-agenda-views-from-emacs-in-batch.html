@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>As mentioned in the previous posts <a href="/thoughts/2019/04/30/a-task-system-centered-on-org-mode.html">以 Emacs Org mode 为核心的任务管理方案</a> and <a href="/thoughts/2019/09/30/using-org-mode-for-gtd.html">将 Emacs Org mode 用于 GTD 任务管理</a>, the basic philosophy and key procedures of GTD can be realized with Org agenda. For frequent reviewing of todo lists in inbox, finished tasks and deadlines, I need to export corresponding agenda views into HTML files and host them on my local Apache server. This export operation can be automated in batch by starting Emacs from the command line and executing the lisp function <code class="language-plaintext highlighter-rouge">org-batch-store-agenda-views</code>.</p>
 
 <p>First, customize the variable <code class="language-plaintext highlighter-rouge">org-agenda-custom-commands</code> according to <a href="/thoughts/2019/09/30/using-org-mode-for-gtd.html">this post</a>.</p>
@@ -96,6 +102,7 @@
 
 
   </div><a class="u-url" href="/computer/2023/03/31/export-org-agenda-views-from-emacs-in-batch.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

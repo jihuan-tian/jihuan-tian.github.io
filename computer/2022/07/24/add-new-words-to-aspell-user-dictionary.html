@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>This script can be used to add a list of words on the command line to the user dictionary of Aspell, e.g. <code class="language-plaintext highlighter-rouge">~/.aspell.en.pws</code>.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">for </span>word <span class="k">in</span> <span class="s2">"</span><span class="nv">$@</span><span class="s2">"</span>
@@ -143,6 +149,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/07/24/add-new-words-to-aspell-user-dictionary.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

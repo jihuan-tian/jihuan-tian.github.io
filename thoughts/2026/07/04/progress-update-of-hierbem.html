@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Finished the implementation of precomputing and storing cell values for the regular cell neighboring type, i.e. the two cells \(K_x\) and \(K_y\) for the test and trial spaces are well separated. These cell values include Jacobian determinants, normal vectors, quadrature point coordinates and surface curls. The purpose of their precomputation is to improve the performance of H-matrix assembly, especially when the H-matrix has less data sparsity due to locally dense mesh or small admissibility constant.</p>
 
 <p>The said precomputation mechanism is applied to three code branches in HierBEM: full matrix assembly, H-matrix assembly without the producer-consumer model or task buffers, H-matrix assembly with the producer-consumer model and task buffers. The first two branches are only used for verification and performance baseline, while the third one is for production.</p>
@@ -188,6 +194,7 @@
 <p>Backlinks: <a href="/thoughts/2026/07/10/hierbem-refactor-experience.html">《HierBEM 重构体会》</a></p>
 
   </div><a class="u-url" href="/thoughts/2026/07/04/progress-update-of-hierbem.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

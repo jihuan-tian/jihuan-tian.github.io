@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Eclipse is my workhorse for developing numerical libraries. Because debugging a boundary element method (BEM) algorithm usually involves large vectors or matrices, the debugger (<code class="language-plaintext highlighter-rouge">GDB</code>) called by Eclipse will frequently crash, which prevents me from further investigating into the inner code.</p>
 
 <p>According to the documentation of GDB, for printing the value of a variable involving a large dynamically allocated memory, configure the variable <code class="language-plaintext highlighter-rouge">max-value-size</code> in the file <code class="language-plaintext highlighter-rouge">~/.gdbinit</code> (<a href="https://sourceware.org/gdb/current/onlinedocs/gdb/Value-Sizes.html">reference</a>).</p>
@@ -99,6 +105,7 @@
 
 
   </div><a class="u-url" href="/computer/2023/03/09/inspect-large-variables-in-eclipse-gdb.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>It is very helpful for us to compile our own ffmpeg, if we own a NVIDIA graphics card. Then those routine tasks such as screen recording using VokoscreenNG, video conference using Wemeet, movie editing using Kdenlive, animation export from Paraview, etc. can all be accelerated and relieve the burden on CPU.</p>
 
 <p>My graphics card is NVIDIA RTX A2000. I’ve installed the NVIDIA driver version 515.65.01 and CUDA version 11.7, which can be checked by calling the command <code class="language-plaintext highlighter-rouge">nvidia-smi</code>. With this information, I went to <a href="https://git.videolan.org/?p=ffmpeg.git;a=summary">ffmpeg Git repository</a>, checked the commit messages, from which I knew <a href="https://git.videolan.org/?p=ffmpeg.git;a=commit;h=ac0408522aa68444be28e4e691bfa61ab963c617">this commit</a> supports CUDA SDK 11.1. So I checked out this version of <code class="language-plaintext highlighter-rouge">ffmpeg</code>. Next, I visited <a href="https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git;a=summary">nv-codec-headers git repository</a> and found the right version for me <a href="https://git.videolan.org/?p=ffmpeg/nv-codec-headers.git;a=commit;h=b641a195edbe3ac9788e681e22c2e2fad8aacddb">here</a>.</p>
@@ -139,6 +145,7 @@ DEV.L. vp9                  Google VP9 (decoders: vp9 vp9_v4l2m2m libvpx-vp9 vp9
 
 
   </div><a class="u-url" href="/computer/2023/09/08/compile-ffmpeg-with-cuda.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

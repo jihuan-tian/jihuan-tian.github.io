@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>I want to convert all relative local links in my Org files to links relative to associated project root directories. This will make it easier for me to localize target files or directories. And when the project folder is moved to a difference place, these links are still valid.</p>
 
 <p>To achieve this, I’ve created a new link type <code class="language-plaintext highlighter-rouge">proj:</code> in Org mode. Three functions <code class="language-plaintext highlighter-rouge">tjh/project-link-follow</code>, <code class="language-plaintext highlighter-rouge">tjh/project-link-complete</code> and <code class="language-plaintext highlighter-rouge">tjh/project-link-preview</code> are created to handle following, completion and preview link operations. The preview handler is necessary when a link target is an image which needs to be previewed in Org mode.</p>
@@ -94,6 +100,7 @@
 
 
   </div><a class="u-url" href="/computer/2026/12/15/convert-relative-local-links-in-org-mode-to-project-links.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

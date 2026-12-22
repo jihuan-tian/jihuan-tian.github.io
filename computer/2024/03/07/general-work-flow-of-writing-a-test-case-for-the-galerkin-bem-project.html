@@ -80,9 +80,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>With the help of my college classmate, we’ve setup <code class="language-plaintext highlighter-rouge">Catch2</code> based unit test platform for the Galerkin BEM project. This is crucial for guaranteeing the correctness of a scientific software library which is gradually growing and becoming complicated. After several months of getting familiar with it, the work flow of writing and using a C++ test case becomes solidified, which is introduced in this article.</p>
 
 <p>Assume the test case name is <code class="language-plaintext highlighter-rouge">foo</code>, which is created inside the folder <code class="language-plaintext highlighter-rouge">tests/foo</code>.</p>
@@ -128,6 +134,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/03/07/general-work-flow-of-writing-a-test-case-for-the-galerkin-bem-project.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

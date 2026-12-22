@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>According to <a href="https://en.wikipedia.org/wiki/Display_Data_Channel">Wikipedia</a>, DDC/CI (Command Interface) standard was introduced in August 1998, which specifies a means for a computer to send commands to the monitor, as well as receive sensor data from the monitor, over a bidirectional link. My second external monitor is Dell P2222H, which just supports this functionality. Therefore, it is possible to adjust brightness and contrast from software without bothering to manipulate a button on the back.</p>
 
 <p>On Linux, this can be achieved via <code class="language-plaintext highlighter-rouge">ddcutil</code>. To make it work with NVIDIA graphics card, we should copy <code class="language-plaintext highlighter-rouge">/usr/share/ddcutil/data/90-nvidia-i2c.conf</code> into the folder <code class="language-plaintext highlighter-rouge">/etc/X11/xorg.conf.d/</code> and modify the device name in this file to be the same as that is specified in <code class="language-plaintext highlighter-rouge">/etc/X11/xorg.conf</code> for <code class="language-plaintext highlighter-rouge">nvidia</code> driver (if <code class="language-plaintext highlighter-rouge">xorg.conf</code> exists). For example,</p>
@@ -270,6 +276,7 @@ sudo ddcutil --display 2 setvcp 1a 75
 
 
   </div><a class="u-url" href="/computer/2023/03/02/use-ddcutil-to-control-external-monitor.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

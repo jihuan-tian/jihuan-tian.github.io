@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <ul>
   <li>下载 <a href="https://github.com/natrys/whisper.el">whisper.el</a> 。不要通过首次运行 <code class="language-plaintext highlighter-rouge">whisper-run</code> 来自动安装 whisper.cpp 。默认编译与安装的 whisper.cpp 不支持 CUDA 加速，识别一段不长的语音就需要将近半分钟。因此，应按下一步手动编译 whisper.cpp 。</li>
   <li>
@@ -148,6 +154,7 @@ cmake <span class="nt">--build</span> build <span class="nt">-j</span> 4 <span c
 
 
   </div><a class="u-url" href="/computer/2026/03/29/use-whisper-for-voice-recognition-and-text-extraction.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>When interfacing C++ and LabView, I need to process and manipulate the data array created in LabView with Eigen. There is no need to copy the whole array and wrapping the existing array into an Eigen object is enough and efficient. <code class="language-plaintext highlighter-rouge">Eigen::Map</code> should be used for this purpose.</p>
 
 <p>On the other hand, before integrating C++ with LabView, I need to test algorithms implemented in C++ and Eigen’s matrix type will be used instead of raw data array from LabView. Therefore, the C++ function should accept both scenarios. Hence, <code class="language-plaintext highlighter-rouge">Eigen::Ref</code> is used.</p>
@@ -139,6 +145,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/02/24/eigen-matrix-data-transfer-between-cpp-and-labview.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

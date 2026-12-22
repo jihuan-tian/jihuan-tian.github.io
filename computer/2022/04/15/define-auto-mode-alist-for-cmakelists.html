@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>According to <a href="https://www.emacswiki.org/emacs/AutoModeAlist">here</a>, <code class="language-plaintext highlighter-rouge">\'</code> matches the end of a string, while <code class="language-plaintext highlighter-rouge">$</code> matches the empty string before a newline. Thus, <code class="language-plaintext highlighter-rouge">$</code> may lead to unexpected behavior when dealing with filenames containing newlines.</p>
 
 <p>Therefore, <code class="language-plaintext highlighter-rouge">auto-mode-alist</code> should be configured like this:</p>
@@ -132,6 +138,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/04/15/define-auto-mode-alist-for-cmakelists.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>For academic writing and note taking in Emacs Org mode, I have been relying on the <code class="language-plaintext highlighter-rouge">org-ref</code> package (which can be installed from Melpa) to insert bibliography citations, visit associated PDF files and take notes. The backend bibliography database is actually a BibTeX file, which is exported from my Zotero library with the help of the <code class="language-plaintext highlighter-rouge">Better BibTex</code> extension. <code class="language-plaintext highlighter-rouge">org-ref</code> also depends on the <code class="language-plaintext highlighter-rouge">bibtex-completion</code> package, which enables me to interact with the bibliography database efficiently.</p>
 
 <p>The following variables need to be configured for <code class="language-plaintext highlighter-rouge">org-ref</code>.</p>
@@ -178,6 +184,7 @@ does not exist, or if `bibtex-completion-pdf-field' is nil."</span>
 
 
   </div><a class="u-url" href="/computer/2022/08/06/visiting-pdf-files-in-zotero-library-from-emacs-org-mode.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

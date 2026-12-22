@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <ul>
   <li><strong>Assembly on one cell</strong>: for FEM matrices, such as the mass matrix \(M_{ij}=(\varphi_j,\varphi_i)\), the assembly is carried out by iterating over each cell. This is because the adopted basis functions for both the trial and test finite element spaces have compact support. As a cell-wise local patch or restriction of the global basis function associated with a node, a local basis function has non-zero interaction or overlapping integral only with those in a same cell.</li>
   <li><strong>Assembly on a pair of cells</strong>: for full matrices corresponding to boundary integral operators in BEM, such as \(\mathscr{V}, \mathscr{K}, \mathscr{K'}, \mathscr{D}\), the assembly is performed on each pair of cells in the interested boundary subdomains. Since the integral operators have long range interaction effect, the basis functions in any pair of cells have non-zero Galerkin integral, no matter if they are separated, in contact or overlapped.</li>
@@ -161,6 +167,7 @@
 
 
   </div><a class="u-url" href="/math/2022/06/09/matrix-assembly-paradigms-in-bem.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

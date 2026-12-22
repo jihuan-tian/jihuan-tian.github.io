@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p><code class="language-plaintext highlighter-rouge">imenu-list</code> and <code class="language-plaintext highlighter-rouge">eglot</code> (with the <code class="language-plaintext highlighter-rouge">clangd</code> LSP backend) in Emacs provides good enough code navigation for C++ programming involving templates and overloaded functions. However, source code indexing with <code class="language-plaintext highlighter-rouge">clangd</code> consumes too much memory, for example, it may exhaust all 16 GB space in the tempfs partition mounted at <code class="language-plaintext highlighter-rouge">/tmp</code>, which terminates the indexing process.</p>
 
 <p>Therefore, I have only adopted this tool set in <a href="https://jihuan-tian.github.io/hierbem-site/">HierBEM</a> for checking header file inclusion (much more accurate than VS Code IntelliSense) and code review. During normal coding, I have to disable <code class="language-plaintext highlighter-rouge">eglot</code> along with <code class="language-plaintext highlighter-rouge">clangd</code> to reserve enough space in <code class="language-plaintext highlighter-rouge">/tmp</code> for building the project and avoid lagging GUI response.</p>
@@ -95,6 +101,7 @@
 
 
   </div><a class="u-url" href="/computer/2026/08/03/swiss-army-knife-i-use-for-developing-hierbem.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

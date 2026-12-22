@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>最近需要在Cygwin平台下的Emacs Org mode中生成LaTeX数学公式的预览图片，从而得到图文并貌的笔记与任务管理文档。但当我执行<code class="language-plaintext highlighter-rouge">org-toggle-latex-fragment</code>命令后却出现了如下错误：</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code> org-compile-file: File "/tmp/orgtex5473MjV.dvi" wasn’t produced. Please adjust ’dvipng’ part of ‘org-preview-latex-process-alist’.
@@ -212,6 +218,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/04/03/org-mode-cannot-generate-latex-preview-images.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

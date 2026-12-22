@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>I’ve migrated my work journals to the <code class="language-plaintext highlighter-rouge">org-roam</code> root directory for building connections between notes (see <a href="/computer/2024/07/19/migrated-project-work-journals-to-org-roam-root-directory.html">Migrated project work journals to org-roam root directory</a>). But my formal LaTeX documents exported from Org mode are still placed in their respective project folders, which are outside of the <code class="language-plaintext highlighter-rouge">org-roam</code> root directory. Therefore, all relative links to images and other documents in LaTeX files should be converted with respect to a specific project folder. The path to the project folder is manually set as the variable <code class="language-plaintext highlighter-rouge">project-doc-dir</code> in the <code class="language-plaintext highlighter-rouge">scratch</code> buffer before export. By adding the following two functions to Org’s export filter for hyperlinks <code class="language-plaintext highlighter-rouge">org-export-filter-link-functions</code>, those relative links can be automatically converted when Org contents are exported into a LaTeX buffer or file.</p>
 
 <div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">;; Export Org to latex by converting relative links wrt a new directory.</span>
@@ -113,6 +119,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/07/25/export-org-contents-to-latex-file-containing-relative-links.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

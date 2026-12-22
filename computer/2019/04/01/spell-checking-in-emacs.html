@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>无论是在Emacs中写英文日记（diary）、Org mode笔记，还是撰写程序的注释和文档，拼写检查都是一项提高工作效率、保证成果品质的必不可缺的工具。拼写检查对于常见的文字处理软件（如Word、LibreOffice）来说并不是什么稀罕的功能，但是对于Emacs这个纯粹的文本编辑器来说，实现起来就显得有些繁琐、笨拙。具体说来，Emacs本身并不具备任何拼写检查的能力，它是通过ispell模块调用外部的aspell命令来达成的。以此为基础，为了能够进一步实现一边输入一边检查的效果，Emacs又需要通过flyspell minor mode调用ispell来实现。不管怎样，拼写检查的功能总归是在Emacs中能用的——当然了，这既有助于无所不能的Emacs作为一个神器的美好形象，也完全符合UNIX的小而精、多个工具协同配合的设计思想。接下来，本文将具体介绍一下Emacs中的拼写检查功能与使用方法。</p>
 
 <p>首先说一下aspell。根据其<a href="http://aspell.net/">官方网站</a>的说法，它是一个自由、开源的拼写检查工具，最终是要用来替代以前的ispell命令。相较于ispell，aspell具有如下的优势：</p>
@@ -194,6 +200,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/04/01/spell-checking-in-emacs.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

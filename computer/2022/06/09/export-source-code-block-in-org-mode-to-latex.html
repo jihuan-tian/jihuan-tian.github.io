@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>When a source code block in the Org mode is exported as the HTML format, it can be typeset with syntax highlighting (By the way, for the Markdown format, this is supported by default by either a full-fledged Markdown editor or a static blog publishing system). If a line in the code contains many characters which exceeds the screen width, a horizontal scroll bar will appear for the <code class="language-plaintext highlighter-rouge">&lt;pre&gt;</code> node. However, when the source code block is exported to a LaTeX document, there is no support for syntax highlighting or word wrap by default, which makes the code uneasy to read. This problem can be solved by resorting to the <code class="language-plaintext highlighter-rouge">ox-latex</code> package for Emacs, which hands over the task of source code typesetting to the LaTeX package <code class="language-plaintext highlighter-rouge">listings</code>.</p>
 
 <p>To enable the <code class="language-plaintext highlighter-rouge">ox-latex</code> package in Emacs, add the following code to <code class="language-plaintext highlighter-rouge">~/.emacs</code>.</p>
@@ -123,6 +129,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/06/09/export-source-code-block-in-org-mode-to-latex.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

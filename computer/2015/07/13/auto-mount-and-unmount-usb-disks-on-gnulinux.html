@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>在命令行环境下如果每次都是靠手动敲入mount与umount命令来挂载与卸载USB磁盘是件很麻烦的事情。尤其是mount命令的参数非常多。比如，磁盘的分区类型（vfat、ntfs等），挂载的目录节点，以何种用户和组的身份来挂载（uid与gid），挂载后文件与文件夹的权限（umask）等等。于是，自己编写了两个脚本程序来分别实现自动挂载与卸载USB磁盘。现在分别介绍如下。</p>
 
 <p>首先是加载USB磁盘的 <strong>auto_mount.sh</strong> 脚本，使用它可以自动提取与设置mount命令所需的参数，执行mount命令，检查是否挂载成功：</p>
@@ -303,6 +309,7 @@ else
 
 
   </div><a class="u-url" href="/computer/2015/07/13/auto-mount-and-unmount-usb-disks-on-gnulinux.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Even though a Jekyll blog article is written in the Markdown format on the whole, post URLs are in the Liquid grammar, which cannot be directly opened from <code class="language-plaintext highlighter-rouge">markdown-mode</code> in Emacs. Such a post URL looks like this:</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>[Link text]({% post_url jekyll-markdown-file-name %})
@@ -107,6 +113,7 @@ returns nil."</span>
 
 
   </div><a class="u-url" href="/computer/2024/06/23/open-jekyll-post-url-from-markdown-mode-in-emacs.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

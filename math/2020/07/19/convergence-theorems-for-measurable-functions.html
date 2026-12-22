@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The swapping of integration and taking limit of the integrand, like \(\int \lim_{n \rightarrow \infty} f_n = \lim_{n \rightarrow \infty} \int f_n\), is usually taken for granted as a valid operation in engineering courses. However, if we require mathematical rigorousness, such manipulation relies on additional constraints in order to be feasible. This is governed by a set of convergence theorems about measurable functions. By referring to Halsey Royden’s “<a href="https://book.douban.com/subject/1230401/">Real Analysis (3th ed., 2004)</a>”, this article compiles these theorems to present an overview of their similarities and differences.</p>
 
 <p>Let \(\{f_n\}_{n \geq 1}\) be a sequence of measurable functions defined on a measurable set \(E\). The measure of \(E\) is \({\rm m}(E)\). Let \(g\) be integrable on \(E\) and \(\{g_n\}_{n \geq 1}\) be a sequence of integrable functions which converges a.e. to \(g\). The integrals in the following are in the sense of Lebesgue integral.</p>
@@ -275,6 +281,7 @@
 
 
   </div><a class="u-url" href="/math/2020/07/19/convergence-theorems-for-measurable-functions.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

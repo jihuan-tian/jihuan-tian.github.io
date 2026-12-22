@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>It is convenient to browse Info documents about various programs and libraries on Linux in Emacs. If we want to refer to a particular Info node from an Org note, it is possible to create a hyperlink to it using the link type <code class="language-plaintext highlighter-rouge">elisp:</code>.</p>
 
 <p>First, we should get a copy of the Info node name by pressing <code class="language-plaintext highlighter-rouge">c</code> in an <code class="language-plaintext highlighter-rouge">Info</code> session. Then back in Org mode, we create a hyperlink as <code class="language-plaintext highlighter-rouge">[[elisp:(info "&lt;info-node-name&gt;")][&lt;link-name&gt;]]</code>.</p>
@@ -102,6 +108,7 @@
 
 
   </div><a class="u-url" href="/computer/2023/03/17/create-link-to-info-node-and-help-doc.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>When we make UML plots for our software project, the page size of the generated PDF file can be extremely huge, e.g. larger than 1 metre, due to the complexity in work flow or data structure. If we examine such a PDF file in Okular, even a tiny mouse scrolling will cause the page to reload, during which black blocks will flash around geometric entities.</p>
 
 <p>Since disabling the “Enhance thin lines” function (in Settings → Configure Backends → PDF) of the PDF backend in Okular does not help, I have to resort to the classical but more lightweight PDF reader Xpdf. After testing it with my 1507 x 963 mm UML sequence graph, it can be confirmed that Xpdf performs much better and faster than Okular. When rasterizing a PDF page, Xpdf splits it into several blocks and caches a number of them. When we scroll across cached and uncached blocks, even though Xpdf needs a little time to refresh, there is no flashing black blocks anymore.</p>
@@ -99,6 +105,7 @@ bind shift-down any scrollDown(32)
 
 
   </div><a class="u-url" href="/computer/2023/04/13/view-large-pdf-files-on-linux.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

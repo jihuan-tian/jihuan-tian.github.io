@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The default firefox-esr version 91.7.0 on Debian GNU/Linux 10 (buster) often crashes accidentally, especially when I’m watching online videos or visiting web pages containing a lot of images. Moreover, Firefox may periodically gets stuck and occupies 100% of the CPU resource, which will further cause the X11 Window system to freeze with the only exception that the mouse pointer is still movable. Even though I can remotely login via SSH and kill the process for Firefox, there will be no more response from the X11 Windows system anymore and the Linux system can neither be shut down nor rebooted. The final rescue is to press the reboot button on the power case.</p>
 
 <p>Today, I manually downloaded and installed the newest Firefox version 98.0.2 from Mozilla’s official website. To migrate my previous configurations, customizations and installed extensions in Firefox, I visited the address <code class="language-plaintext highlighter-rouge">about:profiles</code> in Firefox, where all the user profiles stored under the folder <code class="language-plaintext highlighter-rouge">~/.mozilla/firefox/</code> were listed. Then I selected my old profile and restarted the browser. Except that the <code class="language-plaintext highlighter-rouge">SwitchyOmega</code> extension did not function properly and needed a reinstallation, everything had been migrated smoothly.</p>
@@ -87,6 +93,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/04/05/install-software-from-official-websites-instead-of-linux-release.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

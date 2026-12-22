@@ -699,4 +699,195 @@ table td {
   color: #099;
 }
 
+/**
+ * Post table of contents
+ * Desktop: sticky side navigation, following the HierBEM example pages.
+ * Small screens: collapsible block above the article.
+ */
+@media screen and (min-width: 64em) {
+  body:has(.post.has-toc) .wrapper {
+    max-width: calc(800px + 15.5rem + 30px);
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .post.has-toc {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 15.5rem;
+    column-gap: 15px;
+    align-items: start;
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .post.has-toc .post-header {
+    grid-column: 1/-1;
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .post.has-toc .post-content,
+  .post.has-toc .post-toc {
+    grid-column: 1;
+  }
+}
+
+@media screen and (min-width: 64em) {
+  .post.has-toc .post-toc {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+.post-toc {
+  margin: 0 0 30px;
+}
+
+.post-toc[hidden] {
+  display: none;
+}
+
+.toc {
+  color: rgb(66.25, 66.25, 66.25);
+  background-color: rgb(246.9725, 238.945, 213.6275);
+  border: 1px solid rgb(232.055, 209.11, 136.745);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.toc-details {
+  margin: 0;
+}
+
+.toc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 20px;
+  padding: 0.55rem 0.85rem;
+  color: #fff;
+  background: rgb(66.25, 66.25, 66.25);
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
+  font-size: 10.8px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-title::-webkit-details-marker {
+  display: none;
+}
+
+.toc-title::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+  flex: 0 0 auto;
+}
+
+.toc-details[open] > .toc-title::after {
+  transform: rotate(-135deg);
+  margin-top: 0.25rem;
+}
+
+.toc__menu {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  list-style: none;
+  font-size: 10.8px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+@media screen and (min-width: 64em) {
+  .post.has-toc .post-toc .toc__menu {
+    max-height: calc(100vh - 5.5rem);
+  }
+}
+
+@media screen and (max-width: 63.99em) {
+  .toc__menu {
+    max-height: min(50vh, 22rem);
+  }
+}
+.toc__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc__menu a {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  color: rgb(66.25, 66.25, 66.25);
+  font-weight: 700;
+  line-height: 1.4;
+  border-bottom: 1px solid rgb(235.37, 215.74, 153.83);
+  text-decoration: none;
+}
+
+.toc__menu a:visited {
+  color: rgb(66.25, 66.25, 66.25);
+}
+
+.toc__menu a:hover,
+.toc__menu a:focus {
+  color: #111;
+  background-color: rgb(237.0275, 219.055, 162.3725);
+  text-decoration: none;
+}
+
+.toc__menu li.active > a {
+  background-color: rgb(233.7125, 212.425, 145.2875);
+  color: #111;
+}
+
+.toc__menu li ul > li a {
+  padding-left: 1.35rem;
+  font-weight: 400;
+}
+
+.toc__menu li ul li ul > li a {
+  padding-left: 1.85rem;
+}
+
+.toc__menu li ul li ul li ul > li a {
+  padding-left: 2.35rem;
+}
+
+.toc__menu li ul li ul li ul li ul > li a {
+  padding-left: 2.85rem;
+}
+
+.toc-heading {
+  scroll-margin-top: 1rem;
+}
+
+@media screen and (min-width: 64em) {
+  .toc-title {
+    cursor: default;
+    pointer-events: none;
+  }
+  .toc-title::after {
+    display: none;
+  }
+}
+@media print {
+  .post-toc {
+    display: none !important;
+  }
+}
+
 /*# sourceMappingURL=main.css.map */

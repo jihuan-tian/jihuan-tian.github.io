@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Define a string filter function to remove the leading comment symbols. Then LaTeX equations written in the Doxygen format can be rendered in Emacs by the <code class="language-plaintext highlighter-rouge">texfrag</code> extension.</p>
 
 <div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="nb">defun</span> <span class="nv">texfrag-cpp-filter</span> <span class="p">(</span><span class="nv">str</span><span class="p">)</span>
@@ -108,6 +114,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/05/16/display-latex-math-equations-in-source-code-comment-in-emacs.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

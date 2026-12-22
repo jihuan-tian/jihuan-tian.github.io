@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>昨天将Debian从Stretch升级到了新版巴斯光年（Buster）。仍旧是先将source.list中的stretch替换为buster，再执行apt-get的update、upgrade、dist-upgrade三部曲。应该是由于前不久刚重装过系统，电脑里没有安装太多老版本软件包的缘故，整个升级过程非常顺利，没有出现软件包依赖性的问题。等到重启系统后才发现声卡找不到了：由原先的Built-in Audio Analog Stereo变成了Dummy Output。网上搜索一番后，在<a href="https://wiki.debian.org/NewInBuster">这里</a>找到了原因：</p>
 
 <blockquote>
@@ -93,6 +99,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/07/26/sound-card-missing-after-debian-buster-upgrade.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

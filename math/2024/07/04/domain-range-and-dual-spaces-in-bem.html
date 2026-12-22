@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>In Galerkin FEM, we are dealing with two function spaces, the trial space \(X\) and the test space \(Y\). The test function \(v\in Y\) is directly applied to the two sides of the operator equation. If we take the Laplace problem as example, we’ll then apply the Green identity to obtain the variational form or weak form. The weak form contains an integration term \(\left( \nabla u,\nabla v \right)\), which is product of the differentials of \(v\) and \(u\). If \(u\) and \(v\) belong to \(H_0^1(\Omega)\), which means both of them as well as their first order partial derivatives are square integrable, the integration term is the \(L_2\)-inner product of the gradient of \(v\) and \(u\) in the Cartesian product space \(\left[ L_2(\Omega) \right]^d\), where \(d\) is the spatial dimension.</p>
 
 <p>In Galerkin BEM, a boundary integral equation will be considered, which is equivalent to the original PDE. An integral operator, such as the single layer potential (SLP) integral operator \(V\), operates on the solution function \(u\) in the PDE</p>
@@ -172,6 +178,7 @@
 <p>Backlinks: <a href="/math/2024/07/11/understanding-about-riesz-map.html">《Understanding about Riesz map》</a></p>
 
   </div><a class="u-url" href="/math/2024/07/04/domain-range-and-dual-spaces-in-bem.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

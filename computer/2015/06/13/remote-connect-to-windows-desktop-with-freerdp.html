@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>之前使用的是rdesktop，但是由于其不支持NLA认证，便不能登录公司的电脑。为此，现在使用freerdp——这是package的名字，实际的可执行程序是xfreerdp。使用如下的命令行即可实现远程桌面：</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>xfreerdp <span class="nt">-u</span> user_name <span class="nt">-d</span> domain_name <span class="nt">-a</span> 32 <span class="nt">-g</span> 1920x1030 <span class="nt">-x</span> 0 <span class="nt">--fonts</span> <span class="nt">--sec</span> nla ip_address
@@ -148,6 +154,7 @@ pointer = 1 2 3
 <p>Backlinks: <a href="/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html">《我在GNU/Linux下使用的桌面环境工具组合》</a></p>
 
   </div><a class="u-url" href="/computer/2015/06/13/remote-connect-to-windows-desktop-with-freerdp.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

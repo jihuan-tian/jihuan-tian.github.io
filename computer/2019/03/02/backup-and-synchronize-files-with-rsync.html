@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>在数字化时代的今天，随着个人拥有的数据量急剧增加，对其中的重要数据进行备份以保证其安全性、正确性变得越来越重要。同时，由于在公司、实验室、家里、外出等不同环境下往往使用不同的电脑设备（如台式机、笔记本）与存储介质（如移动硬盘、U盘），在多台电脑以及存储介质之间保持数据的同步和一致也成为越来越频繁且麻烦的操作，以至于靠人工辩别与手动操作变得不再可能。因此，能够有一款工具软件能够自动、高效、稳定地完成上述数据备份和同步操作就变得极其必要。以往，我曾使用过Total Commander自带的同步功能以及微软推出的小工具SyncToy，虽然图形化的操作很容易上手，但是性能差强人意。当数据量达到1TB以上时，就会出现程序卡死的情况。因此，它们无法满足我目前的需求。而GNU/Linux下著名的<code class="language-plaintext highlighter-rouge">rsync</code>命令以其高性能、可靠性、灵活性，则完全可以胜任这样的工作，而且即使数据量再大也毫无问题。在同步的过程中，<code class="language-plaintext highlighter-rouge">rsync</code>通过比较文件内容，仅传输差异部分，因而速度很快。同时，<code class="language-plaintext highlighter-rouge">rsync</code>在传输文件时始终都做md5校验，所以非常可靠安全，使用者不用担心文件内容出错的问题。再者，<code class="language-plaintext highlighter-rouge">rsync</code>既可以通过不同的外设接口将数据同步至连接到本机的移动存储设备上，也可以经由网络以SSH的方式与其他电脑进行数据交换，因而同步方式非常灵活。接下来，本文对<code class="language-plaintext highlighter-rouge">rsync</code>的常用命令行参数与过滤器予以简要介绍。更细节的问题则可以参考使用手册。</p>
 
 <h2 id="常用命令行参数">常用命令行参数</h2>
@@ -173,6 +179,7 @@ clear, ! clears the current include/exclude list (takes no arg)
 
 
   </div><a class="u-url" href="/computer/2019/03/02/backup-and-synchronize-files-with-rsync.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The time zone setting of the Linux system cannot be recognized by <code class="language-plaintext highlighter-rouge">Okular</code>, which makes the timestamps of review comments fall back to UTC+0. To remedy this problem, we should firstly check the time zone information in the system.</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>$ date -R
@@ -102,6 +108,7 @@ lrwxrwxrwx 1 root root 33 Nov 24 11:10 /etc/localtime -&gt; /usr/share/zoneinfo/
 
 
   </div><a class="u-url" href="/computer/2021/12/30/timestamps-of-review-comments-in-okular-have-incorrect-time-zone.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

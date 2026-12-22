@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>今年春节回家期间，我需要将家里的一台安装了Debian Stretch的<a href="/computer/2015/06/27/experience-with-zareason-ultralap-440-gnulinux-ultrabook.html">ZaReason笔记本电脑</a>更换为Windows 10系统，好让爸妈从老台式机上的XP系统升级到新的平台上来。回家前，小仙女已在微软官网帮我买好了正版软件，我也利用微软提供的Media Creation Tool创建了安装U盘。然而，等拿回家后安装的时候才发现，安装密码无效。联系客服后得知，我购买的是Windows 10家庭版，而安装U盘的版本则是家庭中文版。前者支持多种界面语言，而后者仅支持中文。由于Media Creation Tool不能在XP上运行，可家里除了安装XP系统的台式机就是我的Linux笔记本，并且微软客服也仅提供傻瓜式的初级指导而对于Linux平台用户不予考虑，因此只能自己从Linux上制作Windows 10的安装U盘了。</p>
 
 <p>经过搜索，<a href="http://www.cnblogs.com/sting2me/p/4215983.html">有些文章</a>介绍了如何使用<code class="language-plaintext highlighter-rouge">dd</code>命令将操作系统的iso镜像文件直接拷贝到U盘分区。也有<a href="http://www.cnblogs.com/the-capricornus/p/5502297.html">文章</a>提到，需要手动编写<code class="language-plaintext highlighter-rouge">grub.cfg</code>文件，才能够实现从U盘引导系统。但这些方法都比较麻烦，而且我之前也没有经过测试，不知道究竟能否成功。最后在<a href="https://www.cyberciti.biz/faq/create-a-bootable-windows-10-usb-in-linux/">这里</a>发现，Linux下有一个图形界面工具<code class="language-plaintext highlighter-rouge">WoeUSB</code>用来做这个事情，而不需要手动运行那些底层的命令。因此，我便参考该文的介绍按步就班，成功地安装了新系统。具体步骤如下。</p>
@@ -175,6 +181,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/03/02/create-windows-10-install-usb-on-gnulinux.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

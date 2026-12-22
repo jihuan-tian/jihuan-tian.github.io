@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Adding LaTeX equations to a figure is very useful for mathematical visualization. Unlike MATLAB which has a simple tex interpreter for typesetting text labels, Octave itself does not support rendering math equations. However, by cooperating with LaTeX, Ghostscript and <code class="language-plaintext highlighter-rouge">epstopdf</code>, Octave can handle this task with professional quality, which is much better than MATLAB. This is achieved by the <code class="language-plaintext highlighter-rouge">epslatexstandalone</code> driver provided in the <code class="language-plaintext highlighter-rouge">print</code> function.</p>
 
 <p>I adopt the following procedure to produce figures with different formats depending on the file’s extension name.</p>
@@ -172,6 +178,7 @@ ans = "./figures/2022-11-26-gaussian.png";
 
 
   </div><a class="u-url" href="/computer/2022/11/26/plot-a-figure-with-latex-symbols-in-octave.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

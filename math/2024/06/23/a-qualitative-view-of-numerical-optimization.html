@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>做数值优化的过程中会遇到目标函数的连续性比较差的情况。当然，这并不是说目标函数本身不连续，而是说用来定义函数连续性、且与自变量无关的常数 C 非常小：</p>
 
 \[\vert f(x) - f(y) \vert \leq C \Vert x - y \Vert.\]
@@ -173,6 +179,7 @@
 
 
   </div><a class="u-url" href="/math/2024/06/23/a-qualitative-view-of-numerical-optimization.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

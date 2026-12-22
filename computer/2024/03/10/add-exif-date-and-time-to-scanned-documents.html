@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The following method is only applicable to the first transfer of scanned documents from CamScanner on my iPhone to my Linux workstation.</p>
 
 <p>I rely on CamScanner to automatically crop and adjust color of my scanned documents. They are firstly processed by CamScanner, then automatically saved to iPhone’s photo album. After that, I manually upload them to my Linux Samba server. These processed images do not have date/time information in the EXIF metadata, which makes them not be sorted by time in an image viewer such as Gwenview. Therefore, after first transfer of these images to my Linux workstation, I need to use the modification time of these files as their approximate EXIF date/time.</p>
@@ -109,6 +115,7 @@ exiftool <span class="nt">-overwrite_original</span> <span class="nt">-AllDates<
 
 
   </div><a class="u-url" href="/computer/2024/03/10/add-exif-date-and-time-to-scanned-documents.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

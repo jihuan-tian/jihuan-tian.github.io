@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>之前使用的是KDE下的krdc。该程序的Grab Keys功能存在bug，导致Alt+TAB大多数时候不能被捕捉，从而无法使用键盘切换窗口。不过，其全屏功能是正常的，在多显示器的情况下，全屏只在一个屏幕上有效。最终，还是换回到rdesktop。命令如下：</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>rdesktop <span class="nt">-a</span> 32 <span class="nt">-u</span> user_name  <span class="nt">-g</span> 1920x1030 <span class="nt">-x</span> 0x80 <span class="nt">-r</span> clipboard:PRIMARYCLIPBOARD 192.168.1.102
@@ -178,6 +184,7 @@ the LAN default + font smoothing</p>
 
 
   </div><a class="u-url" href="/computer/2015/06/13/remote-connect-to-windows-desktop-with-rdesktop.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

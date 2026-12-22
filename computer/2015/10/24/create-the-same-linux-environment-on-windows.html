@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>在<a href="/computer/2015/10/07/desktop-environment-tools-i-use-on-gnulinux.html">之前的文章</a>中，介绍了我在GNU/Linux图形界面环境下所使用的工具集合。其基本目的是在保证占用最少系统资源的条件下，将电脑操作效率推向极致。这样的工具组合尤如瑞士军刀一般，简洁、高效、功能全面。与之对应，在Windows系统下，该如何实现类似的操作习惯呢？如GNU/Linux命令行工具与图形界面软件，类似于Sawfish窗口管理器的功能，以及多桌面。本文将介绍我自己的解决方案。</p>
 
 <p>首先，为了能够享用GNU/Linux系统下命令行工具带来的种种便利与高效，我在Windows下安装了<a href="http://cygwin.com/">Cygwin</a>。Cygwin是一个在windows平台上运行的类UNIX模拟环境，是Cygnus Solutions公司开发的自由软件。Cygwin 提供一个UNIX模拟DLL以及在其上层构建的多种可以在 Linux 系统中找到的软件包，在Windows XP SP3以上的版本提供良好的支持。在Cygwin老的版本中，终端程序基于的是Windows的cmd.exe，无法对其进行字体、颜色风格等的设置。目前Cygwin提供的mintty终端程序则可以进行很好的个性化定置，尤其是可以配置成Solarized色彩风格，具有一定的视力保护功能。这一配置可以在<a href="https://github.com/mavnn/mintty-colors-solarized">这里</a>下载到。其以bash脚本的形式提供了明色调与暗色调两种风格。只要将风格设置脚本加入到~/.bashrc中即可：</p>
@@ -345,6 +351,7 @@ MsgBox, %win_cls%
 
 
   </div><a class="u-url" href="/computer/2015/10/24/create-the-same-linux-environment-on-windows.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

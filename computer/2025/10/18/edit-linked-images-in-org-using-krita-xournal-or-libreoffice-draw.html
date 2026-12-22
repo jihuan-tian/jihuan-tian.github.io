@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>I often use Krita, Xournal and LibreOffice Draw to make illustrations. They are then exported to PNG images and inserted as links in my Org Roam notes. With the following Elisp functions, I can now directly edit them in Krita, Xournal or LibreOffice Draw from Org. Also note that the scripts handle the case when multiple images can be exported from Xournal or LibreOffice Draw.</p>
 
 <div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="nb">defun</span> <span class="nv">tjh/org-edit-image-with-krita</span> <span class="p">()</span>
@@ -112,6 +118,7 @@
 
 
   </div><a class="u-url" href="/computer/2025/10/18/edit-linked-images-in-org-using-krita-xournal-or-libreoffice-draw.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

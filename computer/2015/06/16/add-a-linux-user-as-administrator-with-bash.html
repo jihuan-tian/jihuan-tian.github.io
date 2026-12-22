@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>将Linux普通用户添加为系统管理员在Gnome或KDE这样强大与完善的桌面环境下是非常简单的事情，一般来说在用户设置的对话框里就直接有相应选项。不过，出于简洁与高效的风格，自己目前并未使用这些高端但吃内存的“重量级”桌面环境，使用的就是最基本的X视窗+Sawfish窗口管理器的组合。在这样的环境下进行用户管理，都是通过命令行来完成。如，使用<strong>useradd</strong>命令添加新用户。不过，由<strong>useradd</strong>命令添加的用户只具有普通使用者的权限，不具备系统管理的能力。这样一来，就给一些常见的操作带来不便，如，使用sudo命令临时升级为管理员，刻录光盘，访问蓝牙设备等。导致此现象的原因是，由<strong>useradd</strong>命令生成的用户默认不属于一些关键的系统管理组，比如：</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>adm dialout fax cdrom floppy tape sudo audio dip video plugdev netdev bluetooth lpadmin fuse scanner powerdev burning
@@ -192,6 +198,7 @@ This script is used to add the current or specified users as system administrato
 
 
   </div><a class="u-url" href="/computer/2015/06/16/add-a-linux-user-as-administrator-with-bash.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

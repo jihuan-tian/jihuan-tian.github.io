@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>After installing the package <code class="language-plaintext highlighter-rouge">org-roam-bibtex</code>, when I save a modified Org mode buffer with <code class="language-plaintext highlighter-rouge">org-roam-ui</code> enabled, it takes much longer than before to finish. Calling <code class="language-plaintext highlighter-rouge">profiler-start</code>, <code class="language-plaintext highlighter-rouge">profiler-stop</code> then <code class="language-plaintext highlighter-rouge">profiler-report</code> during the above buffer saving process, I can locate the bottleneck as below, which comes from <code class="language-plaintext highlighter-rouge">orb-get-attached-file</code>. In this function, the attached PDF file of each referenced BibTeX key in the document will be searched, which consumes a lot of time.</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>6925  91% - command-execute
@@ -129,6 +135,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/10/27/org-roam-bibtex-slows-down-emacs-when-saving-org-files.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

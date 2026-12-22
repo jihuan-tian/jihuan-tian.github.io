@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>使用如下命令可以将文档一次性批量导出为pdf格式：</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>find ./ <span class="nt">-maxdepth</span> 1 <span class="nt">-name</span> <span class="s2">"*.odt"</span> <span class="nt">-print0</span> | xargs <span class="nt">-0</span> <span class="nt">-I</span> <span class="s1">'{}'</span> /cygdrive/d/Program<span class="se">\ </span>Files<span class="se">\ \(</span>x86<span class="se">\)</span>/LibreOffice<span class="se">\ </span>4/program/soffice.exe <span class="nt">--headless</span> <span class="nt">--convert-to</span> pdf <span class="s1">'{}'</span>
@@ -88,6 +94,7 @@
 
 
   </div><a class="u-url" href="/computer/2015/08/23/batch-convert-libreoffice-documents-to-pdf.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

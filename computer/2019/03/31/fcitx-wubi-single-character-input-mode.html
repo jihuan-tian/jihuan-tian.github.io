@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p><img src="/figures/101087-20190401103844339-1708274091.png" alt="" /></p>
 
 <p>出于保护视力的需要，我在学习与工作中使用五笔输入法来盲打中文，从而可以有效地减少眼睛看屏幕的时间。例如，我每周将手写日记整理到电脑上的时候，一般都是只看着平时随身携带的日记本，一气呵成地将一段文字录入完毕后再统一核对、修改。为了减少盲打时的重码率，我都是将输入法自带的词库禁用，只使用单字输入模式。这样一来，就可以基本保证盲打出的每一个字就是我想要的那个。单字输入模式在Linux下的iBus输入法中已有支持。不过，iBus尚有一个致命的缺陷就是它的第一个候选条目总是被一个黑色块遮挡，非常影响用户体验。因此，我将使用了多年的iBus换为Fcitx小企鹅输入法。可惜的是，虽然在Fcitx“全局配置”中的“输出”一栏里有是否“提示词库中词组”的选项，但经过我的测试发现，取消该选项并不会令五笔输入法进入单字模式。为此，只能自己手动修改Fcitx五笔输入法的码表（table），删除其中所有的词汇，只保留单字。具体做法如下。</p>
@@ -154,6 +160,7 @@
 <p>Backlinks: <a href="/computer/2021/12/16/anki-cannot-start-on-debian-buster.html">《Anki cannot start on Debian Buster》</a></p>
 
   </div><a class="u-url" href="/computer/2019/03/31/fcitx-wubi-single-character-input-mode.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

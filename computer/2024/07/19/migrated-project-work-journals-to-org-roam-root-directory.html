@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p><code class="language-plaintext highlighter-rouge">org-roam</code> does not support Org files scattered in different folders which do not share a common ancestor. Therefore, I have to migrate my project work journals to the <code class="language-plaintext highlighter-rouge">org-roam</code> root directory. Since I still prefer to store project resources including figures, illustrations, scanned documents, mindmaps etc. into the project’s own folder, all the relative links to these resources in the work journals should be converted with respect to the <code class="language-plaintext highlighter-rouge">org-roam</code> root directory.</p>
 
 <p>With the help of ChatGPT, I wrote the following Elisp function to achieve the above purpose. Note that this script also works for a link to Org heading like this <code class="language-plaintext highlighter-rouge">[[file:../../file.org::heading text]]</code>.</p>
@@ -165,6 +171,7 @@
 <p>Backlinks: <a href="/computer/2024/07/25/export-org-contents-to-latex-file-containing-relative-links.html">《Export Org contents to LaTeX file containing relative links》</a></p>
 
   </div><a class="u-url" href="/computer/2024/07/19/migrated-project-work-journals-to-org-roam-root-directory.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

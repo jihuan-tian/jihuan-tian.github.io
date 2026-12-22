@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Sometimes we want to reverse the direction of the color bar in an Octave figure, which is plotted by <code class="language-plaintext highlighter-rouge">imagesc</code> or <code class="language-plaintext highlighter-rouge">surf</code> for example. This can be solved by treating the color bar as an axis object, then setting its <code class="language-plaintext highlighter-rouge">ij</code> option. This method is obtained from a hint from the documentation:</p>
 
 <blockquote>
@@ -98,6 +104,7 @@ ans <span style="color: #859900;">=</span> img_name<span style="color: #859900;"
 
 
   </div><a class="u-url" href="/computer/2022/05/30/reverse-the-colorbar-in-an-octave-figure.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

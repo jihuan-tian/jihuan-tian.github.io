@@ -150,9 +150,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Consider a \(d\)-dimensional manifold \(M^d\) with two overlapping coordinate charts \((U, u)\) and \((V,v)\). Both of them are orthonormal and \((V,v)\) has a different orientation from \((U,u)\). Let \(o(\cdot)\) be the orientation function which returns 1 or -1 for a coordinate chart. Then \(o(v) = -o(u)\).</p>
 
 <p>In \((U,u)\), when the full degree differential form \(du^1\wedge \cdots \wedge du^n\) is applied to an \(n\)-vector \((v_1,\cdots,v_n)\) rooted at a point \(p\) in \(U\cap V\), the returned scalar is the signed volume spanned by the \(n\)-vector. To measure the signed volume in the coordinate chart \((V,v)\), we still apply the full degree differential from \(dv^1\wedge\cdots\wedge dv^n\) to \(v_1,\cdots,v_n\). Then the returned volume must have a different sign from that using \((U,u)\), because \(o(v) = -o(u)\). N.B. Even though the \(n\)-vector has different numerical representations in these two coordinate charts, it is a fixed physical entity in the space.</p>
@@ -210,6 +216,7 @@
 
 
   </div><a class="u-url" href="/math/2024/09/25/understanding-about-the-orientation-dependence-of-pseudo-differential-forms.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

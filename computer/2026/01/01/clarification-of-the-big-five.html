@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The big-five refers to five special member functions of a class, i.e. destructor, copy constructor, copy assignment operator, move constructor, move assignment operator. They are responsible for resource creation, copy, “stealing” and release. Following the rule of the big-five, we should define all of them if any of them is declared in a class.</p>
 
 <p>By default, the compiler will generate six member functions, i.e. the default constructor and the big-five. In the following cases, generation of these six member functions will be suppressed.</p>
@@ -97,6 +103,7 @@
 
 
   </div><a class="u-url" href="/computer/2026/01/01/clarification-of-the-big-five.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

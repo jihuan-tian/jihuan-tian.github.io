@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>I use Org mode and Org Roam to realize the concept of <a href="/thoughts/2024/10/01/improve-notes-by-the-card-method.html">Zettelkasten</a> note system. Usually, a new note belonging to some topic or category will be appended to other notes at the same heading level. As days pass by, the notes accumulate and those lists of same level headings may be very long, which is inconvenient to navigate.</p>
 
 <p>I wrote the following two Elisp functions to help me quickly go to the first and last same level heading.</p>
@@ -118,6 +124,7 @@
 
 
   </div><a class="u-url" href="/computer/2025/01/16/navigate-to-the-first-or-last-same-level-heading.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

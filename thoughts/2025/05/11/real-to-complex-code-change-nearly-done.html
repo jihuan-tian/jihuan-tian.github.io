@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>五一假期前，我在尝试使我的伽辽金边界元数值算法库仅基于已有的一套代码而无需重写，就能从实数拓展到复数，从而不光能够求解静态问题，也能求解时谐的波动问题（亥姆霍兹方程，包括标量的声波方程与矢量的高频电磁场方程），从而具有更大的实用价值。在这个过程中，我发现 C++ 标准库中的复数类型 <code class="language-plaintext highlighter-rouge">std::complex</code> 无法从 CPU host 跨越至 CUDA device ，从而导致大量的编译错误。</p>
 
 <p>五一假期中，我重新理清了思路，通过定义 alias template ，能够确保在 host 与 device 上自动地分别使用两种不同但是数据内存排布完全一致的复数类型。这种对于数据类型的区分（demarcation），使得凡是进入到 kernel 与 device 函数的数据结构（主要是模板类）能够使用我自己定义的复数类。这一思路在原理上是完全行得通的。接来下，我便重新浏览层层调用的函数，修改其模板参数与函数参数类型。基本上在假期结束前完成了代码的修改。</p>
@@ -94,6 +100,7 @@
 
 
   </div><a class="u-url" href="/thoughts/2025/05/11/real-to-complex-code-change-nearly-done.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

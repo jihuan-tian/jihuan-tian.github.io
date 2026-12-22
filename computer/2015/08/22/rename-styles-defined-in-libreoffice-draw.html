@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>目前我使用的是LibreOffice 4.2.4.2。经过以往的测试和使用经验，这是诸多版本中较为稳定和bug相对较少的。今天无意中发现该版本的LibreOffice Draw存在一个问题：样式名称修改后无法保存。于是，我便想到，既然在图形界面无法保存修改后的样式名称，那么能否用LibreOffice Basic宏命令试试看。事实证明，使用下面的代码则可以实现该功能。该函数会让用户依次指定欲修改样式所属的类别（Family）、样式名称、新的样式名称。由此也可以看出，LibreOffice也许在图形界面上存在一些bug，但是若通过宏命令直接调用底层的API，则可以有效地作用于文档，对相应的bug也是一个弥补。</p>
 
 <div class="language-vb highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">' Change a style name with a new name. This solves the problem of changed style name in Draw cannot be saved.</span>
@@ -126,6 +132,7 @@
 
 
   </div><a class="u-url" href="/computer/2015/08/22/rename-styles-defined-in-libreoffice-draw.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

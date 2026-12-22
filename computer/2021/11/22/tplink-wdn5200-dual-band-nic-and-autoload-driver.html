@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>我购买了TP-LINK双频5G无线网卡<a href="https://www.tp-link.com.cn/product_741.html">WDN5200</a>，需要在Linux系统上为其安装驱动<a href="https://github.com/brektrou/rtl8821CU">rtl8821cu</a>。下载源码完成编译后，驱动模块8821cu.ko默认的安装位置为：</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>/lib/modules/4.19.0-12-amd64/kernel/drivers/net/wireless/8821cu.ko 
@@ -126,6 +132,7 @@ Bus 004 Device 009: ID 0bda:c811 Realtek Semiconductor Corp.
 
 
   </div><a class="u-url" href="/computer/2021/11/22/tplink-wdn5200-dual-band-nic-and-autoload-driver.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

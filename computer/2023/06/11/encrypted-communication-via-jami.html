@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Jami is a GPL licensed communication tool with end-to-end encryption, which can be used for sending instant messages, making audio calls and holding video conferences with family members or friends. For those users concerned about data safety and communication privacy, Jami is an ideal and definitive choice.</p>
 
 <p>Even though Jami claims to be a p2p communication tool, it still needs to join a public distributed network, i.e. <a href="https://en.wikipedia.org/wiki/Distributed_hash_table">distributed hash table</a> (DHT), as an independent node to announce the availability and connectivity of our accounts as well as acquiring the knowledge about other nodes. When a Jami client starts for the first time, it tries to connect to a bootstrap node <code class="language-plaintext highlighter-rouge">bootstrap.jami.net:4222</code>, from which a persistent cache will be built storing the node information. In case this server is not accessible in the future, I need to setup my own <a href="https://github.com/savoirfairelinux/opendht">OpenDHT</a> server.</p>
@@ -189,6 +195,7 @@ no-cli
 
 
   </div><a class="u-url" href="/computer/2023/06/11/encrypted-communication-via-jami.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

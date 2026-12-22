@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>After I upgraded my Linux system to Debian Bullseyes, the toolbar icons in Emacs 27 were not visible anymore with only toolbar text left. Since the installed Emacs on my system was compiled with GTK+, I naturally tried to reconfigure the GNOME/GTK application style in KDE settings. However, this operation could only temporarily make the toolbar icons reappear. After restarting Emacs, the problem was still there.</p>
 
 <p>Then I checked the configuration of GTK theme and icon theme in the file <code class="language-plaintext highlighter-rouge">~/.config/gtk-3.0/settings.ini</code>,</p>
@@ -95,6 +101,7 @@ gtk-fallback-icon-theme=breeze
 
 
   </div><a class="u-url" href="/computer/2023/03/16/toolbar-icons-cannot-be-displayed-in-emacs27.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

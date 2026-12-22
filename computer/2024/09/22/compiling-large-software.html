@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>保证大型软件编译成功与良好运行的关键在于多个相关软件包的协同与配合。由于软件包的开发者可能只是基于某个特定版本的依赖库做他自己的开发工作，所以在选择软件包的依赖库版本时，不一定最新版的就是最好的。合理的做法是，首先在软件包的说明文档中寻找，看是否有对于依赖库版本号的明确说明。若没有，则可能需要经过编译与测试多个版本后，才能得出结论。接下来，就可以基于这些编译好的工具，开发自己的应用了。</p>
 
 <p>随着时间的推移，自己的应用程序不断发展、演进，而其所依赖的第三方软件包与函数库也会逐步向前迭代。这就需要对它们定期更新，并重新按上述方法确定保证各组件能够正确协同工作的版本。</p>
@@ -100,6 +106,7 @@
 
 
   </div><a class="u-url" href="/computer/2024/09/22/compiling-large-software.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

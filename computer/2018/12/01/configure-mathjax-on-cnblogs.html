@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>对于经常在博客中撰写学术与技术类文章的网友来说，能够直接插入LaTeX数学公式是一项非常实用与方便的功能。幸好博客园已经提供了对<a href="https://www.mathjax.org/">MathJax</a>数学公式的支持，只要在博客后台管理界面中的“选项”一栏中勾选“启用数学公式支持”即可。接下来，为了使用自定义的LaTeX命令与数学符号，一般来说，就需要使用Javascript对MathJax予以配置。相应的配置脚本则需要在博客后台管理界面中的“设置”页面中予以添加。然而，经过测试发现，当尝试将配置脚本贴入“设置”页面中的“页首”、“页脚”、“公告栏”这几个文本框中时，无一生效。正确的做法是在“页首HTML”中直接加入类似如下的LaTeX源码即可。可以看到，为了让配置脚本能够被MathJax正确识别并在HTML页面中隐藏，需要将其放到display属性置为none的div区块中，且前后由双美元符号括起来。</p>
 
 <div class="language-html highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nt">&lt;div</span> <span class="na">style=</span><span class="s">"display:none;"</span><span class="nt">&gt;</span>
@@ -111,6 +117,7 @@ $$
 
 
   </div><a class="u-url" href="/computer/2018/12/01/configure-mathjax-on-cnblogs.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -76,9 +76,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p><strong>Why do I need the org-roam-bibtex package?</strong></p>
 
 <p>Previously, I rely on the <code class="language-plaintext highlighter-rouge">org-ref</code> package to insert citations into my Org notes. By clicking on a citation key, I can directly open associated PDF file and bibliography notes which are stored in an independent file, e.g. <code class="language-plaintext highlighter-rouge">bib-notes.org</code>. Even though <code class="language-plaintext highlighter-rouge">org-roam</code> recognizes the citation keys inserted via <code class="language-plaintext highlighter-rouge">org-ref</code>, bibliography notes are incompatible with <code class="language-plaintext highlighter-rouge">org-roam</code> and cannot be visualized in <code class="language-plaintext highlighter-rouge">org-roam-ui</code>. Then I need <code class="language-plaintext highlighter-rouge">org-roam-bibtex</code> to solve this problem by storing the notes for each bibliography item into an independent Org file.</p>
@@ -117,6 +123,7 @@ for the user input bibtex key."</span>
 
 
   </div><a class="u-url" href="/computer/2024/11/02/enabled-org-roam-bibtex-in-my-note-taking-work-flow.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

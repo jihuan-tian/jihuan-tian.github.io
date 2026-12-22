@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>昨天试用了视频编辑软件 Kdenlive 的语音识别功能。该项功能并非 Kdenlive 自己拥有，而是依赖于 Python 的 vosk 包。由此也可以体现出 Linux 下各种工具协同配合的操作模式。</p>
 
 <p>在 Debian Bookworm 自带的 Kdenlive 中使用该插件是没有问题的。 但是如果使用 Kdenlive 最新版的 AppImage 或是 flatpak ，则各有各的问题。其中，前者不支持输入中文，后者由于使用的是随其一起打包的 Python ，而不是 Debian 系统自带的，所以无法（至少我目前还不知道该如何）安装 vosk 包。同时，若使用最新版的 Kdenlive 打开并保存原有版本创建的项目文件，则无法再用老版本的 Kdenlive 打开。再者，新版 Kdenlive 会将所有的 HEIC 格式的照片均裁剪为 512x512 的。</p>
@@ -89,6 +95,7 @@
 
 
   </div><a class="u-url" href="/thoughts/2025/05/12/open-source-releases-should-not-be-casual.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

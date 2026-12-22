@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>To monitor CPU and motherboard temperature as well as fan speed on Linux, we should install the package <code class="language-plaintext highlighter-rouge">lm-sensors</code>. After installation, run <code class="language-plaintext highlighter-rouge">sensors-detect</code> in <code class="language-plaintext highlighter-rouge">sudo</code> mode to find available sensors in the computer and check whether related kernel modules have been loaded for them.</p>
 
 <p>On my computer, after running <code class="language-plaintext highlighter-rouge">sensors-detect</code>, the following message appears.</p>
@@ -153,6 +159,7 @@ Core 3: +43.0°C (high = +74.0°C, crit = +94.0°C)
 
 
   </div><a class="u-url" href="/computer/2021/11/24/temperature-and-fan-speed-monitoring-on-linux.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

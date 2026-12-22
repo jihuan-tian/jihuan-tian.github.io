@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>近期我的电脑在使用<code class="language-plaintext highlighter-rouge">apt-get</code>或<code class="language-plaintext highlighter-rouge">aptitude</code>下载Linux安装包时总是出现如下图所示的Hash校验和不符的问题。以至于下载过程被频繁中断，不得不反复运行<code class="language-plaintext highlighter-rouge">apt-get</code>或者在<code class="language-plaintext highlighter-rouge">aptitude</code>中按<code class="language-plaintext highlighter-rouge">g</code>键，才能够断点续传，完成全部的下载，非常讨厌。而若令电脑连接手机热点，则没有这样的问题。对此，初步判断是由网络服务提供商代理服务器的配置问题所导致的。</p>
 
 <p><img src="/figures/101087-20190414121257588-925802078.png" alt="" /></p>
@@ -114,6 +120,7 @@
 
 
   </div><a class="u-url" href="/computer/2019/04/14/apt-hash-checksum-mismatch-when-downloading-packages.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

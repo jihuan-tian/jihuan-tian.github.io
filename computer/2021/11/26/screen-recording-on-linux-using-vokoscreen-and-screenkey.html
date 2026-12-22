@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Screen recording is very useful for us to prepare online materials, such as lecturing, presentation and software demonstration. On Linux platform, I strongly recommend a combination of <code class="language-plaintext highlighter-rouge">vokoscreen</code> and <code class="language-plaintext highlighter-rouge">screenkey</code> for this purpose, which ideally meets our needs.</p>
 
 <p><code class="language-plaintext highlighter-rouge">vokoscreen</code> handles the tasks of both screen and sound recording. The region of interest can be the full screen, a selected window or a fixed area. Cursor movement, mouse button clicks and key press can also be catpured (see Figure 1). It is suggested to select Pulse as the audio backend (see Figure 2), which, according to <a href="https://linuxhint.com/guide_linux_audio/">here</a>, is a software layer on top of ALSA for passing sound data between our applications and the audio hardware device. To record the sound stream from the microphone or headset which is connected to the computer’s sound card, select the “Built-in Audio Analog Stereo” channel. If we want to record a song being played by the music player, select the “Monitor of Built-in Audio Analog Stereo” channel instead. In addition, the video frame rate and output format can also be specified as shown in Figure 3.</p>
@@ -103,6 +109,7 @@
 
 
   </div><a class="u-url" href="/computer/2021/11/26/screen-recording-on-linux-using-vokoscreen-and-screenkey.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

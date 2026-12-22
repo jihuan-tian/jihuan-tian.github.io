@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>In my opinion, to prove or verify if a numerical library is correctly implemented needs much more work than coding itself. When the numerical library grows to a large scale, even a direct proof or verification is not possible, and we can only increase the fidelity of correctness by running more carefully designed test cases.</p>
 
 <p>Whether such validation can be delegated to AI is still unknown. At least I don’t have enough confidence about it. For pure mathematics, Lean has been successfully adopted to formalize theorems and proofs, and LLM based AI has generated Lean code to prove Holy Grail problems like Riemann’s hypothesis.</p>
@@ -101,6 +107,7 @@
 
 
   </div><a class="u-url" href="/thoughts/2026/12/19/consideration-about-validation-of-numerical-libraries.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>I’ve defined the following functions to load different Emacs color themes. The two packages <code class="language-plaintext highlighter-rouge">solarized-theme</code> and <code class="language-plaintext highlighter-rouge">gruvbox-theme</code> should be installed. N.B. Before loading a new color theme, all previously loaded themes should be disabled.</p>
 
 <div class="language-elisp highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">(</span><span class="nb">defun</span> <span class="nv">tjh/load-day-color-theme</span> <span class="p">()</span>
@@ -119,6 +125,7 @@
 
 
   </div><a class="u-url" href="/computer/2025/11/25/change-emacs-color-theme-according-to-the-time-of-a-day.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

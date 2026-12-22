@@ -152,9 +152,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <ul>
   <li>LAPACK was originally targeted to achieve good performance on <strong>single-processor vector machines</strong> and on <strong>shared memory multiprocessor machines</strong> with a modest number of powerful processors.</li>
   <li>Vectorization in linear algebra algorithms cannot be implemented in Fortran 77, because its compiler cannot minimize the number of memory references, i.e. the number of vector load and store operations.</li>
@@ -188,6 +194,7 @@
 
 
   </div><a class="u-url" href="/computer/2023/12/16/performance-of-lapack-and-its-parallelism.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

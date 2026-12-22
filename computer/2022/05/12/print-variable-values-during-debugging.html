@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>Printing the value of a simple variable, such as those primitive types in C/C++, is an effective way of debugging numerical algorithms. Since devising a test case for verification of mathematical theories is much more brain taxing and time consuming than the debugging work itself, the benefit of a stepwise running debugger (usually equipped with an IDE) is not manifest anymore. Hence, the seemingly outdated printout of variables is good enough for us to probe algorithm details and localize potential bugs.</p>
 
 <p>In C++, a common trick for printing out the value of a variable in the form <code class="language-plaintext highlighter-rouge">variable_name=variable_value</code> is to define a macro as below. Here, the operator <code class="language-plaintext highlighter-rouge">#</code> is adopted to get the literal string of the token passed into the macro. Also beware of the brackets enclosing <code class="language-plaintext highlighter-rouge">variable</code>. They are requisite to prevent unexpected errors caused by some arbitrary string stored in <code class="language-plaintext highlighter-rouge">variable</code>.</p>
@@ -116,6 +122,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/05/12/print-variable-values-during-debugging.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

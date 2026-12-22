@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>终端程序恐怕是Linux用户使用最为频繁的了。我的Debian系统启动后便是直接进入的终端界面。为了在每次登录时或者是在X视窗环境下打开终端程序时显示一些欢迎信息，比如当前的日期、名人警句等，从而可以增加一些生活情趣，就可以创建一个脚本程序，然后在<strong>~/.bashrc</strong>文件调用它。我自己就写了一个<strong>welcome.sh</strong>，执行时首先显示当前登录的用户名与主机名，然后打印出当天的日期、当天处于今年的第几个星期——这一数据在项目汇报中常被使用。同时，显示当天是今年的第几天，计算出距离年末还有几天，这样就可以给自己警醒，“又一年即将过去，自己是否珍惜了时光？”。最后，脚本调用<strong>fortune</strong>程序，随机显示一些警句或有意思的话。将这些综合起来，写成<strong>welcome.sh</strong>脚本如下：</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
@@ -189,6 +195,7 @@ fortune
 
 
   </div><a class="u-url" href="/computer/2015/06/18/make-a-script-that-displays-a-welcome-message.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

@@ -74,9 +74,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>五一假期结束前，我在从九江回上海的高铁上远程工作时，就发网络非常不好， SSH 连接时断时续。一开始还以为是手机移动网络信号不好。到家以后第二天发现整个屋里访问外网都是时好时坏。具体情况是 WAN 网络大约每 10 分钟中断一次，中断时长大约 1~2 分钟。中断期间，登录网关管理界面，没有响应。</p>
 
 <p>请了电信的维修人员上门查看，也没有找出原因，只是更换了光猫。新换的是 SDN 光猫，其配置只能通过电信的手机 APP “网络管家”来操作。从家里局域网访问光猫的管理界面，只是显示基本信息，而无法做任何配置工作。幸运的是，在电信的光猫管理 APP 中还是可以配置 DMZ 与虚拟主机端口映射的。不过，初步试了一下发现，家里服务器上打开的端口均无法访问。</p>
@@ -112,6 +118,7 @@ address=/&lt;domain-name&gt;/&lt;ip&gt;
 
 
   </div><a class="u-url" href="/computer/2025/05/10/replacing-a-telecom-sdn-modem.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

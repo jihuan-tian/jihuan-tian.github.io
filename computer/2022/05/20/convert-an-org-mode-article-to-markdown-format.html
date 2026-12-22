@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>The default Markdown export functionality provided by Emacs Org mode has a flaw in that it cannot preserve the grammatical highlight in a code block. This is because the Org mode environment <code class="language-plaintext highlighter-rouge">#+BEGIN_SRC ... #+END_SRC</code> is simply transformed into indented code in the Markdown file with the surrounding ``` symbols missing.</p>
 
 <p>This problem can be solved by installing the package <code class="language-plaintext highlighter-rouge">ox-gfm</code>, which implements a Markdown export back-end with GitHub flavor. It is suggested to load <code class="language-plaintext highlighter-rouge">ox-gfm</code> by via <code class="language-plaintext highlighter-rouge">usage-package</code> as shown below (<code class="language-plaintext highlighter-rouge">usage-package</code> is also a package which can be installed from <code class="language-plaintext highlighter-rouge">MELPA</code>).</p>
@@ -120,6 +126,7 @@
 
 
   </div><a class="u-url" href="/computer/2022/05/20/convert-an-org-mode-article-to-markdown-format.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>

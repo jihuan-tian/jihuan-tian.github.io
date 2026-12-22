@@ -78,9 +78,15 @@
           
         
       </time></p>
-  </header>
-
-  <div class="post-content e-content" itemprop="articleBody">
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
     <p>In Org mode, to create a hyperlink which points to an internal target, such as heading, table, bookmark, etc., in a local LibreOffice document, should be an URL instead of an absolute or relative file system path, otherwise it cannot be opened by the <code class="language-plaintext highlighter-rouge">libreoffice</code> program.</p>
 
 <p>To generate such an URL, the path to the local LibreOffice file should be converted to an absolute one and prefixed with <code class="language-plaintext highlighter-rouge">file://</code>. The target in the LibreOffice document for linking should be appended to the URL in the form <code class="language-plaintext highlighter-rouge">#&lt;target-name&gt;|&lt;target-category&gt;</code>.</p>
@@ -140,6 +146,7 @@
 
 
   </div><a class="u-url" href="/computer/2023/09/16/link-to-a-target-within-a-libreoffice-file-from-org-mode.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
 </article>
 
       </div>
