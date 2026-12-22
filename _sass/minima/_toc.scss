@@ -1,0 +1,196 @@
+/**
+ * Post table of contents
+ * Desktop: sticky side navigation, following the HierBEM example pages.
+ * Small screens: collapsible block above the article.
+ */
+$toc-side-breakpoint: 64em;
+$toc-width: 15.5rem;
+
+body:has(.post.has-toc) .wrapper {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    max-width: calc(#{$content-width} + #{$toc-width} + #{$spacing-unit});
+  }
+}
+
+.post.has-toc {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) $toc-width;
+    column-gap: $spacing-unit / 2;
+    align-items: start;
+  }
+}
+
+.post.has-toc .post-header {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    grid-column: 1 / -1;
+  }
+}
+
+.post.has-toc .post-content,
+.post.has-toc .post-toc {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    grid-column: 1;
+  }
+}
+
+.post.has-toc .post-toc {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    grid-column: 2;
+    grid-row: 2;
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    max-height: calc(100vh - 2rem);
+  }
+}
+
+.post-toc {
+  margin: 0 0 $spacing-unit;
+}
+
+.post-toc[hidden] {
+  display: none;
+}
+
+.toc {
+  color: $grey-color-dark;
+  background-color: lighten($background-color, 6%);
+  border: 1px solid darken($background-color, 12%);
+  border-radius: 4px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+}
+
+.toc-details {
+  margin: 0;
+}
+
+.toc-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  min-height: 20px;
+  padding: 0.55rem 0.85rem;
+  color: #fff;
+  background: $grey-color-dark;
+  border-start-start-radius: 4px;
+  border-start-end-radius: 4px;
+  font-size: $tiny-font-size;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.toc-title::-webkit-details-marker {
+  display: none;
+}
+
+.toc-title::after {
+  content: "";
+  width: 0.55rem;
+  height: 0.55rem;
+  border-right: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+  flex: 0 0 auto;
+}
+
+.toc-details[open] > .toc-title::after {
+  transform: rotate(-135deg);
+  margin-top: 0.25rem;
+}
+
+.toc__menu {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  list-style: none;
+  font-size: $tiny-font-size;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post.has-toc .post-toc .toc__menu {
+  @media screen and (min-width: $toc-side-breakpoint) {
+    max-height: calc(100vh - 5.5rem);
+  }
+}
+
+@media screen and (max-width: 63.99em) {
+  .toc__menu {
+    max-height: min(50vh, 22rem);
+  }
+}
+
+.toc__menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.toc__menu a {
+  display: block;
+  padding: 0.55rem 0.85rem;
+  color: $grey-color-dark;
+  font-weight: 700;
+  line-height: 1.4;
+  border-bottom: 1px solid darken($background-color, 8%);
+  text-decoration: none;
+}
+
+.toc__menu a:visited {
+  color: $grey-color-dark;
+}
+
+.toc__menu a:hover,
+.toc__menu a:focus {
+  color: $text-color;
+  background-color: darken($background-color, 6%);
+  text-decoration: none;
+}
+
+.toc__menu li.active > a {
+  background-color: darken($background-color, 10%);
+  color: $text-color;
+}
+
+.toc__menu li ul > li a {
+  padding-left: 1.35rem;
+  font-weight: 400;
+}
+
+.toc__menu li ul li ul > li a {
+  padding-left: 1.85rem;
+}
+
+.toc__menu li ul li ul li ul > li a {
+  padding-left: 2.35rem;
+}
+
+.toc__menu li ul li ul li ul li ul > li a {
+  padding-left: 2.85rem;
+}
+
+.toc-heading {
+  scroll-margin-top: 1rem;
+}
+
+@media screen and (min-width: $toc-side-breakpoint) {
+  .toc-title {
+    cursor: default;
+    pointer-events: none;
+  }
+
+  .toc-title::after {
+    display: none;
+  }
+}
+
+@media print {
+  .post-toc {
+    display: none !important;
+  }
+}

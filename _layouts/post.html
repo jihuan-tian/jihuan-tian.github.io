@@ -27,6 +27,8 @@ layout: default
       {%- endif -%}</p>
   </header>
 
+  {%- include post-toc.html -%}
+
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
@@ -36,4 +38,5 @@ layout: default
   {%- endif -%}
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
+  <script src="{{ '/assets/js/post-toc.js' | relative_url }}"></script>
 </article>
