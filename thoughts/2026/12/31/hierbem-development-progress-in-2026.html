@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1"><!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>HierBEM Development Progress in 2026 | 止于至善</title>
+<meta name="generator" content="Jekyll v4.4.1" />
+<meta property="og:title" content="HierBEM Development Progress in 2026" />
+<meta name="author" content="Jihuan Tian" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="English" />
+<meta property="og:description" content="English" />
+<link rel="canonical" href="https://jihuan-tian.github.io/thoughts/2026/12/31/hierbem-development-progress-in-2026.html" />
+<meta property="og:url" content="https://jihuan-tian.github.io/thoughts/2026/12/31/hierbem-development-progress-in-2026.html" />
+<meta property="og:site_name" content="止于至善" />
+<meta property="og:type" content="article" />
+<meta property="article:published_time" content="2026-12-31T00:00:00+08:00" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="HierBEM Development Progress in 2026" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","author":{"@type":"Person","name":"Jihuan Tian"},"dateModified":"2026-12-31T00:00:00+08:00","datePublished":"2026-12-31T00:00:00+08:00","description":"English","headline":"HierBEM Development Progress in 2026","mainEntityOfPage":{"@type":"WebPage","@id":"https://jihuan-tian.github.io/thoughts/2026/12/31/hierbem-development-progress-in-2026.html"},"url":"https://jihuan-tian.github.io/thoughts/2026/12/31/hierbem-development-progress-in-2026.html"}</script>
+<!-- End Jekyll SEO tag -->
+<link rel="stylesheet" href="/assets/css/font.css">
+  <link rel="stylesheet" href="/assets/main.css">
+  <link rel="stylesheet" href="/assets/css/htmlize-syntax-highlight.css">
+  
+  <link rel="shortcut icon" type="image/x-icon" href="/assets/favicon.ico?">
+  <link href="https://fonts.googlefonts.cn/css?family=EB+Garamond" rel="stylesheet"><link type="application/atom+xml" rel="alternate" href="https://jihuan-tian.github.io/feed.xml" title="止于至善" />
+    <script type="text/x-mathjax-config">
+  MathJax.Hub.Config({
+    jax: ["input/TeX", "output/SVG"],
+    extensions: ["tex2jax.js", "TeX/AMSmath.js", "TeX/AMSsymbols.js", "TeX/noUndefined.js", "TeX/AMScd.js"],
+    tex2jax: {
+      inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+      displayMath: [ ['$$','$$'], ["\\[","\\]"] ],
+      skipTags: ["script","noscript","style","textarea","pre","code"],
+      processEscapes: true,
+      processEnvironments: true,
+      preview: "TeX"
+    },
+    TeX: {
+      Macros: {
+        intd: "\\,{\\rm d}",
+        diff: "{\\rm d}",
+        Diff: "{\\rm D}",
+        pdiff: "\\partial",
+        DD: ["\\frac{\\diff}{\\diff #2}\\left( #1 \\right)", 2],
+        Dd: ["\\frac{\\diff #1}{\\diff #2}", 2],
+        PD: ["\\frac{\\pdiff}{\\pdiff #2}\\left( #1 \\right)", 2],
+        Pd: ["\\frac{\\pdiff #1}{\\pdiff #2}", 2],
+        rme: "{\\rm e}",
+        rmi: "{\\rm i}",
+        rmj: "{\\rm j}",
+        vect: ["\\boldsymbol{#1}", 1],
+        phs: ["\\dot{#1}", 1],
+        phsvect: ["\\boldsymbol{\\dot{#1}}", 1],
+        dform: ["\\overset{\\rightharpoonup}{\\boldsymbol{#1}}", 1],
+        cochain: ["\\overset{\\rightharpoonup}{#1}", 1],
+        bigabs: ["\\bigg\\lvert#1\\bigg\\rvert", 1],
+        Abs: ["\\big\\lvert#1\\big\\rvert", 1],
+        abs: ["\\lvert#1\\rvert", 1],
+        bignorm: ["\\bigg\\lVert#1\\bigg\\rVert", 1],
+        Norm: ["\\big\\lVert#1\\big\\rVert", 1],
+        norm: ["\\lVert#1\\rVert", 1],
+        normvect: "\\vect{n}",
+        ouset: ["\\overset{#3}{\\underset{#2}{#1}}", 3],
+        cscript: ["\\;\\; #1", 1],
+        suchthat: "\\textit{S.T. }",
+        prefstar: "\\ast",
+        restrict: "\\big\\vert",
+        sgn: "{\\rm sgn}",
+        erf: "{\\rm erf}",
+        Bd: "{\\rm Bd}",
+        Int: "{\\rm Int}",
+        dim: "{\\rm dim}",
+        rank: "{\\rm rank}",
+        range: "{\\rm range}",
+        divergence: "{\\rm div}",
+        curl: "{\\rm curl}",
+        grad: "{\\rm grad}",
+        tr: "{\\rm tr}",
+        lhs: "{\\rm LHS}",
+        rhs: "{\\rm RHS}",
+        span: "{\\rm span}",
+        diag: "{\\rm diag}",
+        argmin: "{\\rm argmin}",
+        argmax: "{\\rm argmax}",
+        esssup: "{\\rm esssup}",
+        essinf: "{\\rm essinf}",
+        kernel: "{\\rm ker}",
+        image: "{\\rm Im}",
+        diam: "{\\rm diam}",
+        dist: "{\\rm dist}",
+        const: "{\\rm const}",
+        real: "{\\rm Re}",
+        imag: "{\\rm Imag}"
+      },
+      equationNumbers: { autoNumber: "AMS" }
+    }
+  });
+</script>
+<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_SVG"></script>
+
+  
+</head>
+<body><header class="site-header" role="banner">
+
+  <div class="wrapper"><a class="site-title" rel="author" href="/">止于至善</a><nav class="site-nav">
+        <input type="checkbox" id="nav-trigger" class="nav-trigger" />
+        <label for="nav-trigger">
+          <span class="menu-icon">
+            <svg viewBox="0 0 18 15" width="18px" height="15px">
+              <path d="M18,1.484c0,0.82-0.665,1.484-1.484,1.484H1.484C0.665,2.969,0,2.304,0,1.484l0,0C0,0.665,0.665,0,1.484,0 h15.032C17.335,0,18,0.665,18,1.484L18,1.484z M18,7.516C18,8.335,17.335,9,16.516,9H1.484C0.665,9,0,8.335,0,7.516l0,0 c0-0.82,0.665-1.484,1.484-1.484h15.032C17.335,6.031,18,6.696,18,7.516L18,7.516z M18,13.516C18,14.335,17.335,15,16.516,15H1.484 C0.665,15,0,14.335,0,13.516l0,0c0-0.82,0.665-1.483,1.484-1.483h15.032C17.335,12.031,18,12.695,18,13.516L18,13.516z"/>
+            </svg>
+          </span>
+        </label>
+
+        <div class="trigger">
+          <!-- Enforce a fixed order for my categories. -->
+          <a class="page-link" href="/math/">Math</a>
+          <a class="page-link" href="/computer/">Computer</a>
+          <a class="page-link" href="/thoughts/">Thoughts</a>
+          <a class="page-link" href="/tags/">Tags</a>
+          <a class="page-link" href="/search/">Search</a>
+          <a class="page-link" href="/about/">About</a>
+        </div>
+      </nav></div>
+</header>
+<!-- The data-pagefind-body attribute tells Pagefind to only index what is inside this tag -->
+    <main class="page-content" aria-label="Content" data-pagefind-body>
+      <div class="wrapper">
+        <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
+
+  <header class="post-header">
+    <h1 class="post-title p-name" itemprop="name headline">HierBEM Development Progress in 2026</h1>
+    <p class="post-meta">
+      <time class="dt-published" datetime="2026-12-31T00:00:00+08:00" itemprop="datePublished">
+        Thu, Dec 31, W52, 2026 &nbsp;
+
+        
+          Categories:
+          
+            <a href="/thoughts">Thoughts</a>
+          
+         &nbsp;
+        
+          Tags:
+          
+            <a href="/tags/hierbem">hierbem</a>
+          
+        
+      </time></p>
+  </header><aside class="post-toc" id="post-toc" hidden data-pagefind-ignore>
+  <nav class="toc" aria-label="Table of contents">
+    <details class="toc-details">
+      <summary class="toc-title">On this page</summary>
+      <ul class="toc__menu" id="toc-menu"></ul>
+    </details>
+  </nav>
+</aside>
+<div class="post-content e-content" itemprop="articleBody">
+    <h1 id="english">English</h1>
+
+<p><strong>Performance improvement and refactoring are two themes of HierBEM development in 2026.</strong></p>
+
+<ul>
+  <li>
+    <p>Implemented complex-valued Helmholtz acoustic solvers for Dirichlet and Neumann boundary conditions. The class hierarchy of the operator preconditioners was refactored to handle both Laplace and Helmholtz problems.</p>
+  </li>
+  <li>
+    <p>Through performance profiling, bottlenecks in near-field Sauter quadrature and far-field matrix block assembly were identified. Solved a deadlock in the producer-consumer model when two or more consumer threads were used for the regular cell neighboring type.</p>
+  </li>
+  <li>
+    <p>Rebuilt HierBEM on Debian Trixie with deal.II 9.4.1 and CUDA 12, after coordinating the versions of GCC, CUDA Toolkit, and related libraries.</p>
+  </li>
+  <li>
+    <p>Linked HierBEM with Intel MKL and Julia 1.12. Solved the garbage collection problem when calling the Julia API.</p>
+  </li>
+  <li>
+    <p>Integrated <code class="language-plaintext highlighter-rouge">reflect-cpp</code> based configuration files into HierBEM, and later enabled baseline solvers to read control parameters, boundary conditions, manifolds, and mapping orders from the config file.</p>
+  </li>
+  <li>
+    <p>Refactored the three H-matrix assembly branches, namely the full-matrix branch, the H-matrix branch without the producer-consumer model, and the H-matrix branch with the producer-consumer model, by precomputing and storing mapping support points and cell values for the regular cell neighboring type. Low-level functions for Jacobian determinants, normal vectors, quadrature point coordinates, and surface curls were made platform-shared. For the two-sphere Laplace Dirichlet baseline with 4041 nodes and 4033 quadrangles, the wall time was reduced from 771 seconds to 75 seconds.</p>
+  </li>
+  <li>
+    <p>Implemented a fixed-size task buffer for assembling far-field H-matrix blocks, parallelized the construction of cluster trees and block cluster trees with TBB, and computed cluster diameters and inter-cluster distances from cuboids instead of point-pair distances. Improved the assembly efficiency when a far-field block is a zero matrix, which usually appears in the Galerkin matrix of the double-layer potential operator \(K\) when the two flat panels for test and trial spaces are parallel.</p>
+  </li>
+  <li>
+    <p>Implemented accuracy-controlled far-field assembly by ACA: a starting rank and a maximum rank are set, and the far field matrix blocks grow dynamically during ACA iteration instead of preallocating a maximum memory.</p>
+  </li>
+  <li>
+    <p>Improved the accuracy of Laplace solvers. Mass matrices are now assembled with cell-dependent mapping objects, consistent with the H-matrix assembler. The variegated Neumann data on the two-sphere model was traced to this mapping inconsistency and to the mesh type; after the correction, the Dirichlet problem on blossom-recombine and subdivided quad meshes can be solved accurately.</p>
+  </li>
+  <li>
+    <p>Started the design and implementation of FEM/BEM coupled solver for the transient electro-quasistatic field:</p>
+    <ul>
+      <li>The symmetric coupling formulation was clarified.</li>
+      <li>Configuration structures and CAD/mesh handling were prepared.</li>
+      <li>The SDIRK23 time-stepping scheme, a singly diagonally implicit Runge-Kutta method with an embedded pair of orders 2 and 3, was implemented and verified for both scalar and multi-dimensional linear ODEs.</li>
+      <li>Variant and block matrix classes were designed and implemented to hold a set of sparse FEM matrices together with BEM H-matrices.</li>
+      <li>Associated BEM surface DoF support points with FEM volume DoF support points to machine accuracy. This was made possible by a new mapping class based on transfinite interpolation, which ensures that high-order surface mappings remain consistent with the boundary-face mappings used in the volume mesh.</li>
+    </ul>
+  </li>
+</ul>
+
+<h1 id="中文">中文</h1>
+
+<p><strong>2026 年，性能优化与代码重构是 HierBEM 开发工作的两条主线。</strong></p>
+
+<ul>
+  <li>
+    <p>实现了支持 Dirichlet 和 Neumann 边界条件的复值 Helmholtz 声学求解器。重构了算子预条件器的类继承体系，使其能够同时处理 Laplace 和 Helmholtz 问题。</p>
+  </li>
+  <li>
+    <p>通过性能分析，识别出近场 Sauter 求积和远场矩阵块组装中的性能瓶颈。解决了在常规单元邻接类型下，生产者－消费者模型使用两个或更多消费者线程时出现的死锁问题。</p>
+  </li>
+  <li>
+    <p>在协调 GCC、CUDA Toolkit 及相关库的版本之后，在 Debian Trixie 环境下，基于 deal.II 9.4.1 和 CUDA 12 重新完成了 HierBEM 的构建。</p>
+  </li>
+  <li>
+    <p>将 HierBEM 与 Intel MKL 和 Julia 1.12 集成，解决了调用 Julia API 时的垃圾回收问题。</p>
+  </li>
+  <li>
+    <p>将基于 <code class="language-plaintext highlighter-rouge">reflect-cpp</code> 的配置文件机制集成到 HierBEM 中。随后进一步扩展了基准求解器，使其能够从配置文件中读取控制参数、边界条件、流形（manifold）以及映射阶数（mapping order）等设置。</p>
+  </li>
+  <li>
+    <p>对三条 H 矩阵组装路径进行了重构，分别是全矩阵组装路径、不采用生产者－消费者模型的 H 矩阵组装路径，以及采用生产者－消费者模型的 H 矩阵组装路径。针对常规单元邻接类型，预先计算并存储映射支撑点和单元值。将计算 Jacobian 行列式、法向量、求积点坐标以及曲面旋度的底层函数改造为各组装路径共享的实现。</p>
+
+    <p>对于包含 4041 个节点和 4033 个四边形单元的双球体 Laplace Dirichlet 基准算例，计算耗时从 771 秒缩短至 75 秒。</p>
+  </li>
+  <li>
+    <p>为远场 H 矩阵块组装实现了固定大小的任务缓冲区，并利用 TBB 对聚类树和块聚类树的构建进行了并行化。聚类直径和聚类间距离改为通过包围盒（cuboid）计算，而不再采用点对距离计算。</p>
+
+    <p>此外，改进了远场矩阵块为零矩阵时的组装效率。这类零矩阵通常出现在双层势算子 \(K\) 的 Galerkin 矩阵中，其产生原因是测试空间与试探空间对应的两个平面单元相互平行。</p>
+  </li>
+  <li>
+    <p>实现了基于 ACA 的精度可控远场矩阵组装机制：通过设置初始秩和最大秩，在 ACA 迭代过程中动态扩展远场矩阵块，而不是预先分配最大规模的内存。</p>
+  </li>
+  <li>
+    <p>提高了 Laplace 求解器的计算精度。质量矩阵现在采用与 H 矩阵组装器一致的、依赖于单元的映射对象进行组装。双球体模型中出现的 Neumann 边界数据不均匀现象，最终被追溯到映射处理不一致以及网格类型两个方面。修正之后，基于 blossom-recombine 和细分四边形网格的 Dirichlet 问题均能够获得准确的数值解。</p>
+  </li>
+  <li>
+    <p>启动了瞬态电准静态场 FEM/BEM 耦合求解器的设计与实现工作：</p>
+    <ul>
+      <li>明确了对称耦合形式的数学表达。</li>
+      <li>完成了配置数据结构以及 CAD/网格处理机制的准备工作。</li>
+      <li>实现了 SDIRK23 时间积分格式，并通过标量和多维线性常微分方程算例进行了验证。该格式属于单级对角隐式 Runge-Kutta 方法（Singly Diagonally Implicit Runge-Kutta，SDIRK），采用嵌入式 2 阶和 3 阶格式对。</li>
+      <li>设计并实现了变体矩阵类（Variant Matrix）和块矩阵类，用于统一容纳一组 FEM 稀疏矩阵和 BEM H 矩阵。</li>
+      <li>将 BEM 边界面的自由度（DoF）支撑点与 FEM 体网格自由度支撑点建立了关联，精度达到机器精度。这得益于新实现的一种基于超限插值（transfinite interpolation）的映射类，该映射类能够保证高阶曲面映射与体网格中边界面所采用的映射保持一致。</li>
+    </ul>
+  </li>
+</ul>
+
+
+  </div><a class="u-url" href="/thoughts/2026/12/31/hierbem-development-progress-in-2026.html" hidden></a>
+  <script src="/assets/js/post-toc.js"></script>
+</article>
+
+      </div>
+    </main><footer class="site-footer h-card">
+  <data class="u-url" href="/"></data>
+
+  <div class="wrapper">
+
+    <h2 class="footer-heading">止于至善</h2>
+
+    <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-1">
+        <ul class="contact-list">
+          <li class="p-name">Jihuan Tian</li><li><a class="u-email" href="mailto:jihuan_tian@hotmail.com">jihuan_tian@hotmail.com</a></li></ul>
+      </div>
+
+      <div class="footer-col footer-col-2"><ul class="social-media-list"><li><a href="/feed.xml"><svg class="svg-icon"><use xlink:href="/assets/minima-social-icons.svg#rss"></use></svg> <span>RSS</span></a></li></ul>
+</div>
+
+      <div class="footer-col footer-col-3">
+        <p>As regards numerical analysis, mathematical electromagnetism, Linux techniques and personal thoughts.</p>
+      </div>
+      <div class="footer-col">
+        <p>The articles are under a <a href='http://creativecommons.org/licenses/by-nc-sa/4.0/'>Creative Commons Attribution License</a>. Copyright &copy; 2026 <a href="mailto:jihuan_tian@hotmail.com">Jihuan Tian</a>.</p>
+      </div>
+    </div>
+  </div>
+
+</footer>
+</body>
+
+</html>
